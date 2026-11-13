@@ -305,11 +305,22 @@
         </Grid>
 
         <!-- Running Game Info (Modern Console Hero Card) -->
-        <Border Grid.Row="0" Margin="10,4,10,4" CornerRadius="10" 
+        <Border x:Name="HeroGameCardBorder" Grid.Row="0" Margin="10,4,10,4" CornerRadius="10" 
+                MaxHeight="58"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" 
-                BorderThickness="1" Padding="12,10,12,10">
-            <Grid x:Name="GameInfoGrid">
+                BorderThickness="1">
+            <Grid CornerRadius="9" MaxHeight="58">
+                <!-- Dynamic Hero Backdrop Banner (Clamped strictly to compact card height, subtle console aesthetic) -->
+                <Grid x:Name="HeroCardBackdropContainer" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" MaxHeight="58">
+                    <Image x:Name="HeroCardBackdropImage" Stretch="UniformToFill" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           MaxHeight="58" Opacity="0.22" Visibility="Collapsed"/>
+                    <!-- Subtle Mask over backdrop -->
+                    <Border x:Name="HeroCardBackdropOverlay" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                            Opacity="0.70" Visibility="Collapsed"/>
+                </Grid>
+
+                <Grid x:Name="GameInfoGrid" Padding="12,8,12,8" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
                     <!-- Game Icon Squircle -->
                     <ColumnDefinition Width="Auto"/>
@@ -326,8 +337,11 @@
                         Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1.2"
                         Margin="0,0,12,0" VerticalAlignment="Center">
-                    <FontIcon x:Name="HeroGameIcon" Glyph="&#xE7FC;" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                              Foreground="{StaticResource XboxGreenBrush}"/>
+                    <Grid CornerRadius="9">
+                        <FontIcon x:Name="HeroGameIcon" Glyph="&#xE7FC;" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                  Foreground="{StaticResource XboxGreenBrush}"/>
+                        <Image x:Name="HeroGameArtworkImage" Stretch="UniformToFill" Visibility="Collapsed"/>
+                    </Grid>
                 </Border>
 
                 <!-- Game Name, Status Badge & Contextual Subtitle -->
@@ -464,6 +478,7 @@
                     </Border>
                 </StackPanel>
             </Grid>
+            </Grid>
         </Border>
 
         <Grid Grid.Row="1">
@@ -496,6 +511,7 @@
                             Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1.2"
                             VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,4,0"
+                            UseSystemFocusVisuals="False"
                             ToolTipService.ToolTip="Previous Tab (Left Trigger - LT)"
                             Click="NavTriggerLeftButton_Click">
                         <TextBlock Text="LT" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -517,6 +533,7 @@
                         <Button x:Name="NavTabButton_QuickAccess" Grid.Column="0"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="0">
                             <Border x:Name="NavTabBorder_QuickAccess" CornerRadius="8" Padding="1,4,1,4"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
@@ -533,6 +550,7 @@
                         <Button x:Name="NavTabButton_Performance" Grid.Column="1"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="1">
                             <Border x:Name="NavTabBorder_Performance" CornerRadius="8" Padding="1,4,1,4"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
@@ -549,6 +567,7 @@
                         <Button x:Name="NavTabButton_Shortcuts" Grid.Column="2"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="2">
                             <Border x:Name="NavTabBorder_Shortcuts" CornerRadius="8" Padding="1,4,1,4"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
@@ -565,6 +584,7 @@
                         <Button x:Name="NavTabButton_Cursor" Grid.Column="3"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="3">
                             <Border x:Name="NavTabBorder_Cursor" CornerRadius="8" Padding="1,4,1,4"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
@@ -581,6 +601,7 @@
                         <Button x:Name="NavTabButton_System" Grid.Column="4"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="4">
                             <Border x:Name="NavTabBorder_System" CornerRadius="8" Padding="1,4,1,4"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
@@ -597,6 +618,7 @@
                         <Button x:Name="NavTabButton_GpuConfig" Grid.Column="5"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="5">
                             <Border x:Name="NavTabBorder_GpuConfig" CornerRadius="8" Padding="1,4,1,4"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
@@ -616,6 +638,7 @@
                             Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1.2"
                             VerticalAlignment="Center" HorizontalAlignment="Right" Margin="4,0,2,0"
+                            UseSystemFocusVisuals="False"
                             ToolTipService.ToolTip="Next Tab (Right Trigger - RT)"
                             Click="NavTriggerRightButton_Click">
                         <TextBlock Text="RT" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -1202,7 +1225,7 @@
                                 </Button>
                             </Grid>
 
-                            <Border Style="{StaticResource SettingsCardStyle}" Padding="10,10,10,10">
+                            <Border Style="{StaticResource SettingsCardStyle}" Padding="8,10,8,10">
                                 <StackPanel>
                                     <!-- Empty / offline placeholder -->
                                     <StackPanel x:Name="NoTrayAppsPlaceholder" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,16,0,16">
@@ -1232,7 +1255,7 @@
                                         </GridView.ItemContainerStyle>
                                         <GridView.ItemsPanel>
                                             <ItemsPanelTemplate>
-                                                <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="-1" ItemWidth="105" ItemHeight="95"/>
+                                                <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="4" ItemWidth="104" ItemHeight="95"/>
                                             </ItemsPanelTemplate>
                                         </GridView.ItemsPanel>
                                         <GridView.ItemTemplate>
@@ -2196,6 +2219,35 @@
                                         </StackPanel>
                                         <Slider x:Name="UiScaleSlider" Grid.Row="1" Minimum="100" Maximum="160" StepFrequency="5" Value="125"
                                                 Margin="0,4,0,0" ValueChanged="UiScaleSlider_ValueChanged"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- SECTION: CONSOLE IMMERSION -->
+                            <TextBlock Text="CONSOLE IMMERSION" Style="{StaticResource SectionHeaderTextStyle}"/>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <!-- Gamepad Haptics Row -->
+                                    <Grid Margin="0,2,0,2">
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock x:Name="ControllerHapticsText" Text="Gamepad Haptics" FontWeight="SemiBold" FontSize="15"
+                                                TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Tactile controller rumble on slider adjustments and triggers" Style="{StaticResource SubtitleTextStyle}"/>
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="ControllerHapticsToggle" IsOn="True" HorizontalAlignment="Right" Toggled="ControllerHapticsToggle_Toggled"/>
+                                    </Grid>
+
+                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+
+                                    <!-- Console UI Audio Row -->
+                                    <Grid Margin="0,2,0,2">
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock x:Name="ConsoleAudioText" Text="Console UI Audio" FontWeight="SemiBold" FontSize="15"
+                                                TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Native Xbox controller navigation sound effects" Style="{StaticResource SubtitleTextStyle}"/>
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="ConsoleAudioToggle" IsOn="True" HorizontalAlignment="Right" Toggled="ConsoleAudioToggle_Toggled"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>

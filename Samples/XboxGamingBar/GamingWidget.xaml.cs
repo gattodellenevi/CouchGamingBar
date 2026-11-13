@@ -28,6 +28,7 @@ using Windows.System;
 using Windows.UI.ViewManagement;
 using XboxGamingBar.Data;
 using XboxGamingBar.Event;
+using XboxGamingBar.Utilities;
 using XboxGamingBar.ViewModels;
 
 // The Blank Page item template is documented at https://go.microsoft.com/fwlink/?LinkId=402352&clcid=0x409
@@ -292,6 +293,7 @@ namespace XboxGamingBar
             };
             FPSLimitSlider.ValueChanged += (s, e) =>
             {
+                HapticsManager.VibrateTick();
                 UpdateQuickFPSLimitButtonUI();
             };
             FPSLimitJudderFreeSlider.ValueChanged += FPSLimitJudderFreeSlider_ValueChanged;
@@ -299,6 +301,7 @@ namespace XboxGamingBar
             FPSLimitJudderFreeCanvas.SizeChanged += (s, e) => RenderJudderFreeMarkers();
             PerformanceOverlaySlider.ValueChanged += (s, e) =>
             {
+                HapticsManager.VibrateTick();
                 int newLevel = (int)e.NewValue;
                 if (newLevel > 0)
                 {
@@ -494,6 +497,9 @@ namespace XboxGamingBar
             UpdateProfileSegmentedUI();
             UpdateHeroSubtitle();
             InitializeUiScale();
+            HapticsManager.Initialize();
+            InitializeConsoleImmersionSettings();
+            this.Loaded += GamingWidget_Loaded;
         }
 
         private async Task LaunchExternalUriAsync(string uriString)
@@ -1079,6 +1085,7 @@ namespace XboxGamingBar
         {
             if (PerGameProfileToggle != null && PerGameProfileToggle.IsOn)
             {
+                HapticsManager.VibrateClick();
                 PerGameProfileToggle.IsOn = false;
             }
             UpdateProfileSegmentedUI();
@@ -1089,6 +1096,7 @@ namespace XboxGamingBar
         {
             if (PerGameProfileToggle != null && PerGameProfileToggle.IsEnabled && !PerGameProfileToggle.IsOn)
             {
+                HapticsManager.VibrateClick();
                 PerGameProfileToggle.IsOn = true;
             }
             UpdateProfileSegmentedUI();
@@ -1194,10 +1202,34 @@ namespace XboxGamingBar
                     HeroGameStatusBadgeText.Foreground = xboxGreenBrush;
                 }
                 if (HeroForceCloseButton != null) HeroForceCloseButton.Visibility = Visibility.Visible;
+
+                // Dynamic Artwork Loading (Cover Squircle & Hero Backdrop)
+                UpdateHeroArtworkUI();
             }
             else
             {
-                if (HeroGameIcon != null) HeroGameIcon.Foreground = mediumBrush;
+                if (HeroGameIcon != null)
+                {
+                    HeroGameIcon.Foreground = mediumBrush;
+                    HeroGameIcon.Visibility = Visibility.Visible;
+                }
+                if (HeroGameArtworkImage != null)
+                {
+                    HeroGameArtworkImage.Visibility = Visibility.Collapsed;
+                    HeroGameArtworkImage.Source = null;
+                }
+                if (HeroCardBackdropImage != null)
+                {
+                    HeroCardBackdropImage.Visibility = Visibility.Collapsed;
+                    HeroCardBackdropImage.Source = null;
+                }
+                if (HeroCardBackdropOverlay != null)
+                {
+                    HeroCardBackdropOverlay.Visibility = Visibility.Collapsed;
+                }
+                _lastLoadedArtworkBase64 = null;
+                _lastLoadedBackdropBase64 = null;
+
                 if (HeroGameIconBadge != null) HeroGameIconBadge.BorderBrush = cardStrokeBrush;
 
                 if (HeroGameStatusBadge != null)
@@ -1217,6 +1249,98 @@ namespace XboxGamingBar
 
             UpdateHeroSubtitle();
             UpdateProfileSegmentedUI();
+        }
+
+        private string _lastLoadedArtworkBase64 = null;
+        private string _lastLoadedBackdropBase64 = null;
+
+        private async void UpdateHeroArtworkUI()
+        {
+            if (runningGame == null || !runningGame.Value.IsValid()) return;
+
+            string currentArt = runningGame.Value.ArtworkBase64;
+            string currentBg = runningGame.Value.BackdropBase64;
+
+            // Load Cover Icon / Art Squircle
+            if (!string.IsNullOrWhiteSpace(currentArt))
+            {
+                if (_lastLoadedArtworkBase64 != currentArt)
+                {
+                    _lastLoadedArtworkBase64 = currentArt;
+                    var bmp = await ImageHelper.LoadFromBase64Async(currentArt);
+                    if (bmp != null && HeroGameArtworkImage != null)
+                    {
+                        HeroGameArtworkImage.Source = bmp;
+                        HeroGameArtworkImage.Visibility = Visibility.Visible;
+                        if (HeroGameIcon != null) HeroGameIcon.Visibility = Visibility.Collapsed;
+                    }
+                }
+            }
+            else
+            {
+                _lastLoadedArtworkBase64 = null;
+                if (HeroGameArtworkImage != null)
+                {
+                    HeroGameArtworkImage.Visibility = Visibility.Collapsed;
+                    HeroGameArtworkImage.Source = null;
+                }
+                if (HeroGameIcon != null) HeroGameIcon.Visibility = Visibility.Visible;
+            }
+
+            // Load Hero Card Backdrop Banner
+            if (!string.IsNullOrWhiteSpace(currentBg))
+            {
+                if (_lastLoadedBackdropBase64 != currentBg)
+                {
+                    _lastLoadedBackdropBase64 = currentBg;
+                    var bgBmp = await ImageHelper.LoadFromBase64Async(currentBg);
+                    if (bgBmp != null && HeroCardBackdropImage != null)
+                    {
+                        HeroCardBackdropImage.Source = bgBmp;
+                        HeroCardBackdropImage.Visibility = Visibility.Visible;
+                        if (HeroCardBackdropOverlay != null) HeroCardBackdropOverlay.Visibility = Visibility.Visible;
+                    }
+                }
+            }
+            else
+            {
+                _lastLoadedBackdropBase64 = null;
+                if (HeroCardBackdropImage != null)
+                {
+                    HeroCardBackdropImage.Visibility = Visibility.Collapsed;
+                    HeroCardBackdropImage.Source = null;
+                }
+                if (HeroCardBackdropOverlay != null) HeroCardBackdropOverlay.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void InitializeConsoleImmersionSettings()
+        {
+            if (ControllerHapticsToggle != null)
+            {
+                ControllerHapticsToggle.IsOn = HapticsManager.IsHapticsEnabled;
+            }
+            if (ConsoleAudioToggle != null)
+            {
+                ConsoleAudioToggle.IsOn = HapticsManager.IsAudioEnabled;
+            }
+        }
+
+        private void ControllerHapticsToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (ControllerHapticsToggle == null) return;
+            HapticsManager.IsHapticsEnabled = ControllerHapticsToggle.IsOn;
+            if (ControllerHapticsToggle.IsOn)
+            {
+                HapticsManager.VibrateClick();
+            }
+        }
+
+        private void ConsoleAudioToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (ConsoleAudioToggle == null) return;
+            HapticsManager.IsAudioEnabled = ConsoleAudioToggle.IsOn;
+            HapticsManager.VibrateClick();
         }
 
         private void UpdateHeroSubtitle()
@@ -2025,6 +2149,11 @@ namespace XboxGamingBar
 
         private void EnsureGameBarWidgetLayout()
         {
+            if (RootGrid != null && (double.IsNaN(RootGrid.Width) || RootGrid.Width <= 0))
+            {
+                RootGrid.Width = 500;
+                RootGrid.Height = 670;
+            }
             UpdateLayoutScaling();
         }
 
@@ -2066,6 +2195,46 @@ namespace XboxGamingBar
             }
         }
 
+        public async Task ApplyTargetWindowSizeAsync()
+        {
+            var targetSize = new Windows.Foundation.Size(Math.Round(500 * _currentUiScale), Math.Round(670 * _currentUiScale));
+            if (widget != null)
+            {
+                try
+                {
+                    Logger.Info($"Applying target Game Bar widget window size: {targetSize.Width}x{targetSize.Height} for UI scale: {_currentUiScale * 100:0}%");
+                    bool resized = await widget.TryResizeWindowAsync(targetSize);
+                    Logger.Info($"TryResizeWindowAsync result: {resized}");
+                }
+                catch (Exception ex)
+                {
+                    Logger.Warn($"Failed to resize Game Bar widget window: {ex.Message}");
+                }
+            }
+            else
+            {
+                try
+                {
+                    var appView = ApplicationView.GetForCurrentView();
+                    var currentSize = appView.VisibleBounds;
+                    if (Math.Abs(currentSize.Width - targetSize.Width) > 1 || Math.Abs(currentSize.Height - targetSize.Height) > 1)
+                    {
+                        appView.TryResizeView(targetSize);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.Warn($"Failed to resize standalone window: {ex.Message}");
+                }
+            }
+        }
+
+        private async void GamingWidget_Loaded(object sender, RoutedEventArgs e)
+        {
+            await ApplyTargetWindowSizeAsync();
+            UpdateLayoutScaling();
+        }
+
         private async void UiScaleSlider_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
         {
             if (UiScaleBadgeText == null) return;
@@ -2073,6 +2242,7 @@ namespace XboxGamingBar
             UiScaleBadgeText.Text = $"{percent}%";
 
             if (_isInitializingUiScale) return;
+            HapticsManager.VibrateTick();
 
             double newScale = percent / 100.0;
             if (Math.Abs(_currentUiScale - newScale) < 0.001) return;
@@ -2089,32 +2259,7 @@ namespace XboxGamingBar
             }
 
             UpdateLayoutScaling();
-
-            if (widget != null)
-            {
-                try
-                {
-                    var targetSize = new Windows.Foundation.Size(Math.Round(500 * _currentUiScale), Math.Round(670 * _currentUiScale));
-                    await widget.TryResizeWindowAsync(targetSize);
-                }
-                catch (Exception ex)
-                {
-                    Logger.Warn($"Failed to resize Game Bar widget window: {ex.Message}");
-                }
-            }
-            else
-            {
-                try
-                {
-                    var appView = ApplicationView.GetForCurrentView();
-                    var targetSize = new Windows.Foundation.Size(Math.Round(500 * _currentUiScale), Math.Round(670 * _currentUiScale));
-                    appView.TryResizeView(targetSize);
-                }
-                catch (Exception ex)
-                {
-                    Logger.Warn($"Failed to resize standalone window: {ex.Message}");
-                }
-            }
+            await ApplyTargetWindowSizeAsync();
         }
 
         private void JumpToVisibleTab(int targetIndex)
@@ -2130,6 +2275,15 @@ namespace XboxGamingBar
         private void NavigatePivot(int direction)
         {
             if (tabInfos == null || MainPivot == null) return;
+
+            if (direction < 0)
+            {
+                HapticsManager.VibrateTabSwitch(true);
+            }
+            else if (direction > 0)
+            {
+                HapticsManager.VibrateTabSwitch(false);
+            }
 
             var visibleTabs = tabInfos.Where(t => t.Item != null && t.Item.Visibility == Visibility.Visible).ToList();
             if (visibleTabs.Count <= 1) return;
@@ -2162,15 +2316,18 @@ namespace XboxGamingBar
             {
                 Logger.Info("Running as a Xbox Game Bar widget.");
                 EnsureGameBarWidgetLayout();
+                await ApplyTargetWindowSizeAsync();
                 await widget.CenterWindowAsync();
                 widget.RequestedThemeChanged += GamingWidget_RequestedThemeChanged;
                 widget.SettingsClicked += GamingWidget_SettingsClicked;
+                widget.VisibleChanged += GamingWidget_VisibleChanged;
                 EnsureWidgetActivity();
             }
             else
             {
                 Logger.Info("XboxGameBarWidget not available, probably running as an app instead of widget.");
                 EnsureStandaloneLayout();
+                await ApplyTargetWindowSizeAsync();
                 SetBackgroundColor();
             }
 
@@ -2698,6 +2855,14 @@ namespace XboxGamingBar
             await widget.ActivateSettingsAsync();
         }
 
+        private async void GamingWidget_VisibleChanged(XboxGameBarWidget sender, object args)
+        {
+            if (sender != null && sender.Visible)
+            {
+                await ApplyTargetWindowSizeAsync();
+            }
+        }
+
         private void SetBackgroundColor()
         {
             ElementTheme currentTheme;
@@ -2743,12 +2908,14 @@ namespace XboxGamingBar
 
         private void JudderFreeFPSToggle_Toggled(object sender, RoutedEventArgs e)
         {
+            HapticsManager.VibrateClick();
             UpdateFPSLimitSliderJudderFree();
         }
 
         private void FPSLimitJudderFreeSlider_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
         {
             if (isUpdatingJudderFreeSlider) return;
+            HapticsManager.VibrateTick();
 
             if (refreshRate != null && refreshRate.Value > 0)
             {

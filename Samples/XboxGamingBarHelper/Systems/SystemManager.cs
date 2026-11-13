@@ -14,6 +14,7 @@ using System.Timers;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using XboxGamingBarHelper.Utilities;
 
 namespace XboxGamingBarHelper.Systems
 {
@@ -566,14 +567,29 @@ namespace XboxGamingBarHelper.Systems
 
         private RunningGameOptions CreateGameOptions(ProcessWindow window, string customPath = null, string aumId = "", uint fps = 0)
         {
+            string targetPath = customPath ?? window.Path;
+            var art = ArtworkResolver.ResolveArtwork(window.Title, targetPath, (enhancedArt) =>
+            {
+                if (RunningGame.Value.IsValid() && RunningGame.Value.ProcessId == window.ProcessId)
+                {
+                    var updated = RunningGame.Value;
+                    updated.ArtworkBase64 = enhancedArt.ArtworkBase64;
+                    updated.BackdropBase64 = enhancedArt.BackdropBase64;
+                    RunningGame.SetValue(updated);
+                    Logger.Info($"Enhanced artwork applied to running game: {window.Title}");
+                }
+            });
+
             return new RunningGameOptions
             {
                 ProcessId = window.ProcessId,
                 Name = window.Title,
-                Path = customPath ?? window.Path,
+                Path = targetPath,
                 AumId = aumId,
                 FPS = fps,
-                IsForeground = window.IsForeground
+                IsForeground = window.IsForeground,
+                ArtworkBase64 = art.ArtworkBase64,
+                BackdropBase64 = art.BackdropBase64
             };
         }
 

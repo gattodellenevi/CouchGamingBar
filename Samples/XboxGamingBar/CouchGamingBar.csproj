@@ -170,6 +170,8 @@
     <Compile Include="ViewModels\AMDFeaturesViewModel.cs" />
     <Compile Include="ViewModels\SettingsViewModel.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
+    <Compile Include="Utilities\HapticsManager.cs" />
+    <Compile Include="Utilities\ImageHelper.cs" />
     <Compile Include="WidgetUIProperty.cs" />
   </ItemGroup>
   <ItemGroup>

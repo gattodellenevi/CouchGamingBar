@@ -8,5 +8,7 @@ namespace Shared.Data
         public string AumId { get; set; }
         public uint FPS { get; set; }
         public bool IsForeground { get; set; }
+        public string ArtworkBase64 { get; set; }
+        public string BackdropBase64 { get; set; }
     }
 }

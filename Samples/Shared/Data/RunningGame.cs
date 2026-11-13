@@ -21,12 +21,20 @@ namespace Shared.Data
         [XmlElement("IsForeground")]
         public bool IsForeground;
 
+        [XmlElement("ArtworkBase64")]
+        public string ArtworkBase64;
+
+        [XmlElement("BackdropBase64")]
+        public string BackdropBase64;
+
         public RunningGame(RunningGameOptions options)
         {
             ProcessId = options.ProcessId;
             GameId = new GameId(options.Name, options.Path, options.AumId);
             FPS = options.FPS;
             IsForeground = options.IsForeground;
+            ArtworkBase64 = options.ArtworkBase64 ?? string.Empty;
+            BackdropBase64 = options.BackdropBase64 ?? string.Empty;
         }
 
         public bool IsValid()
@@ -42,7 +50,9 @@ namespace Shared.Data
             if (ReferenceEquals(g1, null) || ReferenceEquals(g2, null))
                 return false;
 
-            return g1.GameId == g2.GameId;
+            return g1.GameId == g2.GameId &&
+                   g1.ArtworkBase64 == g2.ArtworkBase64 &&
+                   g1.BackdropBase64 == g2.BackdropBase64;
         }
 
         public static bool operator !=(RunningGame g1, RunningGame g2)
@@ -61,7 +71,10 @@ namespace Shared.Data
 
         public override int GetHashCode()
         {
-            return GameId.GetHashCode();
+            int hash = GameId.GetHashCode();
+            if (!string.IsNullOrEmpty(ArtworkBase64)) hash = (hash * 397) ^ ArtworkBase64.GetHashCode();
+            if (!string.IsNullOrEmpty(BackdropBase64)) hash = (hash * 397) ^ BackdropBase64.GetHashCode();
+            return hash;
         }
 
         // Export to xml string.
