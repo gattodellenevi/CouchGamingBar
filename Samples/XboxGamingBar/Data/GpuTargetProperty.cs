@@ -56,23 +56,30 @@ namespace XboxGamingBar.Data
                 return;
             }
 
-            var activeBrush = new SolidColorBrush(Color.FromArgb(255, 16, 124, 65)); // Xbox Green #107C41
-            var inactiveBrush = new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)); // Subtle transparent dark
+            var activeBrush = new SolidColorBrush(Color.FromArgb(255, 16, 124, 65));         // Xbox Green #107C41
+            var activeBorderBrush = new SolidColorBrush(Color.FromArgb(255, 22, 152, 80));   // Emerald Border #169850
+            var inactiveBrush = new SolidColorBrush(Color.FromArgb(255, 49, 49, 55));        // Elevated Slate #313137
+            var inactiveBorderBrush = new SolidColorBrush(Color.FromArgb(255, 68, 68, 77));  // Subtle Slate Border #44444D
             var whiteBrush = new SolidColorBrush(Colors.White);
+            var mutedTextBrush = new SolidColorBrush(Color.FromArgb(255, 208, 208, 216));    // #D0D0D8
 
             // UI = Discrete Button, AdditionalUI = Integrated Button
             if (target == 0)
             {
                 UI.Background = activeBrush;
+                UI.BorderBrush = activeBorderBrush;
                 UI.Foreground = whiteBrush;
                 AdditionalUI.Background = inactiveBrush;
-                AdditionalUI.Foreground = whiteBrush;
+                AdditionalUI.BorderBrush = inactiveBorderBrush;
+                AdditionalUI.Foreground = mutedTextBrush;
             }
             else
             {
                 UI.Background = inactiveBrush;
-                UI.Foreground = whiteBrush;
+                UI.BorderBrush = inactiveBorderBrush;
+                UI.Foreground = mutedTextBrush;
                 AdditionalUI.Background = activeBrush;
+                AdditionalUI.BorderBrush = activeBorderBrush;
                 AdditionalUI.Foreground = whiteBrush;
             }
         }

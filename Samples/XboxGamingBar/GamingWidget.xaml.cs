@@ -1400,31 +1400,29 @@ namespace XboxGamingBar
                                   !RunningGameText.Text.Equals("No Game Detected", StringComparison.OrdinalIgnoreCase) &&
                                   !RunningGameText.Text.Equals("No game detected", StringComparison.OrdinalIgnoreCase));
 
-            var xboxGreenBrush = Resources.ContainsKey("XboxGreenBrush")
-                ? (Brush)Resources["XboxGreenBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65));
-            var cardStrokeBrush = Resources.ContainsKey("CardStrokeColorDefaultBrush")
-                ? (Brush)Resources["CardStrokeColorDefaultBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(30, 255, 255, 255));
-            var mediumBrush = Resources.ContainsKey("SystemControlForegroundBaseMediumBrush")
-                ? (Brush)Resources["SystemControlForegroundBaseMediumBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 170, 170, 170));
+            var xboxGreenBrush = GetPerfResourceBrush("PerfGreenBrush", Windows.UI.Color.FromArgb(255, 16, 124, 65));
+            var emeraldHighlightBrush = GetPerfResourceBrush("PerfGreenHighlightTextBrush", Windows.UI.Color.FromArgb(255, 52, 211, 153));
+            var greenCardBgBrush = GetPerfResourceBrush("PerfGreenCardBgBrush", Windows.UI.Color.FromArgb(255, 26, 40, 32));
+            var cardBorderBrush = GetPerfResourceBrush("PerfCardBorderBrush", Windows.UI.Color.FromArgb(255, 54, 54, 60));
+            var badgeBgBrush = GetPerfResourceBrush("PerfValueBadgeBgBrush", Windows.UI.Color.FromArgb(255, 50, 50, 56));
+            var badgeBorderBrush = GetPerfResourceBrush("PerfValueBadgeBorderBrush", Windows.UI.Color.FromArgb(255, 72, 72, 82));
+            var mediumBrush = GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
 
             if (isGameRunning)
             {
-                if (HeroGameIcon != null) HeroGameIcon.Foreground = xboxGreenBrush;
+                if (HeroGameIcon != null) HeroGameIcon.Foreground = emeraldHighlightBrush;
                 if (HeroGameIconBadge != null) HeroGameIconBadge.BorderBrush = xboxGreenBrush;
 
                 if (HeroGameStatusBadge != null)
                 {
-                    HeroGameStatusBadge.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(32, 16, 124, 65));
+                    HeroGameStatusBadge.Background = greenCardBgBrush;
                     HeroGameStatusBadge.BorderBrush = xboxGreenBrush;
                 }
-                if (HeroGameStatusDot != null) HeroGameStatusDot.Fill = xboxGreenBrush;
+                if (HeroGameStatusDot != null) HeroGameStatusDot.Fill = emeraldHighlightBrush;
                 if (HeroGameStatusBadgeText != null)
                 {
                     HeroGameStatusBadgeText.Text = "RUNNING";
-                    HeroGameStatusBadgeText.Foreground = xboxGreenBrush;
+                    HeroGameStatusBadgeText.Foreground = emeraldHighlightBrush;
                 }
                 if (HeroForceCloseButton != null) HeroForceCloseButton.Visibility = Visibility.Visible;
 
@@ -1455,12 +1453,12 @@ namespace XboxGamingBar
                 _lastLoadedArtworkBase64 = null;
                 _lastLoadedBackdropBase64 = null;
 
-                if (HeroGameIconBadge != null) HeroGameIconBadge.BorderBrush = cardStrokeBrush;
+                if (HeroGameIconBadge != null) HeroGameIconBadge.BorderBrush = cardBorderBrush;
 
                 if (HeroGameStatusBadge != null)
                 {
-                    HeroGameStatusBadge.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(20, 255, 255, 255));
-                    HeroGameStatusBadge.BorderBrush = cardStrokeBrush;
+                    HeroGameStatusBadge.Background = badgeBgBrush;
+                    HeroGameStatusBadge.BorderBrush = badgeBorderBrush;
                 }
                 if (HeroGameStatusDot != null) HeroGameStatusDot.Fill = mediumBrush;
                 if (HeroGameStatusBadgeText != null)
@@ -1614,14 +1612,10 @@ namespace XboxGamingBar
                                   !RunningGameText.Text.Equals("No game detected", StringComparison.OrdinalIgnoreCase));
             bool isPerGameOn = PerGameProfileToggle != null && PerGameProfileToggle.IsOn;
 
-            var xboxGreenBrush = Resources.ContainsKey("XboxGreenBrush")
-                ? (Brush)Resources["XboxGreenBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65));
+            var xboxGreenBrush = GetPerfResourceBrush("PerfGreenBrush", Windows.UI.Color.FromArgb(255, 16, 124, 65));
             var transparentBrush = new SolidColorBrush(Windows.UI.Colors.Transparent);
             var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
-            var mediumBrush = Resources.ContainsKey("SystemControlForegroundBaseMediumBrush")
-                ? (Brush)Resources["SystemControlForegroundBaseMediumBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 170, 170, 170));
+            var mediumBrush = GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
 
             // Global Segment
             if (!isPerGameOn)
@@ -1807,6 +1801,47 @@ namespace XboxGamingBar
             LimitFPSToggle.IsOn = newState;
         }
 
+        private enum QuickBadgeVisualState
+        {
+            Active,
+            Warning,
+            Inactive
+        }
+
+        private void ApplyQuickBadgeState(FontIcon icon, Border badge, TextBlock badgeText, QuickBadgeVisualState state)
+        {
+            switch (state)
+            {
+                case QuickBadgeVisualState.Active:
+                    if (icon != null) icon.Foreground = GetPerfResourceBrush("PerfGreenHighlightTextBrush", Windows.UI.Color.FromArgb(255, 52, 211, 153));
+                    if (badgeText != null) badgeText.Foreground = new SolidColorBrush(Windows.UI.Colors.White);
+                    if (badge != null)
+                    {
+                        badge.Background = GetPerfResourceBrush("PerfGreenBrush", Windows.UI.Color.FromArgb(255, 16, 124, 65));
+                        badge.BorderBrush = GetPerfResourceBrush("PerfGreenBorderBrush", Windows.UI.Color.FromArgb(255, 22, 152, 80));
+                    }
+                    break;
+                case QuickBadgeVisualState.Warning:
+                    if (icon != null) icon.Foreground = GetPerfResourceBrush("PerfAmberTextBrush", Windows.UI.Color.FromArgb(255, 245, 158, 11));
+                    if (badgeText != null) badgeText.Foreground = GetPerfResourceBrush("PerfAmberTextBrush", Windows.UI.Color.FromArgb(255, 245, 158, 11));
+                    if (badge != null)
+                    {
+                        badge.Background = GetPerfResourceBrush("PerfAmberBgBrush", Windows.UI.Color.FromArgb(255, 45, 35, 5));
+                        badge.BorderBrush = GetPerfResourceBrush("PerfAmberBorderBrush", Windows.UI.Color.FromArgb(255, 202, 138, 4));
+                    }
+                    break;
+                default:
+                    if (icon != null) icon.Foreground = GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
+                    if (badgeText != null) badgeText.Foreground = GetPerfResourceBrush("PerfGrayBadgeTextBrush", Windows.UI.Color.FromArgb(255, 208, 208, 216));
+                    if (badge != null)
+                    {
+                        badge.Background = GetPerfResourceBrush("PerfGrayBadgeBgBrush", Windows.UI.Color.FromArgb(255, 58, 58, 64));
+                        badge.BorderBrush = GetPerfResourceBrush("PerfGrayBadgeBorderBrush", Windows.UI.Color.FromArgb(255, 82, 82, 91));
+                    }
+                    break;
+            }
+        }
+
         private async void UpdateQuickOSDButtonUI(int level)
         {
             if (Dispatcher != null && !Dispatcher.HasThreadAccess)
@@ -1818,34 +1853,17 @@ namespace XboxGamingBar
             if (QuickOSDToggleButton == null || QuickOSDSubtitleText == null || QuickOSDBadge == null || QuickOSDBadgeText == null)
                 return;
 
-            var greenBrush = Resources.ContainsKey("XboxGreenBrush")
-                ? (SolidColorBrush)Resources["XboxGreenBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65));
-            var mutedBrush = (Brush)Resources["SystemControlForegroundBaseMediumBrush"];
-            var offBgBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 58, 58, 58)); // #3A3A3A
-            var offTextBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 204, 204, 204)); // #CCCCCC
-            var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
-
             ViewModel.QuickAccess.UpdateOsdUI(level, App.Connection != null, IsRTSSRunning, rtssElevation != null ? rtssElevation.Value : -1, _lastActiveOsdLevel);
 
             QuickOSDToggleButton.IsEnabled = ViewModel.QuickAccess.IsOsdButtonEnabled;
             QuickOSDSubtitleText.Text = ViewModel.QuickAccess.OsdSubtitle;
             QuickOSDBadgeText.Text = ViewModel.QuickAccess.OsdBadgeText;
 
-            if (ViewModel.QuickAccess.IsOsdActive)
-            {
-                if (QuickOSDIcon != null) QuickOSDIcon.Foreground = greenBrush;
-                QuickOSDBadgeText.Foreground = whiteBrush;
-                QuickOSDBadge.Background = greenBrush;
-                QuickOSDBadge.BorderBrush = greenBrush;
-            }
-            else
-            {
-                if (QuickOSDIcon != null) QuickOSDIcon.Foreground = mutedBrush;
-                QuickOSDBadgeText.Foreground = offTextBrush;
-                QuickOSDBadge.Background = offBgBrush;
-                QuickOSDBadge.BorderBrush = offBgBrush;
-            }
+            ApplyQuickBadgeState(
+                QuickOSDIcon,
+                QuickOSDBadge,
+                QuickOSDBadgeText,
+                ViewModel.QuickAccess.IsOsdActive ? QuickBadgeVisualState.Active : QuickBadgeVisualState.Inactive);
         }
 
         private async void UpdateQuickFPSLimitButtonUI()
@@ -1859,14 +1877,6 @@ namespace XboxGamingBar
             if (QuickFPSLimitToggleButton == null || QuickFPSLimitSubtitleText == null || QuickFPSLimitBadge == null || QuickFPSLimitBadgeText == null)
                 return;
 
-            var greenBrush = Resources.ContainsKey("XboxGreenBrush")
-                ? (SolidColorBrush)Resources["XboxGreenBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65));
-            var mutedBrush = (Brush)Resources["SystemControlForegroundBaseMediumBrush"];
-            var offBgBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 58, 58, 58)); // #3A3A3A
-            var offTextBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 204, 204, 204)); // #CCCCCC
-            var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
-
             bool isLimitOn = LimitFPSToggle != null && LimitFPSToggle.IsOn;
             int fpsValue = (FPSLimitSlider != null && FPSLimitSlider.Value > 0) ? (int)FPSLimitSlider.Value : 60;
 
@@ -1876,28 +1886,10 @@ namespace XboxGamingBar
             QuickFPSLimitSubtitleText.Text = ViewModel.QuickAccess.FpsLimitSubtitle;
             QuickFPSLimitBadgeText.Text = ViewModel.QuickAccess.FpsLimitBadgeText;
 
-            if (ViewModel.QuickAccess.IsFpsLimitMismatch)
-            {
-                if (QuickFPSLimitIcon != null) QuickFPSLimitIcon.Foreground = mutedBrush;
-                QuickFPSLimitBadgeText.Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 245, 158, 11)); // Amber
-                var amberBg = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 45, 35, 5));
-                QuickFPSLimitBadge.Background = amberBg;
-                QuickFPSLimitBadge.BorderBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 202, 138, 4));
-            }
-            else if (ViewModel.QuickAccess.IsFpsLimitActive)
-            {
-                if (QuickFPSLimitIcon != null) QuickFPSLimitIcon.Foreground = greenBrush;
-                QuickFPSLimitBadgeText.Foreground = whiteBrush;
-                QuickFPSLimitBadge.Background = greenBrush;
-                QuickFPSLimitBadge.BorderBrush = greenBrush;
-            }
-            else
-            {
-                if (QuickFPSLimitIcon != null) QuickFPSLimitIcon.Foreground = mutedBrush;
-                QuickFPSLimitBadgeText.Foreground = offTextBrush;
-                QuickFPSLimitBadge.Background = offBgBrush;
-                QuickFPSLimitBadge.BorderBrush = offBgBrush;
-            }
+            var state = ViewModel.QuickAccess.IsFpsLimitMismatch
+                ? QuickBadgeVisualState.Warning
+                : (ViewModel.QuickAccess.IsFpsLimitActive ? QuickBadgeVisualState.Active : QuickBadgeVisualState.Inactive);
+            ApplyQuickBadgeState(QuickFPSLimitIcon, QuickFPSLimitBadge, QuickFPSLimitBadgeText, state);
         }
 
         private async void QuickSteamOverlayButton_Click(object sender, RoutedEventArgs e)
@@ -1978,34 +1970,17 @@ namespace XboxGamingBar
             if (QuickHDRToggleButton == null || QuickHDRSubtitleText == null || QuickHDRBadge == null || QuickHDRBadgeText == null)
                 return;
 
-            var greenBrush = Resources.ContainsKey("XboxGreenBrush")
-                ? (SolidColorBrush)Resources["XboxGreenBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65));
-            var mutedBrush = (Brush)Resources["SystemControlForegroundBaseMediumBrush"];
-            var offBgBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 58, 58, 58)); // #3A3A3A
-            var offTextBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 204, 204, 204)); // #CCCCCC
-            var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
-
             ViewModel.QuickAccess.UpdateHdrUI(isEnabled, isSupported);
 
             QuickHDRToggleButton.IsEnabled = ViewModel.QuickAccess.IsHdrButtonEnabled;
             QuickHDRSubtitleText.Text = ViewModel.QuickAccess.HdrSubtitle;
             QuickHDRBadgeText.Text = ViewModel.QuickAccess.HdrBadgeText;
 
-            if (ViewModel.QuickAccess.IsHdrActive)
-            {
-                if (QuickHDRIcon != null) QuickHDRIcon.Foreground = greenBrush;
-                QuickHDRBadgeText.Foreground = whiteBrush;
-                QuickHDRBadge.Background = greenBrush;
-                QuickHDRBadge.BorderBrush = greenBrush;
-            }
-            else
-            {
-                if (QuickHDRIcon != null) QuickHDRIcon.Foreground = mutedBrush;
-                QuickHDRBadgeText.Foreground = offTextBrush;
-                QuickHDRBadge.Background = offBgBrush;
-                QuickHDRBadge.BorderBrush = offBgBrush;
-            }
+            ApplyQuickBadgeState(
+                QuickHDRIcon,
+                QuickHDRBadge,
+                QuickHDRBadgeText,
+                ViewModel.QuickAccess.IsHdrActive ? QuickBadgeVisualState.Active : QuickBadgeVisualState.Inactive);
         }
 
         private void InitializeViewModelBindings()
@@ -2067,7 +2042,9 @@ namespace XboxGamingBar
             if (osd != null) osd.PropertyChanged += (s, e) => { ViewModel.Performance.OsdLevel = osd.Value; UpdateOSDSegmentedButtons(osd.Value); UpdateQuickOSDButtonUI(osd.Value); };
             if (osdTextSize != null) osdTextSize.PropertyChanged += (s, e) => { ViewModel.Performance.OsdTextSize = osdTextSize.Value; };
 
-            if (amdSettingsSupported != null) amdSettingsSupported.PropertyChanged += (s, e) => { ViewModel.AMD.IsAmdSettingsSupported = amdSettingsSupported.Value; };
+            if (amdSettingsSupported != null) amdSettingsSupported.PropertyChanged += (s, e) => { ViewModel.AMD.IsAmdSettingsSupported = amdSettingsSupported.Value; UpdateGpuTabAccent(); };
+            if (nvidiaVSyncSupported != null) nvidiaVSyncSupported.PropertyChanged += (s, e) => { UpdateGpuTabAccent(); };
+            if (activeGpu != null) activeGpu.PropertyChanged += (s, e) => { UpdateGpuTabAccent(); };
             if (amdRadeonSuperResolutionSupported != null) amdRadeonSuperResolutionSupported.PropertyChanged += (s, e) => { ViewModel.AMD.IsRsrSupported = amdRadeonSuperResolutionSupported.Value; };
             if (amdRadeonSuperResolutionEnabled != null) amdRadeonSuperResolutionEnabled.PropertyChanged += (s, e) => { ViewModel.AMD.IsRsrEnabled = amdRadeonSuperResolutionEnabled.Value; };
             if (amdRadeonSuperResolutionSharpness != null) amdRadeonSuperResolutionSharpness.PropertyChanged += (s, e) => { ViewModel.AMD.RsrSharpness = amdRadeonSuperResolutionSharpness.Value; };
@@ -2154,19 +2131,13 @@ namespace XboxGamingBar
 
         private void InitializeTabNavigation()
         {
-            var quickAccessColor = Windows.UI.Color.FromArgb(255, 0, 210, 106);    // #00D26A Emerald Green
-            var performanceColor = Windows.UI.Color.FromArgb(255, 255, 140, 0);   // #FF8C00 Flame Orange
-            var shortcutsColor = Windows.UI.Color.FromArgb(255, 168, 85, 247);    // #A855F7 Electric Violet
-            var cursorColor = Windows.UI.Color.FromArgb(255, 0, 229, 255);       // #00E5FF Precision Cyan
-            var systemColor = Windows.UI.Color.FromArgb(255, 41, 121, 255);      // #2979FF Azure Blue
-            var gpuConfigColor = Windows.UI.Color.FromArgb(255, 255, 23, 68);     // #FF1744 Radeon Ruby / Crimson
-
-            var quickAccessBrush = Resources.ContainsKey("TabQuickAccessBrush") ? (SolidColorBrush)Resources["TabQuickAccessBrush"] : new SolidColorBrush(quickAccessColor);
-            var performanceBrush = Resources.ContainsKey("TabPerformanceBrush") ? (SolidColorBrush)Resources["TabPerformanceBrush"] : new SolidColorBrush(performanceColor);
-            var shortcutsBrush = Resources.ContainsKey("TabShortcutsBrush") ? (SolidColorBrush)Resources["TabShortcutsBrush"] : new SolidColorBrush(shortcutsColor);
-            var cursorBrush = Resources.ContainsKey("TabCursorBrush") ? (SolidColorBrush)Resources["TabCursorBrush"] : new SolidColorBrush(cursorColor);
-            var systemBrush = Resources.ContainsKey("TabSystemBrush") ? (SolidColorBrush)Resources["TabSystemBrush"] : new SolidColorBrush(systemColor);
-            var gpuConfigBrush = Resources.ContainsKey("TabGpuConfigBrush") ? (SolidColorBrush)Resources["TabGpuConfigBrush"] : new SolidColorBrush(gpuConfigColor);
+            var emeraldColor = Windows.UI.Color.FromArgb(255, 52, 211, 153);       // #34D399 Xbox Emerald Highlight
+            var quickAccessBrush = Resources.ContainsKey("TabQuickAccessBrush") ? (SolidColorBrush)Resources["TabQuickAccessBrush"] : new SolidColorBrush(emeraldColor);
+            var performanceBrush = Resources.ContainsKey("TabPerformanceBrush") ? (SolidColorBrush)Resources["TabPerformanceBrush"] : new SolidColorBrush(emeraldColor);
+            var shortcutsBrush = Resources.ContainsKey("TabShortcutsBrush") ? (SolidColorBrush)Resources["TabShortcutsBrush"] : new SolidColorBrush(emeraldColor);
+            var cursorBrush = Resources.ContainsKey("TabCursorBrush") ? (SolidColorBrush)Resources["TabCursorBrush"] : new SolidColorBrush(emeraldColor);
+            var systemBrush = Resources.ContainsKey("TabSystemBrush") ? (SolidColorBrush)Resources["TabSystemBrush"] : new SolidColorBrush(emeraldColor);
+            var gpuConfigBrush = Resources.ContainsKey("TabGpuConfigBrush") ? (SolidColorBrush)Resources["TabGpuConfigBrush"] : new SolidColorBrush(emeraldColor);
 
             tabInfos = new List<TabNavigationInfo>
             {
@@ -2177,7 +2148,7 @@ namespace XboxGamingBar
                     ShortName = "Quick",
                     Glyph = "\uEC7A",
                     AccentBrush = quickAccessBrush,
-                    AccentColor = quickAccessColor,
+                    AccentColor = emeraldColor,
                     TabButton = NavTabButton_QuickAccess,
                     BadgeBorder = NavTabBorder_QuickAccess,
                     IconElement = NavTabIcon_QuickAccess,
@@ -2190,7 +2161,7 @@ namespace XboxGamingBar
                     ShortName = "Perf",
                     Glyph = "\uE9D2",
                     AccentBrush = performanceBrush,
-                    AccentColor = performanceColor,
+                    AccentColor = emeraldColor,
                     TabButton = NavTabButton_Performance,
                     BadgeBorder = NavTabBorder_Performance,
                     IconElement = NavTabIcon_Performance,
@@ -2203,7 +2174,7 @@ namespace XboxGamingBar
                     ShortName = "Keys",
                     Glyph = "\uE765",
                     AccentBrush = shortcutsBrush,
-                    AccentColor = shortcutsColor,
+                    AccentColor = emeraldColor,
                     TabButton = NavTabButton_Shortcuts,
                     BadgeBorder = NavTabBorder_Shortcuts,
                     IconElement = NavTabIcon_Shortcuts,
@@ -2216,7 +2187,7 @@ namespace XboxGamingBar
                     ShortName = "Cursor",
                     Glyph = "\uE962",
                     AccentBrush = cursorBrush,
-                    AccentColor = cursorColor,
+                    AccentColor = emeraldColor,
                     TabButton = NavTabButton_Cursor,
                     BadgeBorder = NavTabBorder_Cursor,
                     IconElement = NavTabIcon_Cursor,
@@ -2229,7 +2200,7 @@ namespace XboxGamingBar
                     ShortName = "System",
                     Glyph = "\uE770",
                     AccentBrush = systemBrush,
-                    AccentColor = systemColor,
+                    AccentColor = emeraldColor,
                     TabButton = NavTabButton_System,
                     BadgeBorder = NavTabBorder_System,
                     IconElement = NavTabIcon_System,
@@ -2242,7 +2213,7 @@ namespace XboxGamingBar
                     ShortName = "GPU",
                     Glyph = "\uE7F4",
                     AccentBrush = gpuConfigBrush,
-                    AccentColor = gpuConfigColor,
+                    AccentColor = emeraldColor,
                     TabButton = NavTabButton_GpuConfig,
                     BadgeBorder = NavTabBorder_GpuConfig,
                     IconElement = NavTabIcon_GpuConfig,
@@ -2253,6 +2224,46 @@ namespace XboxGamingBar
             if (GpuConfigPivotItem != null)
             {
                 GpuConfigPivotItem.RegisterPropertyChangedCallback(UIElement.VisibilityProperty, (s, e) => UpdateTabNavigationHUD());
+            }
+
+            UpdateGpuTabAccent();
+        }
+
+        private async void UpdateGpuTabAccent()
+        {
+            if (Dispatcher != null && !Dispatcher.HasThreadAccess)
+            {
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => UpdateGpuTabAccent());
+                return;
+            }
+
+            if (tabInfos == null) return;
+            var gpuTab = tabInfos.FirstOrDefault(t => t.Item == GpuConfigPivotItem);
+            if (gpuTab == null) return;
+
+            string gpuData = activeGpu?.Value ?? string.Empty;
+            var parts = gpuData.Split('|');
+            string vendor = parts.Length > 2 ? parts[2] : string.Empty;
+
+            bool isNvidia = string.Equals(vendor, "Nvidia", StringComparison.OrdinalIgnoreCase)
+                || (string.IsNullOrEmpty(vendor) && nvidiaVSyncSupported != null && nvidiaVSyncSupported.Value && (amdSettingsSupported == null || !amdSettingsSupported.Value));
+            bool isAmd = string.Equals(vendor, "Amd", StringComparison.OrdinalIgnoreCase)
+                || (string.IsNullOrEmpty(vendor) && amdSettingsSupported != null && amdSettingsSupported.Value);
+
+            if (isNvidia)
+            {
+                gpuTab.AccentColor = Windows.UI.Color.FromArgb(255, 142, 214, 0); // #8ED600 GeForce Lime
+                gpuTab.AccentBrush = GetPerfResourceBrush("GeForceHighlightBrush", gpuTab.AccentColor);
+            }
+            else if (isAmd)
+            {
+                gpuTab.AccentColor = Windows.UI.Color.FromArgb(255, 255, 77, 84); // #FF4D54 Radeon Crimson
+                gpuTab.AccentBrush = GetPerfResourceBrush("RadeonHighlightBrush", gpuTab.AccentColor);
+            }
+            else
+            {
+                gpuTab.AccentColor = Windows.UI.Color.FromArgb(255, 52, 211, 153); // #34D399 Xbox Emerald
+                gpuTab.AccentBrush = GetPerfResourceBrush("TabGpuConfigBrush", gpuTab.AccentColor);
             }
 
             UpdateTabNavigationHUD();
@@ -2271,10 +2282,7 @@ namespace XboxGamingBar
         {
             if (tabInfos == null || MainPivot == null) return;
 
-            var mediumBrush = Resources.ContainsKey("SystemControlForegroundBaseMediumBrush")
-                ? (Brush)Resources["SystemControlForegroundBaseMediumBrush"]
-                : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 170, 170, 170));
-
+            var mediumBrush = GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
             var transparentBrush = new SolidColorBrush(Windows.UI.Colors.Transparent);
             var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
 
@@ -2289,7 +2297,7 @@ namespace XboxGamingBar
                 bool isActive = (tab.Item == MainPivot.SelectedItem);
                 if (isActive)
                 {
-                    // Active badge style: colored border, subtle glow tint, full opacity icon, white bold label
+                    // Active badge style: accent border, subtle tint background, full opacity icon, white bold label
                     tab.BadgeBorder.BorderBrush = tab.AccentBrush;
                     tab.BadgeBorder.BorderThickness = new Thickness(1.5);
                     tab.BadgeBorder.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(38, tab.AccentColor.R, tab.AccentColor.G, tab.AccentColor.B));
@@ -2300,11 +2308,11 @@ namespace XboxGamingBar
                 }
                 else
                 {
-                    // Inactive badge style: transparent border & background, distinct colored icon, muted label
+                    // Inactive badge style: transparent pill, neutral muted icon and label to avoid visual clutter
                     tab.BadgeBorder.BorderBrush = transparentBrush;
                     tab.BadgeBorder.BorderThickness = new Thickness(1.5);
                     tab.BadgeBorder.Background = transparentBrush;
-                    tab.IconElement.Foreground = tab.AccentBrush;
+                    tab.IconElement.Foreground = mediumBrush;
                     tab.IconElement.Opacity = 0.85;
                     tab.LabelElement.Foreground = mediumBrush;
                     tab.LabelElement.FontWeight = Windows.UI.Text.FontWeights.SemiBold;
@@ -3248,37 +3256,12 @@ namespace XboxGamingBar
 
             if (QuickHDRStatusBadge != null && QuickHDRStatusBadgeText != null)
             {
-                var greenBrush = Resources.ContainsKey("XboxGreenBrush")
-                    ? (SolidColorBrush)Resources["XboxGreenBrush"]
-                    : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65));
-                var offBgBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 58, 58, 58)); // #3A3A3A
-                var offTextBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 204, 204, 204)); // #CCCCCC
-                var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
-
-                if (isSupported)
-                {
-                    if (isEnabled)
-                    {
-                        QuickHDRStatusBadgeText.Text = "HDR ON";
-                        QuickHDRStatusBadgeText.Foreground = whiteBrush;
-                        QuickHDRStatusBadge.Background = greenBrush;
-                        QuickHDRStatusBadge.BorderBrush = greenBrush;
-                    }
-                    else
-                    {
-                        QuickHDRStatusBadgeText.Text = "HDR OFF";
-                        QuickHDRStatusBadgeText.Foreground = offTextBrush;
-                        QuickHDRStatusBadge.Background = offBgBrush;
-                        QuickHDRStatusBadge.BorderBrush = offBgBrush;
-                    }
-                }
-                else
-                {
-                    QuickHDRStatusBadgeText.Text = "SDR";
-                    QuickHDRStatusBadgeText.Foreground = offTextBrush;
-                    QuickHDRStatusBadge.Background = offBgBrush;
-                    QuickHDRStatusBadge.BorderBrush = offBgBrush;
-                }
+                QuickHDRStatusBadgeText.Text = isSupported ? (isEnabled ? "HDR ON" : "HDR OFF") : "SDR";
+                ApplyQuickBadgeState(
+                    null,
+                    QuickHDRStatusBadge,
+                    QuickHDRStatusBadgeText,
+                    (isSupported && isEnabled) ? QuickBadgeVisualState.Active : QuickBadgeVisualState.Inactive);
             }
         }
 
@@ -3288,9 +3271,9 @@ namespace XboxGamingBar
             bool isRunning = IsRTSSRunning;
             ViewModel.QuickAccess.UpdateRtssSummary(App.Connection != null, isRunning, rtssElevation != null ? rtssElevation.Value : 0, IsElevationMismatch);
             QuickRTSSStatusText.Text = isRunning ? "RTSS Active" : "RTSS Offline";
-            var greenBrush = Resources.ContainsKey("XboxGreenBrush") ? (SolidColorBrush)Resources["XboxGreenBrush"] : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65));
-            var grayBrush = new SolidColorBrush(Windows.UI.Colors.Gray);
-            QuickRTSSStatusDot.Fill = isRunning ? greenBrush : grayBrush;
+            QuickRTSSStatusDot.Fill = isRunning
+                ? GetPerfResourceBrush("PerfGreenHighlightTextBrush", Windows.UI.Color.FromArgb(255, 52, 211, 153))
+                : GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
         }
 
         private void ShowStandardFPSLimitSlider(int maxRefresh)

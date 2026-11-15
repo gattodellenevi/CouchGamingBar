@@ -12,9 +12,12 @@ namespace XboxGamingBar.Data
     {
         private readonly TextBlock subtitleText;
 
-        private static readonly Color ElevatedColor = Color.FromArgb(255, 16, 124, 65); // Xbox Green #107C41
-        private static readonly Color StandardColor = Color.FromArgb(255, 202, 138, 4); // Amber #CA8A04
-        private static readonly Color OfflineColor = Color.FromArgb(255, 90, 90, 90);   // Muted Gray #5A5A5A
+        private static readonly Color ElevatedColor = Color.FromArgb(255, 16, 124, 65);         // Xbox Green #107C41
+        private static readonly Color ElevatedBorderColor = Color.FromArgb(255, 22, 152, 80);   // Emerald Border #169850
+        private static readonly Color StandardColor = Color.FromArgb(255, 202, 138, 4);          // Amber #CA8A04
+        private static readonly Color OfflineColor = Color.FromArgb(255, 58, 58, 64);          // Neutral Slate #3A3A40
+        private static readonly Color OfflineBorderColor = Color.FromArgb(255, 82, 82, 91);    // Neutral Border #52525B
+        private static readonly Color OfflineTextColor = Color.FromArgb(255, 208, 208, 216);   // Muted Light Text #D0D0D8
         private static readonly Color WhiteColor = Colors.White;
 
         public HelperElevationProperty(Border inBadgeBorder, TextBlock inBadgeText, TextBlock inSubtitleText, Page inOwner)
@@ -91,9 +94,9 @@ namespace XboxGamingBar.Data
             if (!isConnected)
             {
                 UI.Background = new SolidColorBrush(OfflineColor);
-                UI.BorderBrush = new SolidColorBrush(OfflineColor);
+                UI.BorderBrush = new SolidColorBrush(OfflineBorderColor);
                 AdditionalUI.Text = "OFFLINE";
-                AdditionalUI.Foreground = new SolidColorBrush(WhiteColor);
+                AdditionalUI.Foreground = new SolidColorBrush(OfflineTextColor);
                 if (subtitleText != null)
                 {
                     subtitleText.Text = "Helper process is not running or disconnected";
@@ -102,7 +105,7 @@ namespace XboxGamingBar.Data
             else if (isElevated)
             {
                 UI.Background = new SolidColorBrush(ElevatedColor);
-                UI.BorderBrush = new SolidColorBrush(ElevatedColor);
+                UI.BorderBrush = new SolidColorBrush(ElevatedBorderColor);
                 AdditionalUI.Text = "ELEVATED";
                 AdditionalUI.Foreground = new SolidColorBrush(WhiteColor);
                 if (subtitleText != null)

@@ -1,8 +1,10 @@
 using Shared.Enums;
 using System;
 using System.Threading.Tasks;
+using Windows.UI;
 using Windows.UI.Core;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Media;
 
 namespace XboxGamingBar.Data
 {
@@ -56,7 +58,44 @@ namespace XboxGamingBar.Data
                 {
                     AdditionalUI.Text = "GPU";
                 }
+                ApplyVendorBadgeStyle(string.Empty);
             });
+        }
+
+        private void ApplyVendorBadgeStyle(string vendor)
+        {
+            Color bg;
+            Color border;
+            Color text;
+
+            if (string.Equals(vendor, "Nvidia", StringComparison.OrdinalIgnoreCase))
+            {
+                bg = Color.FromArgb(255, 29, 38, 18);      // #1D2612 GeForce Banner BG
+                border = Color.FromArgb(255, 77, 124, 15); // #4D7C0F GeForce Border
+                text = Color.FromArgb(255, 142, 214, 0);   // #8ED600 GeForce Highlight
+            }
+            else if (string.Equals(vendor, "Amd", StringComparison.OrdinalIgnoreCase))
+            {
+                bg = Color.FromArgb(255, 43, 22, 24);      // #2B1618 Radeon Banner BG
+                border = Color.FromArgb(255, 127, 29, 29); // #7F1D1D Radeon Border
+                text = Color.FromArgb(255, 255, 77, 84);   // #FF4D54 Radeon Highlight
+            }
+            else
+            {
+                bg = Color.FromArgb(255, 50, 50, 56);      // #323238 Neutral Value Badge
+                border = Color.FromArgb(255, 72, 72, 82);  // #484852 Neutral Badge Border
+                text = Colors.White;
+            }
+
+            if (badgeBorder != null)
+            {
+                badgeBorder.Background = new SolidColorBrush(bg);
+                badgeBorder.BorderBrush = new SolidColorBrush(border);
+            }
+            if (AdditionalUI != null)
+            {
+                AdditionalUI.Foreground = new SolidColorBrush(text);
+            }
         }
 
         private void UpdateUI(string data)
@@ -76,6 +115,7 @@ namespace XboxGamingBar.Data
                 {
                     AdditionalUI.Text = "GPU";
                 }
+                ApplyVendorBadgeStyle(string.Empty);
                 return;
             }
 
@@ -83,12 +123,14 @@ namespace XboxGamingBar.Data
             var parts = data.Split('|');
             string gpuName = parts[0];
             string type = parts.Length > 1 ? parts[1] : "Discrete";
+            string vendor = parts.Length > 2 ? parts[2] : string.Empty;
 
             UI.Text = $"ACTIVE GPU: {gpuName}";
             if (AdditionalUI != null)
             {
                 AdditionalUI.Text = $"{type} GPU";
             }
+            ApplyVendorBadgeStyle(vendor);
         }
 
         protected override bool ShouldSendNotifyMessage()

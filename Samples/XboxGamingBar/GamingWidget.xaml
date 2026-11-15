@@ -29,20 +29,28 @@
         <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#107C41"/>
         <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="#FFFFFF"/>
 
-        <!-- Brand Accent Colors -->
-        <SolidColorBrush x:Key="RadeonRubyBrush" Color="#ED1C24"/>
-        <SolidColorBrush x:Key="GeForceGreenBrush" Color="#76B900"/>
+        <!-- Brand & GPU Vendor Accent Colors -->
         <SolidColorBrush x:Key="XboxGreenBrush" Color="#107C41"/>
+        <SolidColorBrush x:Key="GeForceGreenBrush" Color="#76B900"/>
+        <SolidColorBrush x:Key="GeForceHighlightBrush" Color="#8ED600"/>
+        <SolidColorBrush x:Key="GeForceBannerBgBrush" Color="#1D2612"/>
+        <SolidColorBrush x:Key="GeForceBannerBorderBrush" Color="#4D7C0F"/>
+        <SolidColorBrush x:Key="RadeonRubyBrush" Color="#ED1C24"/>
+        <SolidColorBrush x:Key="RadeonHighlightBrush" Color="#FF4D54"/>
+        <SolidColorBrush x:Key="RadeonBannerBgBrush" Color="#2B1618"/>
+        <SolidColorBrush x:Key="RadeonBannerBorderBrush" Color="#7F1D1D"/>
+        <SolidColorBrush x:Key="RadeonBadgeBgBrush" Color="#3B181B"/>
 
-        <!-- Tab Navigation Distinct Accent Colors -->
-        <SolidColorBrush x:Key="TabQuickAccessBrush" Color="#00D26A"/>
-        <SolidColorBrush x:Key="TabPerformanceBrush" Color="#FF8C00"/>
-        <SolidColorBrush x:Key="TabShortcutsBrush" Color="#A855F7"/>
-        <SolidColorBrush x:Key="TabCursorBrush" Color="#00E5FF"/>
-        <SolidColorBrush x:Key="TabSystemBrush" Color="#2979FF"/>
-        <SolidColorBrush x:Key="TabGpuConfigBrush" Color="#FF1744"/>
+        <!-- Unified Tab Navigation Accent Colors (Emerald across standard tabs; GPU adapts by vendor) -->
+        <SolidColorBrush x:Key="TabQuickAccessBrush" Color="#34D399"/>
+        <SolidColorBrush x:Key="TabPerformanceBrush" Color="#34D399"/>
+        <SolidColorBrush x:Key="TabShortcutsBrush" Color="#34D399"/>
+        <SolidColorBrush x:Key="TabCursorBrush" Color="#34D399"/>
+        <SolidColorBrush x:Key="TabSystemBrush" Color="#34D399"/>
+        <SolidColorBrush x:Key="TabGpuConfigBrush" Color="#34D399"/>
 
-        <!-- Performance Overhaul Palette (Mockup Colors) -->
+        <!-- Unified Obsidian Slate & Xbox Emerald Palette (Derived from Performance Tab) -->
+        <SolidColorBrush x:Key="WidgetBgBrush" Color="#16161A"/>
         <SolidColorBrush x:Key="PerfCardBgBrush" Color="#252529"/>
         <SolidColorBrush x:Key="PerfCardBorderBrush" Color="#36363C"/>
         <SolidColorBrush x:Key="PerfDividerBrush" Color="#35353C"/>
@@ -50,6 +58,8 @@
         <SolidColorBrush x:Key="PerfSectionHeaderBrush" Color="#9E9EA8"/>
         <SolidColorBrush x:Key="PerfSubtitleBrush" Color="#A0A0AA"/>
         <SolidColorBrush x:Key="PerfSegmentedBgBrush" Color="#1B1B1F"/>
+        <SolidColorBrush x:Key="PerfInputBgBrush" Color="#1E1E22"/>
+        <SolidColorBrush x:Key="PerfInputBorderBrush" Color="#45454E"/>
         <SolidColorBrush x:Key="PerfValueBadgeBgBrush" Color="#323238"/>
         <SolidColorBrush x:Key="PerfValueBadgeBorderBrush" Color="#484852"/>
         <SolidColorBrush x:Key="PerfGrayBadgeBgBrush" Color="#3A3A40"/>
@@ -77,10 +87,18 @@
         <SolidColorBrush x:Key="PerfSecondaryBtnBorderBrush" Color="#44444D"/>
         <SolidColorBrush x:Key="PerfSecondaryBtnTextBrush" Color="#F4F4F6"/>
 
+        <!-- Unified ToggleSwitch & Slider Accent Overrides -->
+        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#107C41"/>
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#169850"/>
+        <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#0D6635"/>
+        <SolidColorBrush x:Key="SliderTrackValueFill" Color="#107C41"/>
+        <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#169850"/>
+        <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#0D6635"/>
+
         <!-- Reusable Card Container Style -->
         <Style x:Key="SettingsCardStyle" TargetType="Border">
-            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
-            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="Background" Value="{StaticResource PerfCardBgBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PerfCardBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="8"/>
             <Setter Property="Padding" Value="14,12,14,12"/>
@@ -91,8 +109,8 @@
         <Style x:Key="ValueBadgeStyle" TargetType="Border">
             <Setter Property="CornerRadius" Value="5"/>
             <Setter Property="Padding" Value="6,1,6,1"/>
-            <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"/>
-            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="Background" Value="{StaticResource PerfValueBadgeBgBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PerfValueBadgeBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
@@ -101,7 +119,7 @@
         <Style x:Key="ValueBadgeTextStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
@@ -123,7 +141,7 @@
         <!-- Reusable Subtitle Text Style -->
         <Style x:Key="SubtitleTextStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource PerfSubtitleBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
@@ -131,7 +149,7 @@
         <Style x:Key="SectionHeaderTextStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource PerfSectionHeaderBrush}"/>
             <Setter Property="Margin" Value="14,4,14,6"/>
             <Setter Property="CharacterSpacing" Value="50"/>
         </Style>
@@ -141,8 +159,8 @@
             <Setter Property="MaxWidth" Value="300"/>
             <Setter Property="Padding" Value="14,14,14,14"/>
             <Setter Property="CornerRadius" Value="8"/>
-            <Setter Property="Background" Value="#252525"/>
-            <Setter Property="BorderBrush" Value="#484848"/>
+            <Setter Property="Background" Value="#252529"/>
+            <Setter Property="BorderBrush" Value="#36363C"/>
             <Setter Property="BorderThickness" Value="1"/>
         </Style>
 
@@ -157,7 +175,7 @@
         </Style>
     </Page.Resources>
 
-    <Grid x:Name="WindowRoot" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    <Grid x:Name="WindowRoot" Background="{StaticResource WidgetBgBrush}"
           PointerWheelChanged="WindowRoot_PointerWheelChanged"
           SizeChanged="WindowRoot_SizeChanged">
         <Viewbox x:Name="WidgetViewbox" Stretch="Fill" HorizontalAlignment="Center" VerticalAlignment="Top">
@@ -168,34 +186,36 @@
         </Grid.RowDefinitions>
         <!-- Option 4: Fluent 2 Modal Loading Card (Input Guard) -->
         <Grid x:Name="LoadingModalOverlay" Grid.RowSpan="2" Canvas.ZIndex="100" 
-              Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Visibility="Collapsed">
+              Background="{StaticResource WidgetBgBrush}" Visibility="Collapsed">
             <Border Width="320" CornerRadius="12" Padding="24,28,24,24" 
                     HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" 
+                    Background="{StaticResource PerfCardBgBrush}" 
+                    BorderBrush="{StaticResource PerfCardBorderBrush}" 
                     BorderThickness="1">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                     <!-- Icon in Pill Badge -->
                     <Border Width="48" Height="48" CornerRadius="10" 
-                            Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                            Background="{StaticResource PerfSegmentedBgBrush}" 
+                            BorderBrush="{StaticResource PerfCardBorderBrush}"
+                            BorderThickness="1"
                             HorizontalAlignment="Center" Margin="0,0,0,16">
                         <FontIcon Glyph="&#xE7FC;" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                  Foreground="{StaticResource XboxGreenBrush}"/>
+                                  Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                     </Border>
                     
                     <!-- Progress Ring -->
                     <ProgressRing x:Name="LoadingModalProgressRing" Width="36" Height="36" IsActive="True" 
-                                  Foreground="{StaticResource XboxGreenBrush}" 
+                                  Foreground="{StaticResource PerfGreenHighlightTextBrush}" 
                                   HorizontalAlignment="Center" Margin="0,0,0,16"/>
                     
                     <!-- Title -->
                     <TextBlock x:Name="LoadingModalTitleText" Text="Connecting to Helper..." 
-                               FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" 
+                               FontSize="16" FontWeight="SemiBold" Foreground="#F4F4F6" HorizontalAlignment="Center" 
                                Margin="0,0,0,6" TextAlignment="Center"/>
                     
                     <!-- Subtitle -->
                     <TextBlock x:Name="LoadingModalSubtitleText" Text="Initializing hardware sensors &amp; power controls..." 
-                               FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" 
+                               FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" 
                                HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
                 </StackPanel>
             </Border>
@@ -203,11 +223,11 @@
 
         <!-- Shortcut Editor Modal Dialog -->
         <Grid x:Name="ShortcutEditorOverlay" Grid.RowSpan="2" Canvas.ZIndex="99" 
-              Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Visibility="Collapsed">
+              Background="{StaticResource WidgetBgBrush}" Visibility="Collapsed">
             <Border Width="380" MaxHeight="580" CornerRadius="12" Padding="18,16,18,16" 
                     HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" 
+                    Background="{StaticResource PerfCardBgBrush}" 
+                    BorderBrush="{StaticResource PerfCardBorderBrush}" 
                     BorderThickness="1">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" XYFocusKeyboardNavigation="Enabled">
                     <StackPanel>
@@ -215,24 +235,26 @@
                         <Grid Margin="0,0,0,10">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Border Width="32" Height="32" CornerRadius="6" 
-                                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                        Background="{StaticResource PerfSegmentedBgBrush}" 
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
+                                        BorderThickness="1"
                                         Margin="0,0,10,0" VerticalAlignment="Center">
                                     <FontIcon x:Name="EditorHeaderIcon" Glyph="&#xE765;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                              Foreground="{StaticResource XboxGreenBrush}"/>
+                                              Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="EditorModalTitleText" Text="Add Shortcut" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="EditorModalTitleText" Text="Add Shortcut" FontSize="15" FontWeight="SemiBold" Foreground="#F4F4F6"/>
                                     <TextBlock Text="Configure hotkey and button action" Style="{StaticResource SubtitleTextStyle}"/>
                                 </StackPanel>
                             </StackPanel>
                             <Button x:Name="EditorCloseTopButton" HorizontalAlignment="Right" VerticalAlignment="Top" 
                                     Width="30" Height="30" Padding="0" Background="Transparent" BorderThickness="0"
                                     Click="EditorCancelButton_Click">
-                                <FontIcon Glyph="&#xE711;" FontSize="12"/>
+                                <FontIcon Glyph="&#xE711;" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}"/>
                             </Button>
                         </Grid>
 
-                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,0,0,10"/>
+                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,0,0,10"/>
 
                         <!-- Preset Selector -->
                         <TextBlock Text="QUICK PRESET" Style="{StaticResource SectionHeaderTextStyle}" Margin="2,0,2,4"/>
@@ -289,26 +311,26 @@
                         <!-- Record Keys Button -->
                         <Button x:Name="EditorRecordKeysButton" HorizontalAlignment="Stretch" Margin="0,0,0,10"
                                 Height="34" CornerRadius="6"
-                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                                Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                 Click="EditorRecordKeysButton_Click">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <FontIcon x:Name="EditorRecordIcon" Glyph="&#xEDA7;" FontSize="13" Margin="0,0,6,0" Foreground="{StaticResource XboxGreenBrush}"/>
-                                <TextBlock x:Name="EditorRecordText" Text="Press Keys to Record" FontSize="12" FontWeight="SemiBold"/>
+                                <FontIcon x:Name="EditorRecordIcon" Glyph="&#xEDA7;" FontSize="13" Margin="0,0,6,0" Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
+                                <TextBlock x:Name="EditorRecordText" Text="Press Keys to Record" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                             </StackPanel>
                         </Button>
 
                         <!-- Preview Card -->
                         <Border Style="{StaticResource ValueBadgeStyle}" HorizontalAlignment="Stretch" Padding="10,8,10,8" Margin="0,0,0,14"
-                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}">
+                                Background="{StaticResource PerfSegmentedBgBrush}" BorderBrush="{StaticResource PerfCardBorderBrush}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <FontIcon x:Name="EditorPreviewIcon" Grid.Column="0" Glyph="&#xE765;" FontSize="16" Foreground="{StaticResource XboxGreenBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="EditorPreviewName" Grid.Column="1" Text="Shortcut Name" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <FontIcon x:Name="EditorPreviewIcon" Grid.Column="0" Glyph="&#xE765;" FontSize="16" Foreground="{StaticResource PerfGreenHighlightTextBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="EditorPreviewName" Grid.Column="1" Text="Shortcut Name" FontWeight="SemiBold" FontSize="12" Foreground="#F4F4F6" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                 <Border Grid.Column="2" Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2" VerticalAlignment="Center">
                                     <TextBlock x:Name="EditorPreviewComboText" Text="None" Style="{StaticResource ValueBadgeTextStyle}"/>
                                 </Border>
@@ -324,13 +346,20 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <Button x:Name="EditorTestButton" Grid.Column="0" Content="Test" 
+                                    Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                    BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
+                                    Foreground="{StaticResource PerfSecondaryBtnTextBrush}"
                                     CornerRadius="6" Padding="12,6,12,6"
                                     Click="EditorTestButton_Click"/>
                             <Button x:Name="EditorCancelButton" Grid.Column="2" Content="Cancel" 
+                                    Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                    BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
+                                    Foreground="{StaticResource PerfSecondaryBtnTextBrush}"
                                     Margin="0,0,8,0" CornerRadius="6" Padding="14,6,14,6"
                                     Click="EditorCancelButton_Click"/>
                             <Button x:Name="EditorSaveButton" Grid.Column="3" Content="Save" 
-                                    Background="{StaticResource XboxGreenBrush}" Foreground="White" FontWeight="Bold"
+                                    Background="{StaticResource PerfGreenBrush}" BorderBrush="{StaticResource PerfGreenBorderBrush}" BorderThickness="1"
+                                    Foreground="White" FontWeight="Bold"
                                     CornerRadius="6" Padding="16,6,16,6"
                                     Click="EditorSaveButton_Click"/>
                         </Grid>
@@ -342,8 +371,8 @@
         <!-- Running Game Info (Modern Console Hero Card) -->
         <Border x:Name="HeroGameCardBorder" Grid.Row="0" Margin="10,4,10,4" CornerRadius="10" 
                 MaxHeight="58"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" 
+                Background="{StaticResource PerfCardBgBrush}" 
+                BorderBrush="{StaticResource PerfCardBorderBrush}" 
                 BorderThickness="1">
             <Grid CornerRadius="9" MaxHeight="58">
                 <!-- Dynamic Hero Backdrop Banner (Clamped strictly to compact card height, subtle console aesthetic) -->
@@ -351,8 +380,8 @@
                     <Image x:Name="HeroCardBackdropImage" Stretch="UniformToFill" HorizontalAlignment="Right" VerticalAlignment="Center"
                            MaxHeight="58" Opacity="0.22" Visibility="Collapsed"/>
                     <!-- Subtle Mask over backdrop -->
-                    <Border x:Name="HeroCardBackdropOverlay" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
-                            Opacity="0.70" Visibility="Collapsed"/>
+                    <Border x:Name="HeroCardBackdropOverlay" Background="{StaticResource PerfCardBgBrush}" 
+                            Opacity="0.72" Visibility="Collapsed"/>
                 </Grid>
 
                 <Grid x:Name="GameInfoGrid" Padding="12,8,12,8" VerticalAlignment="Center">
@@ -369,12 +398,12 @@
                 
                 <!-- Modern Gamepad Squircle Badge -->
                 <Border x:Name="HeroGameIconBadge" Grid.Column="0" Width="40" Height="40" CornerRadius="10" 
-                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1.2"
+                        Background="{StaticResource PerfSegmentedBgBrush}" 
+                        BorderBrush="{StaticResource PerfCardBorderBrush}" BorderThickness="1.2"
                         Margin="0,0,12,0" VerticalAlignment="Center">
                     <Grid CornerRadius="9">
                         <FontIcon x:Name="HeroGameIcon" Glyph="&#xE7FC;" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                  Foreground="{StaticResource XboxGreenBrush}"/>
+                                  Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                         <Image x:Name="HeroGameArtworkImage" Stretch="UniformToFill" Visibility="Collapsed"/>
                     </Grid>
                 </Border>
@@ -383,35 +412,35 @@
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,2">
                         <TextBlock x:Name="RunningGameText" Text="{x:Bind ViewModel.RunningGameName, Mode=OneWay}" 
-                                   FontWeight="Bold" FontSize="15"
+                                   FontWeight="Bold" FontSize="15" Foreground="#FFFFFF"
                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
                                    VerticalAlignment="Center"/>
                         
                         <!-- Live Status Micro-Badge [● RUNNING] / [○ STANDBY] -->
                         <Border x:Name="HeroGameStatusBadge" Margin="8,0,0,0" Padding="5,1,6,1" CornerRadius="4"
-                                Background="#20107C41" BorderBrush="{StaticResource XboxGreenBrush}" BorderThickness="1"
+                                Background="{StaticResource PerfGreenCardBgBrush}" BorderBrush="{StaticResource PerfGreenBrush}" BorderThickness="1"
                                 VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
-                                <Ellipse x:Name="HeroGameStatusDot" Width="6" Height="6" Fill="{StaticResource XboxGreenBrush}" VerticalAlignment="Center"/>
+                                <Ellipse x:Name="HeroGameStatusDot" Width="6" Height="6" Fill="{StaticResource PerfGreenHighlightTextBrush}" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="HeroGameStatusBadgeText" Text="STANDBY" FontSize="9" FontWeight="Bold" 
-                                           Foreground="{StaticResource XboxGreenBrush}" VerticalAlignment="Center"/>
+                                           Foreground="{StaticResource PerfGreenHighlightTextBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
 
                         <!-- Discrete Helper Connection Micro-Badge [● SYNCING] / [● ELEVATING] / [● OFFLINE] -->
                         <Border x:Name="HelperConnectionBadge" Margin="6,0,0,0" Padding="5,1,6,1" CornerRadius="4"
-                                Background="#25FFAA00" BorderBrush="#FFFFAA00" BorderThickness="1"
+                                Background="{StaticResource PerfAmberBgBrush}" BorderBrush="{StaticResource PerfAmberBorderBrush}" BorderThickness="1"
                                 VerticalAlignment="Center" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
-                                <Ellipse x:Name="HelperConnectionDot" Width="6" Height="6" Fill="#FFFFAA00" VerticalAlignment="Center"/>
+                                <Ellipse x:Name="HelperConnectionDot" Width="6" Height="6" Fill="{StaticResource PerfAmberTextBrush}" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="HelperConnectionBadgeText" Text="SYNCING" FontSize="9" FontWeight="Bold" 
-                                           Foreground="#FFFFAA00" VerticalAlignment="Center"/>
+                                           Foreground="{StaticResource PerfAmberTextBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
                     
                     <TextBlock x:Name="HeroGameSubtitleText" Text="Global profile defaults applied" FontSize="11" 
-                               Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                               Foreground="{StaticResource PerfSubtitleBrush}"
                                TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                 </StackPanel>
 
@@ -419,8 +448,8 @@
                 <Button x:Name="HeroForceCloseButton" Grid.Column="2" 
                         Margin="0,0,8,0" Padding="8,4,8,4"
                         Height="32" CornerRadius="8"
-                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                        Background="{StaticResource PerfStopBtnBgBrush}" 
+                        BorderBrush="{StaticResource PerfStopBtnBorderBrush}" BorderThickness="1"
                         VerticalAlignment="Center"
                         Visibility="Collapsed"
                         Click="HeroForceCloseButton_Click"
@@ -429,18 +458,18 @@
                         <Flyout x:Name="HeroForceCloseFlyout" Placement="Bottom" LightDismissOverlayMode="On">
                             <StackPanel Width="270" Spacing="10">
                                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                    <Border Width="28" Height="28" CornerRadius="6" Background="#33FF5555" VerticalAlignment="Center">
-                                        <FontIcon Glyph="&#xE711;" FontSize="13" Foreground="#FFFF5555" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border Width="28" Height="28" CornerRadius="6" Background="{StaticResource PerfConflictBgBrush}" BorderBrush="{StaticResource PerfStopBtnBorderBrush}" BorderThickness="1" VerticalAlignment="Center">
+                                        <FontIcon Glyph="&#xE711;" FontSize="13" Foreground="{StaticResource PerfRedTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Force Close Game?" FontWeight="Bold" FontSize="13" Foreground="White"/>
                                         <TextBlock Text="Lost progress cannot be recovered" Style="{StaticResource SubtitleTextStyle}" FontSize="11"/>
                                     </StackPanel>
                                 </StackPanel>
-                                <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,2,0,2"/>
+                                <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,2,0,2"/>
                                 <TextBlock x:Name="HeroForceClosePromptText" 
                                            Text="Are you sure you want to terminate the active game immediately? Any unsaved progress will be lost." 
-                                           FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" 
+                                           FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" 
                                            TextWrapping="Wrap"/>
                                 <Grid Margin="0,4,0,0">
                                     <Grid.ColumnDefinitions>
@@ -449,19 +478,21 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Button x:Name="CancelForceCloseButton" Grid.Column="0" Content="Cancel" 
+                                            Background="{StaticResource PerfSecondaryBtnBgBrush}" BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
+                                            Foreground="{StaticResource PerfSecondaryBtnTextBrush}"
                                             HorizontalAlignment="Stretch" Height="32" CornerRadius="6"
                                             Click="CancelForceCloseButton_Click"/>
                                     <Button x:Name="ConfirmForceCloseButton" Grid.Column="2" Content="Terminate" 
                                             HorizontalAlignment="Stretch" Height="32" CornerRadius="6"
-                                            Background="#C42B1C" Foreground="White" BorderThickness="0"
+                                            Background="{StaticResource PerfConflictBorderBrush}" Foreground="White" BorderThickness="0"
                                             Click="ConfirmForceCloseButton_Click"/>
                                 </Grid>
                             </StackPanel>
                         </Flyout>
                     </Button.Flyout>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="5">
-                        <FontIcon Glyph="&#xE711;" FontSize="11" Foreground="#FFFF5555" VerticalAlignment="Center"/>
-                        <TextBlock Text="Close" FontSize="11" FontWeight="Bold" Foreground="#FFFF5555" VerticalAlignment="Center"/>
+                        <FontIcon Glyph="&#xE711;" FontSize="11" Foreground="{StaticResource PerfStopBtnTextBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="Close" FontSize="11" FontWeight="Bold" Foreground="{StaticResource PerfStopBtnTextBrush}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
 
@@ -473,8 +504,8 @@
 
                     <!-- Visual Segmented Capsule -->
                     <Border CornerRadius="8" Padding="2"
-                            Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                            Background="{StaticResource PerfSegmentedBgBrush}"
+                            BorderBrush="{StaticResource PerfDividerBrush}" BorderThickness="1"
                             VerticalAlignment="Center">
                         <Grid XYFocusKeyboardNavigation="Enabled">
                             <Grid.ColumnDefinitions>
@@ -485,7 +516,7 @@
                             <!-- Global Segment -->
                             <Button x:Name="ProfileGlobalButton" Grid.Column="0" 
                                     Height="28" Padding="10,0,10,0" CornerRadius="6"
-                                    Background="{StaticResource XboxGreenBrush}"
+                                    Background="{StaticResource PerfGreenBrush}"
                                     BorderThickness="0"
                                     XYFocusRight="{x:Bind ProfilePerGameButton}"
                                     Click="ProfileGlobalButton_Click"
@@ -504,9 +535,9 @@
                                     ToolTipService.ToolTip="Create and use a dedicated profile for the active game">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <FontIcon x:Name="ProfilePerGameIcon" Glyph="&#xE7FC;" FontSize="11" Margin="0,0,4,0" 
-                                              Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                              Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                     <TextBlock x:Name="ProfilePerGameText" Text="Per-Game" FontSize="11" FontWeight="SemiBold" 
-                                               Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                               Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -522,35 +553,35 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- 10-Foot Living Room Tab Navigation Strip (Proposal B: Color-Coded Outlined Badges) -->
+            <!-- 10-Foot Living Room Tab Navigation Strip (Unified Obsidian Slate & Emerald + GPU Vendor Accent) -->
             <Border x:Name="TabNavigationHeaderCard" Grid.Row="0" Margin="10,0,10,2" CornerRadius="10"
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    Background="{StaticResource PerfCardBgBrush}"
+                    BorderBrush="{StaticResource PerfCardBorderBrush}"
                     BorderThickness="1" Padding="4,4,4,4"
                     XYFocusKeyboardNavigation="Enabled"
                     Canvas.ZIndex="2"
                     PointerWheelChanged="NavTabHUD_PointerWheelChanged">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <!-- Left Bumper (LB) -->
+                        <!-- Left Trigger (LT) -->
                         <ColumnDefinition Width="Auto"/>
                         <!-- 6 Tab Badges -->
                         <ColumnDefinition Width="*"/>
-                        <!-- Right Bumper (RB) -->
+                        <!-- Right Trigger (RT) -->
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
                     <!-- Left Trigger Button (LT) -->
                     <Button x:Name="NavTriggerLeftButton" Grid.Column="0"
                             Width="32" Height="44" CornerRadius="6" Padding="0"
-                            Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1.2"
+                            Background="{StaticResource PerfSegmentedBgBrush}"
+                            BorderBrush="{StaticResource PerfCardBorderBrush}" BorderThickness="1.2"
                             VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,4,0"
                             UseSystemFocusVisuals="False"
                             ToolTipService.ToolTip="Previous Tab (Left Trigger - LT)"
                             Click="NavTriggerLeftButton_Click">
                         <TextBlock Text="LT" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"/>
+                                   Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                     </Button>
 
                     <!-- Tab Badges Row (Equal 6 Columns) -->
@@ -670,14 +701,14 @@
                     <!-- Right Trigger Button (RT) -->
                     <Button x:Name="NavTriggerRightButton" Grid.Column="2"
                             Width="32" Height="44" CornerRadius="6" Padding="0"
-                            Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1.2"
+                            Background="{StaticResource PerfSegmentedBgBrush}"
+                            BorderBrush="{StaticResource PerfCardBorderBrush}" BorderThickness="1.2"
                             VerticalAlignment="Center" HorizontalAlignment="Right" Margin="4,0,2,0"
                             UseSystemFocusVisuals="False"
                             ToolTipService.ToolTip="Next Tab (Right Trigger - RT)"
                             Click="NavTriggerRightButton_Click">
                         <TextBlock Text="RT" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"/>
+                                   Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                     </Button>
                 </Grid>
             </Border>
@@ -715,65 +746,65 @@
                                             <Border Background="#2600D2B4" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                                 <TextBlock Text="CPU" FontSize="10" FontWeight="Bold" Foreground="#00D2B4"/>
                                             </Border>
-                                            <TextBlock x:Name="QuickCPUUsageText" Text="{x:Bind ViewModel.QuickAccess.CpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="QuickCPUUsageText" Text="{x:Bind ViewModel.QuickAccess.CpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" Foreground="White" HorizontalAlignment="Center"/>
                                             <TextBlock x:Name="QuickCPUWattageText" Text="{x:Bind ViewModel.QuickAccess.CpuWattage, Mode=OneWay}" FontSize="11"
-                                                       Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                       Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                         </StackPanel>
 
                                         <!-- Divider 1 -->
-                                        <Border Grid.Column="1" Width="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="2,4,2,4"/>
+                                        <Border Grid.Column="1" Width="1" Background="{StaticResource PerfMetricsDividerBrush}" Margin="2,4,2,4"/>
 
                                         <!-- 2. RAM COLUMN -->
                                         <StackPanel Grid.Column="2" HorizontalAlignment="Center">
                                             <Border Background="#26FF69B4" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                                 <TextBlock Text="RAM" FontSize="10" FontWeight="Bold" Foreground="#FF69B4"/>
                                             </Border>
-                                            <TextBlock x:Name="QuickRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.RamUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="QuickRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.RamUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" Foreground="White" HorizontalAlignment="Center"/>
                                             <TextBlock x:Name="QuickRAMUsedText" Text="{x:Bind ViewModel.QuickAccess.RamUsed, Mode=OneWay}" FontSize="11"
-                                                       Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                       Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                         </StackPanel>
 
                                         <!-- Divider 2 -->
-                                        <Border Grid.Column="3" Width="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="2,4,2,4"/>
+                                        <Border Grid.Column="3" Width="1" Background="{StaticResource PerfMetricsDividerBrush}" Margin="2,4,2,4"/>
 
                                         <!-- 3. GPU COLUMN -->
                                         <StackPanel Grid.Column="4" HorizontalAlignment="Center">
                                             <Border Background="#267CFC00" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                                 <TextBlock Text="GPU" FontSize="10" FontWeight="Bold" Foreground="#7CFC00"/>
                                             </Border>
-                                            <TextBlock x:Name="QuickGPUUsageText" Text="{x:Bind ViewModel.QuickAccess.GpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="QuickGPUUsageText" Text="{x:Bind ViewModel.QuickAccess.GpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" Foreground="White" HorizontalAlignment="Center"/>
                                             <TextBlock x:Name="QuickGPUWattageText" Text="{x:Bind ViewModel.QuickAccess.GpuWattage, Mode=OneWay}" FontSize="11"
-                                                       Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                       Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                         </StackPanel>
 
                                         <!-- Divider 3 -->
-                                        <Border Grid.Column="5" Width="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="2,4,2,4"/>
+                                        <Border Grid.Column="5" Width="1" Background="{StaticResource PerfMetricsDividerBrush}" Margin="2,4,2,4"/>
 
                                         <!-- 4. VRAM COLUMN -->
                                         <StackPanel Grid.Column="6" HorizontalAlignment="Center">
                                             <Border Background="#26BA55D3" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                                 <TextBlock Text="VRAM" FontSize="10" FontWeight="Bold" Foreground="#BA55D3"/>
                                             </Border>
-                                            <TextBlock x:Name="QuickVRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.VramUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                            <TextBlock x:Name="QuickVRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.VramUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" Foreground="White" HorizontalAlignment="Center"/>
                                             <TextBlock x:Name="QuickVRAMUsedText" Text="{x:Bind ViewModel.QuickAccess.VramUsed, Mode=OneWay}" FontSize="11"
-                                                       Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                       Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                         </StackPanel>
                                     </Grid>
 
                                     <!-- Vitals Footer: Display Info + RTSS Server Status -->
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,8,0,8"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,8,0,8"/>
                                     <Grid Margin="2,0,2,0">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <FontIcon Glyph="&#xE770;" FontSize="12" Margin="0,0,6,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="QuickDisplayInfoText" Text="{x:Bind ViewModel.QuickAccess.DisplaySummary, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                            <FontIcon Glyph="&#xE770;" FontSize="12" Margin="0,0,6,0" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="QuickDisplayInfoText" Text="{x:Bind ViewModel.QuickAccess.DisplaySummary, Mode=OneWay}" FontSize="11" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                             <Border x:Name="QuickHDRStatusBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0" Padding="5,1,5,1" VerticalAlignment="Center"
-                                                    Background="#3A3A3A" BorderBrush="#3A3A3A">
-                                                <TextBlock x:Name="QuickHDRStatusBadgeText" Text="SDR" FontSize="9" FontWeight="SemiBold" Foreground="#CCCCCC"/>
+                                                    Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
+                                                <TextBlock x:Name="QuickHDRStatusBadgeText" Text="SDR" FontSize="9" FontWeight="SemiBold" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                             </Border>
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                            <Ellipse x:Name="QuickRTSSStatusDot" Width="6" Height="6" Fill="{StaticResource XboxGreenBrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="QuickRTSSStatusText" Text="{x:Bind ViewModel.QuickAccess.RtssStatusSummary, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                            <Ellipse x:Name="QuickRTSSStatusDot" Width="6" Height="6" Fill="{StaticResource PerfGreenHighlightTextBrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="QuickRTSSStatusText" Text="{x:Bind ViewModel.QuickAccess.RtssStatusSummary, Mode=OneWay}" FontSize="11" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Grid>
                                 </StackPanel>
@@ -796,8 +827,8 @@
                                     <Button x:Name="QuickGamepadButton1" Grid.Row="0" Grid.Column="0"
                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                             Margin="0,0,5,6" Padding="12,10,12,10" CornerRadius="8"
-                                            Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            Background="{StaticResource PerfCardBgBrush}"
+                                            BorderBrush="{StaticResource PerfCardBorderBrush}"
                                             BorderThickness="1"
                                             Visibility="Collapsed"
                                             XYFocusRight="{x:Bind QuickGamepadButton2}">
@@ -806,23 +837,23 @@
                                                     FlyoutPresenterStyle="{StaticResource ControllerBatteryFlyoutPresenterStyle}">
                                                 <StackPanel Width="240" Spacing="8">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon1" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource XboxGreenBrush}"/>
+                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon1" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                                         <StackPanel VerticalAlignment="Center">
                                                             <TextBlock x:Name="QuickGamepadFlyoutName1" Text="Controller 1" FontWeight="SemiBold" FontSize="14" Foreground="White"/>
                                                             <TextBlock x:Name="QuickGamepadFlyoutSubtitle1" Text="Wireless Connection" Style="{StaticResource SubtitleTextStyle}"/>
                                                         </StackPanel>
                                                     </StackPanel>
-                                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,2,0,2"/>
+                                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,2,0,2"/>
                                                     <Grid>
-                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutPercent1" Text="100%" FontWeight="Bold" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutType1" Text="Wireless" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Status" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Status" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutStatus1" Text="Discharging" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                 </StackPanel>
@@ -835,18 +866,18 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                    Background="{StaticResource PerfSegmentedBgBrush}" 
                                                     Margin="0,0,10,0" VerticalAlignment="Center">
                                                 <FontIcon x:Name="QuickGamepadIcon1" Glyph="&#xEBB5;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                          Foreground="{StaticResource XboxGreenBrush}"/>
+                                                          Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                                <TextBlock x:Name="QuickGamepadName1" Text="Controller 1" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock x:Name="QuickGamepadName1" Text="Controller 1" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock x:Name="QuickGamepadSubtitle1" Text="Wireless" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <Border x:Name="QuickGamepadBadge1" Grid.Column="2" VerticalAlignment="Center"
                                                     Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                    Background="#107C41" BorderBrush="#107C41">
+                                                    Background="{StaticResource PerfGreenBrush}" BorderBrush="{StaticResource PerfGreenBorderBrush}">
                                                 <TextBlock x:Name="QuickGamepadBadgeText1" Text="100%" Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
                                             </Border>
                                         </Grid>
@@ -856,8 +887,8 @@
                                     <Button x:Name="QuickGamepadButton2" Grid.Row="0" Grid.Column="1"
                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                             Margin="5,0,0,6" Padding="12,10,12,10" CornerRadius="8"
-                                            Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            Background="{StaticResource PerfCardBgBrush}"
+                                            BorderBrush="{StaticResource PerfCardBorderBrush}"
                                             BorderThickness="1"
                                             Visibility="Collapsed"
                                             XYFocusLeft="{x:Bind QuickGamepadButton1}">
@@ -866,23 +897,23 @@
                                                     FlyoutPresenterStyle="{StaticResource ControllerBatteryFlyoutPresenterStyle}">
                                                 <StackPanel Width="240" Spacing="8">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon2" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource XboxGreenBrush}"/>
+                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon2" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                                         <StackPanel VerticalAlignment="Center">
                                                             <TextBlock x:Name="QuickGamepadFlyoutName2" Text="Controller 2" FontWeight="SemiBold" FontSize="14" Foreground="White"/>
                                                             <TextBlock x:Name="QuickGamepadFlyoutSubtitle2" Text="Wireless Connection" Style="{StaticResource SubtitleTextStyle}"/>
                                                         </StackPanel>
                                                     </StackPanel>
-                                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,2,0,2"/>
+                                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,2,0,2"/>
                                                     <Grid>
-                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutPercent2" Text="100%" FontWeight="Bold" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutType2" Text="Wireless" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Status" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Status" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutStatus2" Text="Discharging" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                 </StackPanel>
@@ -895,18 +926,18 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                    Background="{StaticResource PerfSegmentedBgBrush}" 
                                                     Margin="0,0,10,0" VerticalAlignment="Center">
                                                 <FontIcon x:Name="QuickGamepadIcon2" Glyph="&#xEBB5;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                          Foreground="{StaticResource XboxGreenBrush}"/>
+                                                          Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                                <TextBlock x:Name="QuickGamepadName2" Text="Controller 2" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock x:Name="QuickGamepadName2" Text="Controller 2" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock x:Name="QuickGamepadSubtitle2" Text="Wireless" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <Border x:Name="QuickGamepadBadge2" Grid.Column="2" VerticalAlignment="Center"
                                                     Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                    Background="#107C41" BorderBrush="#107C41">
+                                                    Background="{StaticResource PerfGreenBrush}" BorderBrush="{StaticResource PerfGreenBorderBrush}">
                                                 <TextBlock x:Name="QuickGamepadBadgeText2" Text="100%" Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
                                             </Border>
                                         </Grid>
@@ -916,8 +947,8 @@
                                     <Button x:Name="QuickGamepadButton3" Grid.Row="1" Grid.Column="0"
                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                             Margin="0,0,5,6" Padding="12,10,12,10" CornerRadius="8"
-                                            Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            Background="{StaticResource PerfCardBgBrush}"
+                                            BorderBrush="{StaticResource PerfCardBorderBrush}"
                                             BorderThickness="1"
                                             Visibility="Collapsed"
                                             XYFocusRight="{x:Bind QuickGamepadButton4}">
@@ -926,23 +957,23 @@
                                                     FlyoutPresenterStyle="{StaticResource ControllerBatteryFlyoutPresenterStyle}">
                                                 <StackPanel Width="240" Spacing="8">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon3" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource XboxGreenBrush}"/>
+                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon3" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                                         <StackPanel VerticalAlignment="Center">
                                                             <TextBlock x:Name="QuickGamepadFlyoutName3" Text="Controller 3" FontWeight="SemiBold" FontSize="14" Foreground="White"/>
                                                             <TextBlock x:Name="QuickGamepadFlyoutSubtitle3" Text="Wireless Connection" Style="{StaticResource SubtitleTextStyle}"/>
                                                         </StackPanel>
                                                     </StackPanel>
-                                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,2,0,2"/>
+                                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,2,0,2"/>
                                                     <Grid>
-                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutPercent3" Text="100%" FontWeight="Bold" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutType3" Text="Wireless" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Status" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Status" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutStatus3" Text="Discharging" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                 </StackPanel>
@@ -955,18 +986,18 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                    Background="{StaticResource PerfSegmentedBgBrush}" 
                                                     Margin="0,0,10,0" VerticalAlignment="Center">
                                                 <FontIcon x:Name="QuickGamepadIcon3" Glyph="&#xEBB5;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                          Foreground="{StaticResource XboxGreenBrush}"/>
+                                                          Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                                <TextBlock x:Name="QuickGamepadName3" Text="Controller 3" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock x:Name="QuickGamepadName3" Text="Controller 3" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock x:Name="QuickGamepadSubtitle3" Text="Wireless" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <Border x:Name="QuickGamepadBadge3" Grid.Column="2" VerticalAlignment="Center"
                                                     Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                    Background="#107C41" BorderBrush="#107C41">
+                                                    Background="{StaticResource PerfGreenBrush}" BorderBrush="{StaticResource PerfGreenBorderBrush}">
                                                 <TextBlock x:Name="QuickGamepadBadgeText3" Text="100%" Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
                                             </Border>
                                         </Grid>
@@ -976,8 +1007,8 @@
                                     <Button x:Name="QuickGamepadButton4" Grid.Row="1" Grid.Column="1"
                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                             Margin="5,0,0,6" Padding="12,10,12,10" CornerRadius="8"
-                                            Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            Background="{StaticResource PerfCardBgBrush}"
+                                            BorderBrush="{StaticResource PerfCardBorderBrush}"
                                             BorderThickness="1"
                                             Visibility="Collapsed"
                                             XYFocusLeft="{x:Bind QuickGamepadButton3}">
@@ -986,23 +1017,23 @@
                                                     FlyoutPresenterStyle="{StaticResource ControllerBatteryFlyoutPresenterStyle}">
                                                 <StackPanel Width="240" Spacing="8">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon4" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource XboxGreenBrush}"/>
+                                                        <FontIcon x:Name="QuickGamepadFlyoutIcon4" Glyph="&#xEBB5;" FontSize="18" Margin="0,0,10,0" Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                                         <StackPanel VerticalAlignment="Center">
                                                             <TextBlock x:Name="QuickGamepadFlyoutName4" Text="Controller 4" FontWeight="SemiBold" FontSize="14" Foreground="White"/>
                                                             <TextBlock x:Name="QuickGamepadFlyoutSubtitle4" Text="Wireless Connection" Style="{StaticResource SubtitleTextStyle}"/>
                                                         </StackPanel>
                                                     </StackPanel>
-                                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,2,0,2"/>
+                                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,2,0,2"/>
                                                     <Grid>
-                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Charge Level" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutPercent4" Text="100%" FontWeight="Bold" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Power Source" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutType4" Text="Wireless" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                     <Grid>
-                                                        <TextBlock Text="Status" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Status" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="QuickGamepadFlyoutStatus4" Text="Discharging" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="White"/>
                                                     </Grid>
                                                 </StackPanel>
@@ -1015,18 +1046,18 @@
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                    Background="{StaticResource PerfSegmentedBgBrush}" 
                                                     Margin="0,0,10,0" VerticalAlignment="Center">
                                                 <FontIcon x:Name="QuickGamepadIcon4" Glyph="&#xEBB5;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                          Foreground="{StaticResource XboxGreenBrush}"/>
+                                                          Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                                <TextBlock x:Name="QuickGamepadName4" Text="Controller 4" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock x:Name="QuickGamepadName4" Text="Controller 4" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock x:Name="QuickGamepadSubtitle4" Text="Wireless" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <Border x:Name="QuickGamepadBadge4" Grid.Column="2" VerticalAlignment="Center"
                                                     Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                    Background="#107C41" BorderBrush="#107C41">
+                                                    Background="{StaticResource PerfGreenBrush}" BorderBrush="{StaticResource PerfGreenBorderBrush}">
                                                 <TextBlock x:Name="QuickGamepadBadgeText4" Text="100%" Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
                                             </Border>
                                         </Grid>
@@ -1052,8 +1083,8 @@
                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                         Height="56"
                                         Margin="0,0,4,6" Padding="10,8,10,8" CornerRadius="8"
-                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                         BorderThickness="1"
                                         XYFocusRight="{x:Bind QuickGamepadCursorButton}"
                                         Click="OpenVirtualKeyboardButton_Click">
@@ -1063,13 +1094,13 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                Background="{StaticResource PerfSegmentedBgBrush}" 
                                                 Margin="0,0,8,0" VerticalAlignment="Center">
                                             <FontIcon Glyph="&#xE765;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                      Foreground="{StaticResource XboxGreenBrush}"/>
+                                                      Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="Touch Keyboard" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Touch Keyboard" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock Text="Open on-screen keyboard" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
                                     </Grid>
@@ -1079,8 +1110,8 @@
                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                         Height="56"
                                         Margin="4,0,0,6" Padding="10,8,10,8" CornerRadius="8"
-                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                         BorderThickness="1"
                                         XYFocusLeft="{x:Bind QuickVirtualKeyboardButton}"
                                         Click="OpenGamepadCursorSettingsButton_Click">
@@ -1090,13 +1121,13 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                Background="{StaticResource PerfSegmentedBgBrush}" 
                                                 Margin="0,0,8,0" VerticalAlignment="Center">
                                             <FontIcon Glyph="&#xE962;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                      Foreground="{StaticResource XboxGreenBrush}"/>
+                                                      Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="Gamepad Cursor" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Gamepad Cursor" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock Text="Game Bar navigation" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
                                     </Grid>
@@ -1107,8 +1138,8 @@
                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                         Height="56"
                                         Margin="0,0,4,6" Padding="10,8,10,8" CornerRadius="8"
-                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                         BorderThickness="1"
                                         XYFocusRight="{x:Bind QuickFPSLimitToggleButton}"
                                         Click="QuickOSDToggleButton_Click">
@@ -1119,19 +1150,19 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <Border x:Name="QuickOSDIconBorder" Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                Background="{StaticResource PerfSegmentedBgBrush}" 
                                                 Margin="0,0,8,0" VerticalAlignment="Center">
                                             <FontIcon x:Name="QuickOSDIcon" Glyph="&#xE9D2;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                      Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                      Foreground="{StaticResource PerfSubtitleBrush}"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                            <TextBlock Text="RTSS Overlay" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="RTSS Overlay" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock x:Name="QuickOSDSubtitleText" Text="Disabled" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
                                         <Border x:Name="QuickOSDBadge" Grid.Column="2" VerticalAlignment="Center"
                                                 Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                Background="#3A3A3A" BorderBrush="#3A3A3A">
-                                            <TextBlock x:Name="QuickOSDBadgeText" Text="OFF" Style="{StaticResource ValueBadgeTextStyle}" Foreground="#CCCCCC"/>
+                                                Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
+                                            <TextBlock x:Name="QuickOSDBadgeText" Text="OFF" Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                         </Border>
                                     </Grid>
                                 </Button>
@@ -1140,8 +1171,8 @@
                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                         Height="56"
                                         Margin="4,0,0,6" Padding="10,8,10,8" CornerRadius="8"
-                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                         BorderThickness="1"
                                         XYFocusLeft="{x:Bind QuickOSDToggleButton}"
                                         Click="QuickFPSLimitToggleButton_Click">
@@ -1152,19 +1183,19 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <Border x:Name="QuickFPSLimitIconBorder" Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                Background="{StaticResource PerfSegmentedBgBrush}" 
                                                 Margin="0,0,8,0" VerticalAlignment="Center">
                                             <FontIcon x:Name="QuickFPSLimitIcon" Glyph="&#xEDA7;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                      Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                      Foreground="{StaticResource PerfSubtitleBrush}"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                            <TextBlock Text="Frame Limiter" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Frame Limiter" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock x:Name="QuickFPSLimitSubtitleText" Text="Disabled" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
                                         <Border x:Name="QuickFPSLimitBadge" Grid.Column="2" VerticalAlignment="Center"
                                                 Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                Background="#3A3A3A" BorderBrush="#3A3A3A">
-                                            <TextBlock x:Name="QuickFPSLimitBadgeText" Text="OFF" Style="{StaticResource ValueBadgeTextStyle}" Foreground="#CCCCCC"/>
+                                                Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
+                                            <TextBlock x:Name="QuickFPSLimitBadgeText" Text="OFF" Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                         </Border>
                                     </Grid>
                                 </Button>
@@ -1175,8 +1206,8 @@
                                         Height="56"
                                         Margin="0,0,4,0" Padding="10,8,10,8" CornerRadius="8"
                                         XYFocusRight="{x:Bind QuickSteamOverlayButton}"
-                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                         BorderThickness="1"
                                         Click="QuickHDRToggleButton_Click">
                                     <Grid>
@@ -1186,19 +1217,19 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <Border x:Name="QuickHDRIconBorder" Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                Background="{StaticResource PerfSegmentedBgBrush}" 
                                                 Margin="0,0,8,0" VerticalAlignment="Center">
                                             <FontIcon x:Name="QuickHDRIcon" Glyph="&#xE793;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                      Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                      Foreground="{StaticResource PerfSubtitleBrush}"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                            <TextBlock Text="HDR" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="HDR" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock x:Name="QuickHDRSubtitleText" Text="Disabled" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
                                         <Border x:Name="QuickHDRBadge" Grid.Column="2" VerticalAlignment="Center"
                                                 Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                Background="#3A3A3A" BorderBrush="#3A3A3A">
-                                            <TextBlock x:Name="QuickHDRBadgeText" Text="OFF" Style="{StaticResource ValueBadgeTextStyle}" Foreground="#CCCCCC"/>
+                                                Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
+                                            <TextBlock x:Name="QuickHDRBadgeText" Text="OFF" Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                         </Border>
                                     </Grid>
                                 </Button>
@@ -1208,8 +1239,8 @@
                                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                         Height="56"
                                         Margin="4,0,0,0" Padding="10,8,10,8" CornerRadius="8"
-                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                         BorderThickness="1"
                                         XYFocusLeft="{x:Bind QuickHDRToggleButton}"
                                         Click="QuickSteamOverlayButton_Click">
@@ -1220,22 +1251,22 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <Border x:Name="QuickSteamOverlayIconBorder" Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
-                                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                Background="{StaticResource PerfSegmentedBgBrush}" 
                                                 Margin="0,0,8,0" VerticalAlignment="Center">
                                             <Viewbox Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center">
                                                 <Path x:Name="QuickSteamOverlayIcon"
                                                       Data="M496 256c0 137-111.2 248-248.4 248c-113.8 0-209.6-76.3-239-180.4l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4c39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5c0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5v1.2L176.6 279c-15.5-.9-30.7 3.4-43.5 12.1L0 236.1C10.2 108.4 117.1 8 247.6 8C384.8 8 496 119 496 256M155.7 384.3l-30.5-12.6a52.8 52.8 0 0 0 27.2 25.8c26.9 11.2 57.8-1.6 69-28.4c5.4-13 5.5-27.3.1-40.3S206 305.6 193 300.2c-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7c-8.3 19.9-31 29.2-50.8 21m173.8-129.9c-34.4 0-62.4-28-62.4-62.3s28-62.3 62.4-62.3s62.4 28 62.4 62.3s-27.9 62.3-62.4 62.3m.1-15.6c25.9 0 46.9-21 46.9-46.8c0-25.9-21-46.8-46.9-46.8s-46.9 21-46.9 46.8c.1 25.8 21.1 46.8 46.9 46.8"
-                                                      Fill="{StaticResource XboxGreenBrush}"
+                                                      Fill="{StaticResource PerfGreenHighlightTextBrush}"
                                                       Stretch="Uniform"/>
                                             </Viewbox>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
-                                            <TextBlock Text="Steam Overlay" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Steam Overlay" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock x:Name="QuickSteamOverlaySubtitleText" Text="Open in-game overlay" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
                                         <Border x:Name="QuickSteamOverlayBadge" Grid.Column="2" VerticalAlignment="Center"
                                                 Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
-                                                Background="#107C41" BorderBrush="#107C41">
+                                                Background="{StaticResource PerfGreenBrush}" BorderBrush="{StaticResource PerfGreenBorderBrush}">
                                             <TextBlock x:Name="QuickSteamOverlayBadgeText" Text="OPEN" Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
                                         </Border>
                                     </Grid>
@@ -1245,17 +1276,20 @@
                             <!-- SECTION: SYSTEM TRAY APPS -->
                             <Grid Margin="10,12,10,4">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <FontIcon Glyph="&#xE7FC;" FontSize="13" Foreground="{StaticResource TabQuickAccessBrush}" Margin="0,0,6,0"/>
+                                    <FontIcon Glyph="&#xE7FC;" FontSize="13" Foreground="{StaticResource PerfGreenHighlightTextBrush}" Margin="0,0,6,0"/>
                                     <TextBlock Text="SYSTEM TRAY APPS" Style="{StaticResource SectionHeaderTextStyle}" Margin="0"/>
                                 </StackPanel>
                                 <Button x:Name="RefreshTrayAppsButton" 
                                         HorizontalAlignment="Right" 
-                                        Padding="8,4" 
+                                        Padding="8,4"
+                                        Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                        BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}"
+                                        BorderThickness="1"
                                         Click="RefreshTrayAppsButton_Click"
                                         CornerRadius="6">
                                     <StackPanel Orientation="Horizontal" Spacing="4">
-                                        <FontIcon Glyph="&#xE72C;" FontSize="11"/>
-                                        <TextBlock Text="Refresh" FontSize="11"/>
+                                        <FontIcon Glyph="&#xE72C;" FontSize="11" Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
+                                        <TextBlock Text="Refresh" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                                     </StackPanel>
                                 </Button>
                             </Grid>
@@ -1264,8 +1298,8 @@
                                 <StackPanel>
                                     <!-- Empty / offline placeholder -->
                                     <StackPanel x:Name="NoTrayAppsPlaceholder" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,16,0,16">
-                                        <FontIcon Glyph="&#xE718;" FontSize="28" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                                        <TextBlock Text="No tray applications detected" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center"/>
+                                        <FontIcon Glyph="&#xE718;" FontSize="28" Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                        <TextBlock Text="No tray applications detected" FontWeight="SemiBold" FontSize="14" Foreground="#F4F4F6" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Ensure CouchGamingBarHelper is running" Style="{StaticResource SubtitleTextStyle}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                     </StackPanel>
 
@@ -1304,8 +1338,8 @@
                                                         Margin="2,2,2,2"
                                                         Padding="4,6,4,6"
                                                         CornerRadius="8"
-                                                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                        Background="{StaticResource PerfSegmentedBgBrush}"
+                                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                                         BorderThickness="1"
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center">
@@ -1343,12 +1377,13 @@
                                                         <Grid Width="32" Height="32">
                                                             <Image Source="{Binding IconSource}" Width="32" Height="32" Stretch="Uniform"
                                                                    Visibility="{Binding HasIcon, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                                                            <FontIcon Glyph="&#xE718;" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                            <FontIcon Glyph="&#xE718;" FontSize="22" Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                                       Visibility="{Binding HasNoIcon, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                                         </Grid>
                                                         <TextBlock Text="{Binding Name}"
                                                                    FontSize="11"
                                                                    FontWeight="SemiBold"
+                                                                   Foreground="#F4F4F6"
                                                                    TextAlignment="Center"
                                                                    TextTrimming="CharacterEllipsis"
                                                                    MaxLines="1"/>
@@ -1362,32 +1397,32 @@
 
                             <!-- Inline Elevation Mismatch Warning Banner (Quick Access) -->
                             <Border x:Name="QuickElevationWarningCard"
-                                    Background="#2D2305" BorderBrush="#CA8A04" BorderThickness="1"
+                                    Background="{StaticResource PerfAmberBgBrush}" BorderBrush="{StaticResource PerfAmberBorderBrush}" BorderThickness="1"
                                     CornerRadius="6" Padding="12,10,12,10" Margin="10,0,10,10"
                                     Visibility="Collapsed">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
-                                        <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="#F59E0B" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Administrator Permissions Required" FontWeight="SemiBold" FontSize="13" Foreground="#F59E0B" VerticalAlignment="Center"/>
+                                        <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="{StaticResource PerfAmberTextBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Administrator Permissions Required" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource PerfAmberTextBrush}" VerticalAlignment="Center"/>
                                     </StackPanel>
                                     
                                     <TextBlock Text="RivaTuner Statistics Server is running with Administrator privileges. Helper elevation is required to modify framerate limits."
-                                               Style="{StaticResource SubtitleTextStyle}"
-                                               Foreground="#D0D0D0"
+                                               FontSize="11.5"
+                                               Foreground="#D4D4D8"
                                                TextWrapping="Wrap"
-                                               Margin="0,0,0,10"/>
+                                               Margin="0,0,0,8"/>
 
                                     <Button x:Name="QuickRestartElevatedButton"
                                             HorizontalAlignment="Stretch"
-                                            Padding="10,6,10,6"
+                                            Padding="10,7,10,7"
                                             CornerRadius="6"
-                                            Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                            BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}"
                                             BorderThickness="1"
                                             Click="RestartElevatedButton_Click">
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            <FontIcon Glyph="&#xE7EF;" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{StaticResource XboxGreenBrush}"/>
-                                            <TextBlock Text="Restart Helper as Administrator" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                            <FontIcon Glyph="&#xE7EF;" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
+                                            <TextBlock Text="Restart Helper as Administrator" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
                                 </StackPanel>
@@ -2063,8 +2098,8 @@
                                 <StackPanel>
                                     <!-- Empty state placeholder -->
                                     <StackPanel x:Name="NoShortcutsPlaceholder" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,16,0,16">
-                                        <FontIcon Glyph="&#xE765;" FontSize="28" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                                        <TextBlock Text="No shortcuts configured" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center"/>
+                                        <FontIcon Glyph="&#xE765;" FontSize="28" Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                        <TextBlock Text="No shortcuts configured" FontWeight="SemiBold" FontSize="14" Foreground="#F4F4F6" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Click 'Add New Shortcut' below to create one" Style="{StaticResource SubtitleTextStyle}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                     </StackPanel>
 
@@ -2103,8 +2138,8 @@
                                                         Margin="2,2,2,2"
                                                         Padding="4,6,4,6"
                                                         CornerRadius="8"
-                                                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                        Background="{StaticResource PerfSegmentedBgBrush}"
+                                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
                                                         BorderThickness="1"
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center">
@@ -2134,12 +2169,12 @@
                                                             <RowDefinition Height="Auto"/>
                                                         </Grid.RowDefinitions>
                                                         <!-- Icon -->
-                                                        <FontIcon Grid.Row="0" Glyph="{Binding IconGlyph}" FontSize="22" Foreground="{StaticResource XboxGreenBrush}" HorizontalAlignment="Center" Margin="0,2,0,2"/>
+                                                        <FontIcon Grid.Row="0" Glyph="{Binding IconGlyph}" FontSize="22" Foreground="{StaticResource PerfGreenHighlightTextBrush}" HorizontalAlignment="Center" Margin="0,2,0,2"/>
                                                         <!-- Name -->
-                                                        <TextBlock Grid.Row="1" Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxLines="2" TextWrapping="Wrap"/>
+                                                        <TextBlock Grid.Row="1" Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" Foreground="#F4F4F6" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxLines="2" TextWrapping="Wrap"/>
                                                         <!-- Hotkey Badge -->
                                                         <Border Grid.Row="2" Style="{StaticResource ValueBadgeStyle}" HorizontalAlignment="Center" Padding="5,1,5,1" Margin="0,2,0,0">
-                                                            <TextBlock Text="{Binding DisplayKeyCombo}" FontSize="10" FontWeight="Bold" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                            <TextBlock Text="{Binding DisplayKeyCombo}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                                         </Border>
                                                     </Grid>
                                                 </Button>
@@ -2165,16 +2200,18 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" 
-                                                Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+                                                Background="{StaticResource PerfSegmentedBgBrush}" 
+                                                BorderBrush="{StaticResource PerfCardBorderBrush}"
+                                                BorderThickness="1"
                                                 Margin="0,0,12,0" VerticalAlignment="Center">
                                             <FontIcon Glyph="&#xE710;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                      Foreground="{StaticResource XboxGreenBrush}"/>
+                                                      Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="Add New Shortcut" FontWeight="SemiBold" FontSize="14"/>
+                                            <TextBlock Text="Add New Shortcut" FontWeight="SemiBold" FontSize="14" Foreground="#F4F4F6"/>
                                             <TextBlock Text="Create custom key combinations and game hotkeys" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
-                                        <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" VerticalAlignment="Center"/>
+                                        <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="12" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Button>
                             </Border>
@@ -2203,7 +2240,7 @@
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="MouseSpeedText" Text="Cursor Speed" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="MouseSpeedText" Text="Cursor Speed" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
                                                     <TextBlock Text="{Binding ElementName=MouseSpeedSlider, Path=Value}" 
@@ -2220,16 +2257,17 @@
                                         TickFrequency="1"
                                         SnapsTo="StepValues"
                                         TickPlacement="None"
+                                        Foreground="{StaticResource PerfGreenBrush}"
                                         Margin="0,6,0,6"
                                         IsEnabled="False"/>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- Cursor Size Slider -->
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="CursorSizeText" Text="Cursor Size" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="CursorSizeText" Text="Cursor Size" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
                                                     <TextBlock Text="{Binding ElementName=CursorSizeSlider, Path=Value}" 
@@ -2246,16 +2284,17 @@
                                         TickFrequency="1"
                                         SnapsTo="StepValues"
                                         TickPlacement="None"
+                                        Foreground="{StaticResource PerfGreenBrush}"
                                         Margin="0,6,0,6"
                                         IsEnabled="False"/>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- Scrolling Speed Slider -->
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="MouseScrollSpeedText" Text="Scrolling Speed" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="MouseScrollSpeedText" Text="Scrolling Speed" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
                                                     <TextBlock Text="{Binding ElementName=MouseScrollSpeedSlider, Path=Value}" 
@@ -2272,10 +2311,11 @@
                                         TickFrequency="1"
                                         SnapsTo="StepValues"
                                         TickPlacement="None"
+                                        Foreground="{StaticResource PerfGreenBrush}"
                                         Margin="0,6,0,6"
                                         IsEnabled="False"/>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- Enhance Pointer Precision (Mouse Acceleration) -->
                                     <Grid Margin="0,2,0,2">
@@ -2284,7 +2324,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="EnhancePointerPrecisionText" Text="Enhance Pointer Precision" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="EnhancePointerPrecisionText" Text="Enhance Pointer Precision" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock Text="Dynamic pointer acceleration for gamepad cursor and mouse" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
@@ -2294,7 +2334,7 @@
                                             IsEnabled="False"/>
                                     </Grid>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- Game Bar Gamepad Cursor Setting -->
                                     <Grid Margin="0,2,0,2">
@@ -2303,18 +2343,20 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="GamepadCursorSettingTitleText" Text="Game Bar Gamepad Cursor" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="GamepadCursorSettingTitleText" Text="Game Bar Gamepad Cursor" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock x:Name="GamepadCursorSettingSubtitleText" Text="Configure stick cursor navigation, button clicks, and auto-activation in Game Bar" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
                                         <Button x:Name="OpenGamepadCursorSettingsButton" Grid.Column="1"
                                                 VerticalAlignment="Center" Padding="12,6,12,6"
                                                 CornerRadius="6"
+                                                Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                                BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                 Click="OpenGamepadCursorSettingsButton_Click"
                                                 ToolTipService.ToolTip="Open Game Bar Gamepad Cursor settings">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE713;" FontSize="13" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="OpenGamepadCursorSettingsButtonText" Text="Open" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <FontIcon Glyph="&#xE713;" FontSize="13" Foreground="{StaticResource PerfGreenHighlightTextBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="OpenGamepadCursorSettingsButtonText" Text="Open" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                     </Grid>
@@ -2332,18 +2374,20 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="VirtualKeyboardTitleText" Text="Touch / Virtual Keyboard" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="VirtualKeyboardTitleText" Text="Touch / Virtual Keyboard" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock x:Name="VirtualKeyboardSubtitleText" Text="Open Windows virtual keyboard for text input without a physical keyboard" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
                                         <Button x:Name="OpenVirtualKeyboardButton" Grid.Column="1"
                                                 VerticalAlignment="Center" Padding="12,6,12,6"
                                                 CornerRadius="6"
+                                                Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                                BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                 Click="OpenVirtualKeyboardButton_Click"
                                                 ToolTipService.ToolTip="Summon the Windows Touch Keyboard or On-Screen Keyboard">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE765;" FontSize="13" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="OpenVirtualKeyboardButtonText" Text="Open" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <FontIcon Glyph="&#xE765;" FontSize="13" Foreground="{StaticResource PerfGreenHighlightTextBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="OpenVirtualKeyboardButtonText" Text="Open" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                     </Grid>
@@ -2363,12 +2407,12 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="GameInputStatusTitleText" Text="GameInput Service" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="GameInputStatusTitleText" Text="GameInput Service" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border x:Name="GameInputStatusBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#5A5A5A" BorderBrush="#5A5A5A">
+                                                        Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
                                                     <TextBlock x:Name="GameInputStatusBadgeText" Text="OFFLINE" 
-                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
+                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock x:Name="GameInputStatusSubtitleText" Text="Restart this service if Windows gamepad cursor mode doesn't work" Style="{StaticResource SubtitleTextStyle}"/>
@@ -2376,11 +2420,13 @@
                                         <Button x:Name="RestartGameInputServiceButton" Grid.Column="1"
                                                 VerticalAlignment="Center" Padding="10,6,10,6"
                                                 CornerRadius="6"
+                                                Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                                BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                 Click="RestartGameInputServiceButton_Click"
                                                 ToolTipService.ToolTip="Restart service if Gamepad Cursor mode is enabled in Game Bar but the cursor doesn't move (prompts UAC if helper is not elevated)">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE72C;" FontSize="12" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="RestartGameInputServiceButtonText" Text="Restart" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <FontIcon Glyph="&#xE72C;" FontSize="12" Foreground="{StaticResource PerfGreenHighlightTextBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="RestartGameInputServiceButtonText" Text="Restart" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                     </Grid>
@@ -2409,40 +2455,42 @@
                                 <StackPanel>
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="RefreshRatesText" Text="Refresh Rate" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="RefreshRatesText" Text="Refresh Rate" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock Text="Active display refresh rate (Hz)" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
-                                        <ComboBox x:Name="RefreshRatesComboBox" PlaceholderText="60 Hz" Width="140" IsEnabled="False" HorizontalAlignment="Right">
+                                        <ComboBox x:Name="RefreshRatesComboBox" PlaceholderText="60 Hz" Width="140" IsEnabled="False" HorizontalAlignment="Right"
+                                                  Background="{StaticResource PerfInputBgBrush}" BorderBrush="{StaticResource PerfInputBorderBrush}">
                                             <x:String>60 Hz</x:String>
                                         </ComboBox>
                                     </Grid>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="ResolutionsText" Text="Resolution" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="ResolutionsText" Text="Resolution" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock Text="Active screen display resolution" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
-                                        <ComboBox x:Name="ResolutionsComboBox" PlaceholderText="1920x1080" Width="140" IsEnabled="False" HorizontalAlignment="Right">
+                                        <ComboBox x:Name="ResolutionsComboBox" PlaceholderText="1920x1080" Width="140" IsEnabled="False" HorizontalAlignment="Right"
+                                                  Background="{StaticResource PerfInputBgBrush}" BorderBrush="{StaticResource PerfInputBorderBrush}">
                                             <x:String>1920x1080</x:String>
                                         </ComboBox>
                                     </Grid>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="HDRText" Text="HDR" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="HDRText" Text="HDR" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock x:Name="HDRSubtitleText" Text="High Dynamic Range display" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
                                         <ToggleSwitch x:Name="HDRToggle" IsOn="False" IsEnabled="False" HorizontalAlignment="Right"/>
                                     </Grid>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- UI Scale (10-Foot / Couch View) -->
                                     <Grid Margin="0,2,0,2">
@@ -2452,7 +2500,7 @@
                                         </Grid.RowDefinitions>
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,4">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="UiScaleTitleText" Text="UI Scale (Couch View)" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="UiScaleTitleText" Text="UI Scale (Couch View)" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
                                                     <TextBlock x:Name="UiScaleBadgeText" Text="125%" Style="{StaticResource ValueBadgeTextStyle}"/>
@@ -2461,6 +2509,7 @@
                                             <TextBlock Text="Scale interface elements for viewing from far away" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
                                         <Slider x:Name="UiScaleSlider" Grid.Row="1" Minimum="100" Maximum="160" StepFrequency="5" Value="125"
+                                                Foreground="{StaticResource PerfGreenBrush}"
                                                 Margin="0,4,0,0" ValueChanged="UiScaleSlider_ValueChanged"/>
                                     </Grid>
                                 </StackPanel>
@@ -2474,19 +2523,19 @@
                                     <!-- Gamepad Haptics Row -->
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="ControllerHapticsText" Text="Gamepad Haptics" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="ControllerHapticsText" Text="Gamepad Haptics" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock Text="Tactile controller rumble on slider adjustments and triggers" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
                                         <ToggleSwitch x:Name="ControllerHapticsToggle" IsOn="True" HorizontalAlignment="Right" Toggled="ControllerHapticsToggle_Toggled"/>
                                     </Grid>
 
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- Console UI Audio Row -->
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <TextBlock x:Name="ConsoleAudioText" Text="Console UI Audio" FontWeight="SemiBold" FontSize="15"
+                                            <TextBlock x:Name="ConsoleAudioText" Text="Console UI Audio" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                 TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                             <TextBlock Text="Native Xbox controller navigation sound effects" Style="{StaticResource SubtitleTextStyle}"/>
                                         </StackPanel>
@@ -2505,12 +2554,12 @@
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="HelperStatusTitleText" Text="Helper Process" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="HelperStatusTitleText" Text="Helper Process" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border x:Name="HelperElevationBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#5A5A5A" BorderBrush="#5A5A5A">
+                                                        Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
                                                     <TextBlock x:Name="HelperElevationBadgeText" Text="OFFLINE" 
-                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
+                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock x:Name="HelperStatusSubtitleText" Text="Helper process is not running or disconnected" Style="{StaticResource SubtitleTextStyle}"/>
@@ -2518,18 +2567,18 @@
                                     </Grid>
 
                                     <!-- Divider between Helper and RTSS -->
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- RTSS Process Row -->
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="RTSSStatusTitleText" Text="RTSS Process" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="RTSSStatusTitleText" Text="RTSS Process" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border x:Name="RTSSElevationBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#5A5A5A" BorderBrush="#5A5A5A">
+                                                        Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
                                                     <TextBlock x:Name="RTSSElevationBadgeText" Text="OFFLINE" 
-                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
+                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock x:Name="RTSSStatusSubtitleText" Text="RivaTuner Statistics Server is not running" Style="{StaticResource SubtitleTextStyle}"/>
@@ -2537,18 +2586,18 @@
                                     </Grid>
 
                                     <!-- Divider between RTSS and Hardware Monitor -->
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- Hardware Monitor Row -->
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="HardwareProviderTitleText" Text="Hardware Monitor" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="HardwareProviderTitleText" Text="Hardware Monitor" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border x:Name="HardwareProviderBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#5A5A5A" BorderBrush="#5A5A5A">
+                                                        Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
                                                     <TextBlock x:Name="HardwareProviderBadgeText" Text="OFFLINE" 
-                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
+                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock x:Name="HardwareProviderSubtitleText" Text="Helper process is not running or disconnected" Style="{StaticResource SubtitleTextStyle}"/>
@@ -2556,18 +2605,18 @@
                                     </Grid>
 
                                     <!-- Divider between Hardware Monitor and Controller -->
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                     <!-- Gamepad Battery Row -->
                                     <Grid Margin="0,2,0,2">
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="ControllerBatteryTitleText" Text="Gamepad Battery" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="ControllerBatteryTitleText" Text="Gamepad Battery" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <Border x:Name="ControllerBatteryStatusBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#5A5A5A" BorderBrush="#5A5A5A">
+                                                        Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
                                                     <TextBlock x:Name="ControllerBatteryStatusBadgeText" Text="DISCONNECTED" 
-                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="White"/>
+                                                               Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock x:Name="ControllerBatteryStatusSubtitleText" Text="No game controller detected" Style="{StaticResource SubtitleTextStyle}"/>
@@ -2580,7 +2629,7 @@
                             <StackPanel HorizontalAlignment="Center" Margin="0,24,0,8" Opacity="0.65">
                                 <TextBlock x:Name="AppVersionText" Text="CouchGamingBar" FontSize="11" 
                                            HorizontalAlignment="Center"
-                                           Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                           Foreground="{StaticResource PerfSubtitleBrush}"/>
                             </StackPanel>
                         </StackPanel>
                     </ScrollViewer>
@@ -2605,7 +2654,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
-                                        <TextBlock x:Name="ActiveGpuNameText" Text="ACTIVE GPU: Detecting..." FontWeight="SemiBold" FontSize="15"
+                                        <TextBlock x:Name="ActiveGpuNameText" Text="ACTIVE GPU: Detecting..." FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                     </StackPanel>
                                     <Border x:Name="ActiveGpuBadgeBorder" Grid.Column="1" Style="{StaticResource ValueBadgeStyle}" Padding="8,4,8,4" VerticalAlignment="Center">
@@ -2620,16 +2669,16 @@
 
                                 <!-- Cached Driver Profiles Notice Banner -->
                                 <Border Margin="10,0,10,10" Padding="12,10,12,10" CornerRadius="8"
-                                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                        Background="{StaticResource GeForceBannerBgBrush}"
+                                        BorderBrush="{StaticResource GeForceBannerBorderBrush}" BorderThickness="1">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <FontIcon Grid.Column="0" Glyph="&#xE946;" FontSize="15" Foreground="{StaticResource GeForceGreenBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <FontIcon Grid.Column="0" Glyph="&#xE946;" FontSize="15" Foreground="{StaticResource GeForceHighlightBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="Driver profiles are cached on game launch. Changes require restarting the game."
-                                                   FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                   FontSize="12" Foreground="#D4D4D8" TextWrapping="Wrap" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
 
@@ -2639,11 +2688,12 @@
                                         <!-- Vertical Sync Row -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock x:Name="NvidiaVSyncText" Text="Vertical Sync" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="NvidiaVSyncText" Text="Vertical Sync" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Driver-level vertical synchronization mode" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
-                                            <ComboBox x:Name="NvidiaVSyncComboBox" SelectedIndex="0" HorizontalAlignment="Right" VerticalAlignment="Center" Width="170" IsEnabled="False">
+                                            <ComboBox x:Name="NvidiaVSyncComboBox" SelectedIndex="0" HorizontalAlignment="Right" VerticalAlignment="Center" Width="170" IsEnabled="False"
+                                                      Background="{StaticResource PerfInputBgBrush}" BorderBrush="{StaticResource PerfInputBorderBrush}">
                                                 <ComboBoxItem Content="3D App Setting"/>
                                                 <ComboBoxItem Content="Off"/>
                                                 <ComboBoxItem Content="On"/>
@@ -2653,17 +2703,17 @@
                                             </ComboBox>
                                         </Grid>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,12,0,12"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,12,0,12"/>
 
                                         <!-- NVIDIA App Launcher Row -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock x:Name="NvidiaAppText" Text="NVIDIA App" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="NvidiaAppText" Text="NVIDIA App" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Launch overlay &amp; configure 3D game profiles" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
                                             <Button x:Name="LaunchNvidiaAppButton" Content="Open NVIDIA App" Width="160" HorizontalAlignment="Right" Click="LaunchNvidiaAppButton_Click"
-                                                Background="#76B900" Foreground="Black" FontWeight="Bold" CornerRadius="6"/>
+                                                Background="{StaticResource GeForceGreenBrush}" BorderBrush="{StaticResource GeForceHighlightBrush}" BorderThickness="1" Foreground="Black" FontWeight="Bold" CornerRadius="6"/>
                                         </Grid>
                                     </StackPanel>
                                 </Border>
@@ -2673,16 +2723,16 @@
 
                                 <!-- Real-Time Injection Notice Banner -->
                                 <Border Margin="10,0,10,10" Padding="12,10,12,10" CornerRadius="8"
-                                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                        Background="{StaticResource GeForceBannerBgBrush}"
+                                        BorderBrush="{StaticResource GeForceBannerBorderBrush}" BorderThickness="1">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <FontIcon Grid.Column="0" Glyph="&#xE759;" FontSize="15" Foreground="{StaticResource GeForceGreenBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <FontIcon Grid.Column="0" Glyph="&#xE759;" FontSize="15" Foreground="{StaticResource GeForceHighlightBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="Instant execution via controller or button trigger without restarting your game."
-                                                   FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                   FontSize="12" Foreground="#D4D4D8" TextWrapping="Wrap" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
 
@@ -2692,7 +2742,7 @@
                                         <!-- Row 1: Toggle Performance Overlay -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock Text="Performance Overlay" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock Text="Performance Overlay" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Toggle FPS, GPU latency &amp; telemetry HUD" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
@@ -2701,27 +2751,28 @@
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Alt" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
-                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="R" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Button x:Name="NvidiaTriggerPerfOverlayButton" Height="30" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="{StaticResource PerfSecondaryBtnBgBrush}" BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                         Click="NvidiaTriggerPerfOverlayButton_Click" VerticalAlignment="Center">
                                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceGreenBrush}"/>
-                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold"/>
+                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceHighlightBrush}"/>
+                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                                                     </StackPanel>
                                                 </Button>
                                             </StackPanel>
                                         </Grid>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- Row 2: Cycle Overlay Mode -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock Text="Cycle Overlay Mode" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock Text="Cycle Overlay Mode" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Switch layout: Basic &#x2192; Advanced &#x2192; Custom" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
@@ -2730,31 +2781,32 @@
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Alt" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
-                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Shift" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
-                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="R" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Button x:Name="NvidiaTriggerCycleModeButton" Height="30" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="{StaticResource PerfSecondaryBtnBgBrush}" BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                         Click="NvidiaTriggerCycleModeButton_Click" VerticalAlignment="Center">
                                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceGreenBrush}"/>
-                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold"/>
+                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceHighlightBrush}"/>
+                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                                                     </StackPanel>
                                                 </Button>
                                             </StackPanel>
                                         </Grid>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- Row 3: In-Game Overlay (HUD) -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock Text="In-Game Overlay (HUD)" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock Text="In-Game Overlay (HUD)" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Open GeForce full gallery &amp; overlay menu" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
@@ -2763,27 +2815,28 @@
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Alt" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
-                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Z" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Button x:Name="NvidiaTriggerOverlayHUDButton" Height="30" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="{StaticResource PerfSecondaryBtnBgBrush}" BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                         Click="NvidiaTriggerOverlayHUDButton_Click" VerticalAlignment="Center">
                                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceGreenBrush}"/>
-                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold"/>
+                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceHighlightBrush}"/>
+                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                                                     </StackPanel>
                                                 </Button>
                                             </StackPanel>
                                         </Grid>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- Row 4: Save Instant Replay -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock Text="Save Instant Replay" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock Text="Save Instant Replay" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Save clip of the last 5 minutes of gameplay" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
@@ -2792,27 +2845,28 @@
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Alt" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
-                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="F10" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Button x:Name="NvidiaTriggerSaveReplayButton" Height="30" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="{StaticResource PerfSecondaryBtnBgBrush}" BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                         Click="NvidiaTriggerSaveReplayButton_Click" VerticalAlignment="Center">
                                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceGreenBrush}"/>
-                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold"/>
+                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceHighlightBrush}"/>
+                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                                                     </StackPanel>
                                                 </Button>
                                             </StackPanel>
                                         </Grid>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- Row 5: Toggle Recording -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock Text="Toggle Recording" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock Text="Toggle Recording" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Start or stop full session video recording" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
@@ -2821,27 +2875,28 @@
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Alt" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
-                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="F9" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Button x:Name="NvidiaTriggerRecordButton" Height="30" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="{StaticResource PerfSecondaryBtnBgBrush}" BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                         Click="NvidiaTriggerRecordButton_Click" VerticalAlignment="Center">
                                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceGreenBrush}"/>
-                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold"/>
+                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceHighlightBrush}"/>
+                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                                                     </StackPanel>
                                                 </Button>
                                             </StackPanel>
                                         </Grid>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- Row 6: Game Filters (Freestyle) -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock Text="Game Filters (Freestyle)" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock Text="Game Filters (Freestyle)" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Real-time post-processing color &amp; HDR filters" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
@@ -2850,16 +2905,17 @@
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="Alt" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
-                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                                                    <TextBlock Text="+" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,3,0" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2">
                                                         <TextBlock Text="F3" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Button x:Name="NvidiaTriggerGameFiltersButton" Height="30" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="{StaticResource PerfSecondaryBtnBgBrush}" BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}" BorderThickness="1"
                                                         Click="NvidiaTriggerGameFiltersButton_Click" VerticalAlignment="Center">
                                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceGreenBrush}"/>
-                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold"/>
+                                                        <FontIcon Glyph="&#xE768;" FontSize="10" Foreground="{StaticResource GeForceHighlightBrush}"/>
+                                                        <TextBlock Text="Trigger" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                                                     </StackPanel>
                                                 </Button>
                                             </StackPanel>
@@ -2874,16 +2930,16 @@
 
                                 <!-- Live Tuning Notice Banner -->
                                 <Border Margin="10,0,10,10" Padding="12,10,12,10" CornerRadius="8"
-                                        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                        Background="{StaticResource RadeonBannerBgBrush}"
+                                        BorderBrush="{StaticResource RadeonBannerBorderBrush}" BorderThickness="1">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <FontIcon Grid.Column="0" Glyph="&#xE759;" FontSize="15" Foreground="{StaticResource RadeonRubyBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <FontIcon Grid.Column="0" Glyph="&#xE759;" FontSize="15" Foreground="{StaticResource RadeonHighlightBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="Real-time driver features via AMD ADLX. Changes apply live without restarting the game."
-                                                   FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                   FontSize="12" Foreground="#D4D4D8" TextWrapping="Wrap" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
 
@@ -2901,9 +2957,10 @@
                                         <Grid>
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <TextBlock x:Name="AMDFluidMotionFrameText" Text="Fluid Motion Frames (AFMF)" FontWeight="SemiBold" FontSize="15"
+                                                    <TextBlock x:Name="AMDFluidMotionFrameText" Text="Fluid Motion Frames (AFMF)" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                         TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
+                                                            Background="{StaticResource RadeonBadgeBgBrush}" BorderBrush="{StaticResource RadeonRubyBrush}"
                                                             Visibility="{Binding ElementName=AMDFluidMotionFrameToggle, Path=IsOn, Converter={StaticResource BooleanToVisibilityConverter}}">
                                                         <TextBlock Text="ON" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
@@ -2914,15 +2971,16 @@
                                                 VerticalAlignment="Center" HorizontalAlignment="Right"/>
                                         </Grid>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- RSR with Value Badge & Sharpness Slider -->
                                         <Grid>
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <TextBlock x:Name="AMDRadeonSuperResolutionText" Text="Radeon Super Resolution (RSR)" FontWeight="SemiBold" FontSize="15"
+                                                    <TextBlock x:Name="AMDRadeonSuperResolutionText" Text="Radeon Super Resolution (RSR)" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                         TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
+                                                            Background="{StaticResource RadeonBadgeBgBrush}" BorderBrush="{StaticResource RadeonRubyBrush}"
                                                             Visibility="{Binding ElementName=AMDRadeonSuperResolutionToggle, Path=IsOn, Converter={StaticResource BooleanToVisibilityConverter}}">
                                                         <TextBlock Text="{Binding ElementName=AMDRadeonSuperResolutionSharpnessSlider, Path=Value, Converter={StaticResource SharpnessPercentStringConverter}}" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
@@ -2937,19 +2995,21 @@
                                             TickFrequency="1"
                                             SnapsTo="Ticks"
                                             TickPlacement="BottomRight"
+                                            Foreground="{StaticResource RadeonRubyBrush}"
                                             IsEnabled="False"
                                             Margin="0,6,0,0"
                                             Visibility="{Binding ElementName=AMDRadeonSuperResolutionToggle, Path=IsOn, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- Anti-Lag with Value Badge -->
                                         <Grid>
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <TextBlock x:Name="AMDRadeonAntiLagText" Text="Radeon Anti-Lag" FontWeight="SemiBold" FontSize="15"
+                                                    <TextBlock x:Name="AMDRadeonAntiLagText" Text="Radeon Anti-Lag" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                         TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                     <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
+                                                            Background="{StaticResource RadeonBadgeBgBrush}" BorderBrush="{StaticResource RadeonRubyBrush}"
                                                             Visibility="{Binding ElementName=AMDRadeonAntiLagToggle, Path=IsOn, Converter={StaticResource BooleanToVisibilityConverter}}">
                                                         <TextBlock Text="ON" Style="{StaticResource ValueBadgeTextStyle}"/>
                                                     </Border>
@@ -2967,12 +3027,12 @@
                                             <Slider x:Name="AMDRadeonBoostResolutionSlider"/>
                                         </StackPanel>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
                                         <!-- Radeon Chill -->
                                         <Grid>
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock x:Name="AMDRadeonChillText" Text="Radeon Chill" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock x:Name="AMDRadeonChillText" Text="Radeon Chill" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Power-saving dynamic FPS regulation" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
@@ -2981,38 +3041,40 @@
                                         </Grid>
                                         
                                         <StackPanel Visibility="{Binding ElementName=AMDRadeonChillToggle, Path=IsOn, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,8,0,0">
-                                            <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,4,0,8"/>
+                                            <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,4,0,8"/>
                                             
                                             <TextBlock x:Name="AMDRadeonChillMinFPSText" Text="{Binding ElementName=AMDRadeonChillMinFPSSlider, Path=Value, Converter={StaticResource RadeonChillMinFPSStringConverter}}"
-                                                HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold"/>
+                                                HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="#F4F4F6"/>
                                             <Slider x:Name="AMDRadeonChillMinFPSSlider"
                                                 Minimum="30" Maximum="300"
                                                 TickFrequency="5"
                                                 SnapsTo="Ticks"
                                                 TickPlacement="BottomRight"
+                                                Foreground="{StaticResource RadeonRubyBrush}"
                                                 IsEnabled="False"/>
                                                 
                                             <TextBlock x:Name="AMDRadeonChillMaxFPSText" Text="{Binding ElementName=AMDRadeonChillMaxFPSSlider, Path=Value, Converter={StaticResource RadeonChillMaxFPSStringConverter}}"
-                                                HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                                HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="#F4F4F6" Margin="0,4,0,0"/>
                                             <Slider x:Name="AMDRadeonChillMaxFPSSlider"
                                                 Minimum="30" Maximum="300"
                                                 TickFrequency="5"
                                                 SnapsTo="Ticks"
                                                 TickPlacement="BottomRight"
+                                                Foreground="{StaticResource RadeonRubyBrush}"
                                                 IsEnabled="False"/>
                                         </StackPanel>
 
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,12,0,12"/>
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,12,0,12"/>
 
                                         <!-- Launch AMD Adrenalin Row -->
                                         <Grid Margin="0,2,0,2">
                                             <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock Text="AMD Software: Adrenalin" FontWeight="SemiBold" FontSize="15"
+                                                <TextBlock Text="AMD Software: Adrenalin" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
                                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                                 <TextBlock Text="Open full driver control panel &amp; tuning utility" Style="{StaticResource SubtitleTextStyle}"/>
                                             </StackPanel>
                                             <Button x:Name="LaunchAmdAppButton" Content="Open Adrenalin" Width="160" HorizontalAlignment="Right" Click="LaunchAmdAppButton_Click"
-                                                Background="#ED1C24" Foreground="White" FontWeight="Bold" CornerRadius="6"/>
+                                                Background="{StaticResource RadeonRubyBrush}" BorderBrush="{StaticResource RadeonHighlightBrush}" BorderThickness="1" Foreground="White" FontWeight="Bold" CornerRadius="6"/>
                                         </Grid>
                                     </StackPanel>
                                 </Border>
@@ -3023,7 +3085,7 @@
             </Pivot>
 
             <!-- Thin line below the tabs -->
-            <Border BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" 
+            <Border BorderBrush="{StaticResource PerfDividerBrush}" 
                     BorderThickness="0,0,0,1" 
                     VerticalAlignment="Top" 
                     Margin="0,0,0,0"

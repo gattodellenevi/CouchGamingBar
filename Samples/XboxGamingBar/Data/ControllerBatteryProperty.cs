@@ -47,10 +47,13 @@ namespace XboxGamingBar.Data
 
         private readonly Page owner;
 
-        private static readonly Color GreenColor = Color.FromArgb(255, 16, 124, 65);   // Xbox Green #107C41
-        private static readonly Color AmberColor = Color.FromArgb(255, 245, 158, 11);  // Amber #F59E0B
-        private static readonly Color RedColor = Color.FromArgb(255, 239, 68, 68);     // Red #EF4444
-        private static readonly Color GrayColor = Color.FromArgb(255, 90, 90, 90);     // Muted Gray #5A5A5A
+        private static readonly Color GreenColor = Color.FromArgb(255, 16, 124, 65);         // Xbox Green #107C41
+        private static readonly Color GreenBorderColor = Color.FromArgb(255, 22, 152, 80);   // Emerald Border #169850
+        private static readonly Color AmberColor = Color.FromArgb(255, 245, 158, 11);        // Amber #F59E0B
+        private static readonly Color RedColor = Color.FromArgb(255, 220, 38, 38);           // Crimson #DC2626
+        private static readonly Color GrayColor = Color.FromArgb(255, 58, 58, 64);           // Neutral Slate #3A3A40
+        private static readonly Color GrayBorderColor = Color.FromArgb(255, 82, 82, 91);     // Neutral Border #52525B
+        private static readonly Color GrayTextColor = Color.FromArgb(255, 208, 208, 216);    // Muted Light Text #D0D0D8
         private static readonly Color WhiteColor = Colors.White;
 
         public ControllerBatteryProperty(
@@ -345,7 +348,7 @@ namespace XboxGamingBar.Data
                     if (systemBadgeBorder != null)
                     {
                         systemBadgeBorder.Background = new SolidColorBrush(accentColor);
-                        systemBadgeBorder.BorderBrush = new SolidColorBrush(accentColor);
+                        systemBadgeBorder.BorderBrush = new SolidColorBrush(accentColor == GreenColor ? GreenBorderColor : accentColor);
                     }
                     if (systemBadgeText != null)
                     {
@@ -454,7 +457,7 @@ namespace XboxGamingBar.Data
                                     if (ui.Badge != null)
                                     {
                                         ui.Badge.Background = new SolidColorBrush(btnColor);
-                                        ui.Badge.BorderBrush = new SolidColorBrush(btnColor);
+                                        ui.Badge.BorderBrush = new SolidColorBrush(btnColor == GreenColor ? GreenBorderColor : btnColor);
                                     }
                                     if (ui.BadgeText != null)
                                     {
@@ -517,12 +520,12 @@ namespace XboxGamingBar.Data
                     if (systemBadgeBorder != null)
                     {
                         systemBadgeBorder.Background = new SolidColorBrush(GrayColor);
-                        systemBadgeBorder.BorderBrush = new SolidColorBrush(GrayColor);
+                        systemBadgeBorder.BorderBrush = new SolidColorBrush(GrayBorderColor);
                     }
                     if (systemBadgeText != null)
                     {
                         systemBadgeText.Text = "DISCONNECTED";
-                        systemBadgeText.Foreground = new SolidColorBrush(WhiteColor);
+                        systemBadgeText.Foreground = new SolidColorBrush(GrayTextColor);
                     }
                     if (systemSubtitleText != null)
                     {
