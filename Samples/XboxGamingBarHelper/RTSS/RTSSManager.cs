@@ -40,6 +40,14 @@ namespace XboxGamingBarHelper.RTSS
         private readonly RTSSElevationProperty rtssElevation;
         public RTSSElevationProperty RTSSElevation => rtssElevation;
 
+        private readonly StartRTSSProperty startRTSS;
+        public StartRTSSProperty StartRTSS => startRTSS;
+
+        private readonly StopRTSSProperty stopRTSS;
+        public StopRTSSProperty StopRTSS => stopRTSS;
+
+        private bool _userRequestedStop = false;
+
         private const string OSDNewLine = "\n";
         private const string OSDNewLinePadding = " ";
         private const string OSDMultipleLinesAlignment = "<A0=4><A1=10>";
@@ -62,6 +70,8 @@ namespace XboxGamingBarHelper.RTSS
             judderFreeFPS = new JudderFreeFPSProperty(this);
             osdTextSize = new OSDTextSizeProperty(100, this);
             rtssElevation = new RTSSElevationProperty(RTSSHelper.GetRTSSElevationStatus(), this);
+            startRTSS = new StartRTSSProperty(this);
+            stopRTSS = new StopRTSSProperty(this);
 
             var osdItemsList = new List<OSDItem>()
             {
@@ -90,6 +100,45 @@ namespace XboxGamingBarHelper.RTSS
             UpdateAutoScale();
             SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
             SystemEvents.PowerModeChanged += OnPowerModeChanged;
+        }
+
+        public override void SetLevel(int level)
+        {
+            base.SetLevel(level);
+            if (level > 0)
+            {
+                _userRequestedStop = false;
+            }
+        }
+
+        public void ExecuteStartRTSS()
+        {
+            _userRequestedStop = false;
+            Logger.Info("RTSSManager: User requested to start RTSS.");
+            RTSSHelper.StartRTSS();
+            var currentElevationStatus = RTSSHelper.GetRTSSElevationStatus();
+            rtssElevation.SetValue(currentElevationStatus, DateTime.UtcNow.Ticks);
+        }
+
+        public void ExecuteStopRTSS()
+        {
+            _userRequestedStop = true;
+            Logger.Info("RTSSManager: User requested to stop RTSS.");
+            RTSSHelper.StopRTSS();
+            if (rtssOSD != null)
+            {
+                try
+                {
+                    rtssOSD.Update(string.Empty);
+                    rtssOSD.Dispose();
+                }
+                catch { }
+                rtssOSD = null;
+            }
+            _lastRTSSRunning = false;
+            applicationState = ApplicationState.NotRunning;
+            var currentElevationStatus = RTSSHelper.GetRTSSElevationStatus();
+            rtssElevation.SetValue(currentElevationStatus, DateTime.UtcNow.Ticks);
         }
 
         public static int UserTextSizePercent { get; set; } = 100;
@@ -199,6 +248,7 @@ namespace XboxGamingBarHelper.RTSS
             if (isRunning && !_lastRTSSRunning)
             {
                 _lastRTSSRunning = true;
+                _userRequestedStop = false;
 
                 // Event-driven elevation check: only query elevation on state transition
                 var currentElevationStatus = RTSSHelper.GetRTSSElevationStatus();
@@ -247,6 +297,11 @@ namespace XboxGamingBarHelper.RTSS
             if (!isRunning)
             {
 #if !STORE
+                if (_userRequestedStop)
+                {
+                    return;
+                }
+
                 if (applicationState == ApplicationState.Starting)
                 {
                     Logger.Info("Starting Rivatuner Statistics Server..");

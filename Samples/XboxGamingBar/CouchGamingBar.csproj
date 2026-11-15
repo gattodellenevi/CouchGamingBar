@@ -117,6 +117,7 @@
     <Compile Include="Data\AMDRadeonSuperResolutionSupportedProperty.cs" />
     <Compile Include="Data\HelperElevationProperty.cs" />
     <Compile Include="Data\RTSSElevationProperty.cs" />
+    <Compile Include="Data\FramepacerStatusProperty.cs" />
     <Compile Include="Data\HardwareProviderProperty.cs" />
     <Compile Include="Data\HardwareTelemetryProperty.cs" />
     <Compile Include="Data\GpuTargetProperty.cs" />

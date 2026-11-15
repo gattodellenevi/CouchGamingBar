@@ -69,6 +69,13 @@ namespace Shared.Enums
         SteamOverlay,
         ForceCloseGame,
 
+        StartRTSS,
+        StopRTSS,
+        FramepacerStatus,
+        StartFramepacer,
+        StopFramepacer,
+        BringFramepacerToFront,
+
         AppExit = 100
     }
 }

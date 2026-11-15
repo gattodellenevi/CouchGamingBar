@@ -20,6 +20,7 @@ using XboxGamingBarHelper.OnScreenDisplay;
 
 using XboxGamingBarHelper.Profile;
 using XboxGamingBarHelper.RTSS;
+using XboxGamingBarHelper.Framepacer;
 using XboxGamingBarHelper.Settings;
 using XboxGamingBarHelper.Systems;
 using XboxGamingBarHelper.Windows;
@@ -38,6 +39,7 @@ namespace XboxGamingBarHelper
         private static SystemManager systemManager;
         private static AMDManager amdManager;
         private static NvidiaManager nvidiaManager;
+        private static FramepacerManager framepacerManager;
         private static SettingsManager settingsManager;
         private static List<IManager> Managers;
         private static AppServiceConnectionStatus appServiceConnectionStatus = AppServiceConnectionStatus.AppServiceUnavailable;
@@ -208,11 +210,14 @@ namespace XboxGamingBarHelper
                 amdManager = new AMDManager(connection);
                 Logger.Info("Initialize NVIDIA Manager.");
                 nvidiaManager = new NvidiaManager(connection);
+                Logger.Info("Initialize Framepacer Manager.");
+                framepacerManager = new FramepacerManager(connection);
                 
                 Managers = new List<IManager>
                 {
                     hardwareManager,
                     rtssManager,
+                    framepacerManager,
                     profileManager,
                     systemManager,
                     amdManager,
@@ -271,6 +276,12 @@ namespace XboxGamingBarHelper
                     rtssManager.JudderFreeFPS,
                     rtssManager.OSDTextSize,
                     rtssManager.RTSSElevation,
+                    rtssManager.StartRTSS,
+                    rtssManager.StopRTSS,
+                    framepacerManager.FramepacerStatus,
+                    framepacerManager.StartFramepacer,
+                    framepacerManager.StopFramepacer,
+                    framepacerManager.BringFramepacerToFront,
                     systemManager.HelperElevation,
                     hardwareManager.HardwareProvider,
                     hardwareManager.HardwareTelemetry,

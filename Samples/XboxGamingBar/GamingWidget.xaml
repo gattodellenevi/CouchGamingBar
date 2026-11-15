@@ -42,6 +42,41 @@
         <SolidColorBrush x:Key="TabSystemBrush" Color="#2979FF"/>
         <SolidColorBrush x:Key="TabGpuConfigBrush" Color="#FF1744"/>
 
+        <!-- Performance Overhaul Palette (Mockup Colors) -->
+        <SolidColorBrush x:Key="PerfCardBgBrush" Color="#252529"/>
+        <SolidColorBrush x:Key="PerfCardBorderBrush" Color="#36363C"/>
+        <SolidColorBrush x:Key="PerfDividerBrush" Color="#35353C"/>
+        <SolidColorBrush x:Key="PerfMetricsDividerBrush" Color="#38383F"/>
+        <SolidColorBrush x:Key="PerfSectionHeaderBrush" Color="#9E9EA8"/>
+        <SolidColorBrush x:Key="PerfSubtitleBrush" Color="#A0A0AA"/>
+        <SolidColorBrush x:Key="PerfSegmentedBgBrush" Color="#1B1B1F"/>
+        <SolidColorBrush x:Key="PerfValueBadgeBgBrush" Color="#323238"/>
+        <SolidColorBrush x:Key="PerfValueBadgeBorderBrush" Color="#484852"/>
+        <SolidColorBrush x:Key="PerfGrayBadgeBgBrush" Color="#3A3A40"/>
+        <SolidColorBrush x:Key="PerfGrayBadgeBorderBrush" Color="#52525B"/>
+        <SolidColorBrush x:Key="PerfGrayBadgeTextBrush" Color="#D0D0D8"/>
+        <SolidColorBrush x:Key="PerfGreenBrush" Color="#107C41"/>
+        <SolidColorBrush x:Key="PerfGreenBorderBrush" Color="#169850"/>
+        <SolidColorBrush x:Key="PerfGreenCardBgBrush" Color="#1A2820"/>
+        <SolidColorBrush x:Key="PerfGreenSubtleTextBrush" Color="#CBE5D5"/>
+        <SolidColorBrush x:Key="PerfGreenHighlightTextBrush" Color="#34D399"/>
+        <SolidColorBrush x:Key="PerfAmberBgBrush" Color="#2D2305"/>
+        <SolidColorBrush x:Key="PerfAmberBorderBrush" Color="#CA8A04"/>
+        <SolidColorBrush x:Key="PerfAmberTextBrush" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="PerfAmberReadOnlyFillBrush" Color="#2E2D2305"/>
+        <SolidColorBrush x:Key="PerfAmberReadOnlyStrokeBrush" Color="#80CA8A04"/>
+        <SolidColorBrush x:Key="PerfConflictBgBrush" Color="#2D1818"/>
+        <SolidColorBrush x:Key="PerfConflictBorderBrush" Color="#DC2626"/>
+        <SolidColorBrush x:Key="PerfRedTextBrush" Color="#F87171"/>
+        <SolidColorBrush x:Key="PerfStopBtnBgBrush" Color="#2E2022"/>
+        <SolidColorBrush x:Key="PerfStopBtnBorderBrush" Color="#5C2B2E"/>
+        <SolidColorBrush x:Key="PerfStopBtnTextBrush" Color="#FCA5A5"/>
+        <SolidColorBrush x:Key="PerfBlueBtnBgBrush" Color="#1D4ED8"/>
+        <SolidColorBrush x:Key="PerfBlueBtnBorderBrush" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="PerfSecondaryBtnBgBrush" Color="#313137"/>
+        <SolidColorBrush x:Key="PerfSecondaryBtnBorderBrush" Color="#44444D"/>
+        <SolidColorBrush x:Key="PerfSecondaryBtnTextBrush" Color="#F4F4F6"/>
+
         <!-- Reusable Card Container Style -->
         <Style x:Key="SettingsCardStyle" TargetType="Border">
             <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
@@ -1371,25 +1406,21 @@
                         </StackPanel>
                     </PivotItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" XYFocusKeyboardNavigation="Enabled">
-                        <StackPanel Margin="0,2,0,16">
+                        <StackPanel x:Name="PerformanceStackPanel" Margin="0,2,0,16">
 
                             <!-- SECTION: LIVE HARDWARE METRICS (SINGLE ROW STRIP) -->
-                            <Border Style="{StaticResource SettingsCardStyle}" Margin="10,2,10,12" Padding="6,10,6,10">
+                            <Border Background="{StaticResource PerfCardBgBrush}"
+                                    BorderBrush="{StaticResource PerfCardBorderBrush}"
+                                    BorderThickness="1" CornerRadius="8"
+                                    Margin="10,2,10,12" Padding="6,10,6,10">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <!-- Column 1: CPU -->
                                         <ColumnDefinition Width="*"/>
-                                        <!-- Divider 1 -->
                                         <ColumnDefinition Width="Auto"/>
-                                        <!-- Column 2: RAM -->
                                         <ColumnDefinition Width="*"/>
-                                        <!-- Divider 2 -->
                                         <ColumnDefinition Width="Auto"/>
-                                        <!-- Column 3: GPU -->
                                         <ColumnDefinition Width="*"/>
-                                        <!-- Divider 3 -->
                                         <ColumnDefinition Width="Auto"/>
-                                        <!-- Column 4: VRAM -->
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
 
@@ -1398,66 +1429,66 @@
                                         <Border Background="#2600D2B4" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                             <TextBlock Text="CPU" FontSize="10" FontWeight="Bold" Foreground="#00D2B4"/>
                                         </Border>
-                                        <TextBlock x:Name="LiveCPUUsageText" Text="{x:Bind ViewModel.QuickAccess.CpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="LiveCPUUsageText" Text="{x:Bind ViewModel.QuickAccess.CpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="15" Foreground="White" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="LiveCPUWattageText" Text="{x:Bind ViewModel.QuickAccess.CpuWattage, Mode=OneWay}" FontSize="11"
-                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                   Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                     </StackPanel>
 
-                                    <!-- Vertical Divider 1 -->
-                                    <Border Grid.Column="1" Width="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="2,4,2,4"/>
+                                    <Border Grid.Column="1" Width="1" Background="{StaticResource PerfMetricsDividerBrush}" Margin="2,4,2,4"/>
 
                                     <!-- 2. RAM COLUMN -->
                                     <StackPanel Grid.Column="2" HorizontalAlignment="Center">
                                         <Border Background="#26FF69B4" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                             <TextBlock Text="RAM" FontSize="10" FontWeight="Bold" Foreground="#FF69B4"/>
                                         </Border>
-                                        <TextBlock x:Name="LiveRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.RamUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="LiveRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.RamUsage, Mode=OneWay}" FontWeight="Bold" FontSize="15" Foreground="White" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="LiveRAMUsedText" Text="{x:Bind ViewModel.QuickAccess.RamUsed, Mode=OneWay}" FontSize="11"
-                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                   Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                     </StackPanel>
 
-                                    <!-- Vertical Divider 2 -->
-                                    <Border Grid.Column="3" Width="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="2,4,2,4"/>
+                                    <Border Grid.Column="3" Width="1" Background="{StaticResource PerfMetricsDividerBrush}" Margin="2,4,2,4"/>
 
                                     <!-- 3. GPU COLUMN -->
                                     <StackPanel Grid.Column="4" HorizontalAlignment="Center">
                                         <Border Background="#267CFC00" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                             <TextBlock Text="GPU" FontSize="10" FontWeight="Bold" Foreground="#7CFC00"/>
                                         </Border>
-                                        <TextBlock x:Name="LiveGPUUsageText" Text="{x:Bind ViewModel.QuickAccess.GpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="LiveGPUUsageText" Text="{x:Bind ViewModel.QuickAccess.GpuUsage, Mode=OneWay}" FontWeight="Bold" FontSize="15" Foreground="White" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="LiveGPUWattageText" Text="{x:Bind ViewModel.QuickAccess.GpuWattage, Mode=OneWay}" FontSize="11"
-                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                   Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                     </StackPanel>
 
-                                    <!-- Vertical Divider 3 -->
-                                    <Border Grid.Column="5" Width="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="2,4,2,4"/>
+                                    <Border Grid.Column="5" Width="1" Background="{StaticResource PerfMetricsDividerBrush}" Margin="2,4,2,4"/>
 
                                     <!-- 4. VRAM COLUMN -->
                                     <StackPanel Grid.Column="6" HorizontalAlignment="Center">
                                         <Border Background="#26BA55D3" CornerRadius="4" Padding="6,2,6,2" HorizontalAlignment="Center" Margin="0,0,0,4">
                                             <TextBlock Text="VRAM" FontSize="10" FontWeight="Bold" Foreground="#BA55D3"/>
                                         </Border>
-                                        <TextBlock x:Name="LiveVRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.VramUsage, Mode=OneWay}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="LiveVRAMUsageText" Text="{x:Bind ViewModel.QuickAccess.VramUsage, Mode=OneWay}" FontWeight="Bold" FontSize="15" Foreground="White" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="LiveVRAMUsedText" Text="{x:Bind ViewModel.QuickAccess.VramUsed, Mode=OneWay}" FontSize="11"
-                                                   Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" HorizontalAlignment="Center"/>
+                                                   Foreground="{StaticResource PerfSubtitleBrush}" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
                             </Border>
 
                             <!-- CARD: MONITORED GPU SELECTION (Only visible if dual GPUs present) -->
-                            <Border x:Name="GpuSelectionCard" Style="{StaticResource SettingsCardStyle}" Margin="10,0,10,12" Padding="12,8,12,8" Visibility="Collapsed">
+                            <Border x:Name="GpuSelectionCard"
+                                    Background="{StaticResource PerfCardBgBrush}"
+                                    BorderBrush="{StaticResource PerfCardBorderBrush}"
+                                    BorderThickness="1" CornerRadius="8"
+                                    Margin="10,0,10,12" Padding="12,8,12,8" Visibility="Collapsed">
                                 <Grid Margin="0,2,0,2">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
-                                        <TextBlock x:Name="GpuSelectionTitleText" Text="Monitored GPU" FontWeight="SemiBold" FontSize="15"
+                                        <TextBlock x:Name="GpuSelectionTitleText" Text="Monitored GPU" FontWeight="SemiBold" FontSize="15" Foreground="White"
                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-                                        <TextBlock x:Name="GpuSelectionSubtitleText" Text="Select GPU to monitor in performance strip" Style="{StaticResource SubtitleTextStyle}"/>
+                                        <TextBlock x:Name="GpuSelectionSubtitleText" Text="Select GPU to monitor in performance strip" Style="{StaticResource SubtitleTextStyle}" Foreground="{StaticResource PerfSubtitleBrush}"/>
                                     </StackPanel>
 
-                                    <!-- Segmented Pill Selector -->
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
                                         <Button x:Name="DiscreteGpuButton"
                                                 Click="DiscreteGpuButton_Click"
@@ -1481,322 +1512,534 @@
                                 </Grid>
                             </Border>
 
-                            <!-- SECTION: OVERLAY -->
-                            <TextBlock Text="OVERLAY" Style="{StaticResource SectionHeaderTextStyle}"/>
-                            
-                            <Border Style="{StaticResource SettingsCardStyle}">
-                                <StackPanel XYFocusKeyboardNavigation="Enabled">
-                                    <Grid Margin="0,0,0,8">
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="PerformanceOverlayText" Text="Performance Overlay" FontWeight="SemiBold" FontSize="15"
-                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                            <!-- TOP BANNER: DUAL-LIMITER CONFLICT (Only when both RTSS & Framepacer running) -->
+                            <Border x:Name="PerfDualLimiterConflictBanner"
+                                    Background="{StaticResource PerfConflictBgBrush}"
+                                    BorderBrush="{StaticResource PerfConflictBorderBrush}"
+                                    BorderThickness="1" CornerRadius="8"
+                                    Padding="12,10,12,10" Margin="10,0,10,10"
+                                    Visibility="Collapsed">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
+                                        <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="{StaticResource PerfRedTextBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Multiple Frame Limiters Active" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource PerfRedTextBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
 
-                                                <!-- Elevation Mismatch Warning Badge (Amber) -->
-                                                <Border x:Name="OSDElevationWarningBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#2D2305" BorderBrush="#CA8A04" Visibility="Collapsed">
-                                                    <TextBlock Text="ADMIN REQUIRED" Style="{StaticResource ValueBadgeTextStyle}" Foreground="#F59E0B"/>
-                                                </Border>
+                                    <TextBlock Text="Both RTSS and Framepacer are running simultaneously. Dual graphics API hooking can cause frame stutter, high latency, or crashes."
+                                               FontSize="11.5" Foreground="#D4D4D8" TextWrapping="Wrap" Margin="0,0,0,8"/>
 
-                                                <!-- RTSS Offline / Not Running Warning Badge (Amber) -->
-                                                <Border x:Name="OSDRTSSWarningBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#2D2305" BorderBrush="#CA8A04" Visibility="Collapsed">
-                                                    <TextBlock x:Name="OSDRTSSWarningBadgeText" Text="RTSS NOT RUNNING" Style="{StaticResource ValueBadgeTextStyle}" Foreground="#F59E0B"/>
-                                                </Border>
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="ConflictStopRTSSButton"
+                                                Grid.Column="0"
+                                                Padding="10,6,10,6"
+                                                HorizontalAlignment="Stretch"
+                                                CornerRadius="6"
+                                                Background="{StaticResource PerfStopBtnBgBrush}"
+                                                BorderBrush="{StaticResource PerfStopBtnBorderBrush}"
+                                                BorderThickness="1"
+                                                XYFocusRight="{x:Bind ConflictStopFramepacerButton}"
+                                                Click="StopRTSSButton_Click">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                <FontIcon Glyph="&#xE71A;" FontSize="11" VerticalAlignment="Center" Foreground="{StaticResource PerfStopBtnTextBrush}"/>
+                                                <TextBlock Text="Stop RTSS" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource PerfStopBtnTextBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock x:Name="OSDSubtitleText" Text="RTSS / ADLX in-game metrics overlay" Style="{StaticResource SubtitleTextStyle}"/>
-                                        </StackPanel>
+                                        </Button>
+                                        <Button x:Name="ConflictStopFramepacerButton"
+                                                Grid.Column="1"
+                                                Padding="10,6,10,6"
+                                                HorizontalAlignment="Stretch"
+                                                CornerRadius="6"
+                                                Background="{StaticResource PerfStopBtnBgBrush}"
+                                                BorderBrush="{StaticResource PerfStopBtnBorderBrush}"
+                                                BorderThickness="1"
+                                                XYFocusLeft="{x:Bind ConflictStopRTSSButton}"
+                                                Click="StopFramepacerButton_Click">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                <FontIcon Glyph="&#xE71A;" FontSize="11" VerticalAlignment="Center" Foreground="{StaticResource PerfStopBtnTextBrush}"/>
+                                                <TextBlock Text="Stop Framepacer" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource PerfStopBtnTextBrush}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
                                     </Grid>
+                                </StackPanel>
+                            </Border>
 
-                                    <!-- Inline RTSS Offline / Not Running Warning Banner -->
-                                    <Border x:Name="OSDRTSSWarningCard"
-                                            Background="#2D2305" BorderBrush="#CA8A04" BorderThickness="1"
-                                            CornerRadius="6" Padding="12,10,12,10" Margin="0,2,0,8"
-                                            Visibility="Collapsed">
-                                        <StackPanel>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
-                                                <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="#F59E0B" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="OSDRTSSWarningTitleText" Text="RTSS is Not Running" FontWeight="SemiBold" FontSize="13" Foreground="#F59E0B" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                            
-                                            <TextBlock x:Name="OSDRTSSWarningDescText"
-                                                       Text="RivaTuner Statistics Server is required for on-screen metrics display. Start RTSS to enable the overlay."
-                                                       Style="{StaticResource SubtitleTextStyle}"
-                                                       Foreground="#D0D0D0"
-                                                       TextWrapping="Wrap"
-                                                       Margin="0,0,0,2"/>
-                                        </StackPanel>
-                                    </Border>
+                            <!-- SECTION: UNIFIED RIVATUNER STATISTICS SERVER (RTSS) -->
+                            <StackPanel x:Name="RTSSSectionContainer" XYFocusKeyboardNavigation="Enabled">
+                                <TextBlock Text="RIVATUNER STATISTICS SERVER (RTSS)"
+                                           Style="{StaticResource SectionHeaderTextStyle}"
+                                           Foreground="{StaticResource PerfSectionHeaderBrush}"/>
 
-                                    <!-- Inline Elevation Mismatch Warning Banner -->
-                                    <Border x:Name="OSDElevationWarningCard"
-                                            Background="#2D2305" BorderBrush="#CA8A04" BorderThickness="1"
-                                            CornerRadius="6" Padding="12,10,12,10" Margin="0,2,0,8"
-                                            Visibility="Collapsed">
-                                        <StackPanel>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
-                                                <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="#F59E0B" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Elevation Mismatch" FontWeight="SemiBold" FontSize="13" Foreground="#F59E0B" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                            
-                                            <TextBlock Text="RTSS is running as Administrator, but the Helper is running with standard privileges. Windows blocks the Helper from updating the RTSS overlay across integrity levels."
-                                                       Style="{StaticResource SubtitleTextStyle}"
-                                                       Foreground="#D0D0D0"
-                                                       TextWrapping="Wrap"
-                                                       Margin="0,0,0,10"/>
+                                <Border x:Name="RTSSUnifiedCard"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
+                                        BorderThickness="1" CornerRadius="8"
+                                        Padding="14,12,14,12" Margin="10,0,10,10">
+                                    <StackPanel XYFocusKeyboardNavigation="Enabled">
 
-                                            <Button x:Name="OSDRestartElevatedButton"
-                                                    HorizontalAlignment="Stretch"
-                                                    Padding="10,6,10,6"
-                                                    CornerRadius="6"
-                                                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                                    BorderThickness="1"
-                                                    Click="RestartElevatedButton_Click">
-                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                    <FontIcon Glyph="&#xE7EF;" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{StaticResource XboxGreenBrush}"/>
-                                                    <TextBlock Text="Restart Helper as Administrator" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                            </Button>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <StackPanel x:Name="OSDControlsContainer">
-                                        <!-- Segmented Quick Selector Bar -->
-                                    <Border Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" 
-                                            BorderThickness="1" CornerRadius="8" Padding="3" Margin="0,2,0,4">
-                                        <Grid x:Name="OSDSegmentedGrid">
+                                        <!-- Service Status Header Row -->
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                                                    <TextBlock Text="RTSS Service" FontWeight="SemiBold" FontSize="14.5" Foreground="White" VerticalAlignment="Center"/>
+                                                    <Border x:Name="RTSSServiceStatusBadge"
+                                                            Style="{StaticResource ValueBadgeStyle}"
+                                                            Background="{StaticResource PerfGreenBrush}"
+                                                            BorderBrush="{StaticResource PerfGreenBorderBrush}">
+                                                        <TextBlock x:Name="RTSSServiceStatusBadgeText"
+                                                                   Text="RUNNING"
+                                                                   FontSize="10" FontWeight="Bold"
+                                                                   Foreground="White"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBlock x:Name="RTSSServiceSubtitleText"
+                                                           Text="Controls in-game OSD &amp; RTSS frame limiter"
+                                                           FontSize="11.5"
+                                                           Foreground="{StaticResource PerfSubtitleBrush}"
+                                                           TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                            </StackPanel>
+
+                                            <Button x:Name="RTSSHeaderStopButton"
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    Padding="9,5,9,5"
+                                                    CornerRadius="6"
+                                                    Background="{StaticResource PerfStopBtnBgBrush}"
+                                                    BorderBrush="{StaticResource PerfStopBtnBorderBrush}"
+                                                    BorderThickness="1"
+                                                    Click="StopRTSSButton_Click">
+                                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                                    <FontIcon Glyph="&#xE71A;" FontSize="10.5" VerticalAlignment="Center" Foreground="{StaticResource PerfStopBtnTextBrush}"/>
+                                                    <TextBlock Text="Stop RTSS" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfStopBtnTextBrush}" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+
+                                        <!-- RTSS Offline / Not Installed Banner -->
+                                        <Border x:Name="RTSSOfflineBanner"
+                                                Background="{StaticResource PerfAmberBgBrush}"
+                                                BorderBrush="{StaticResource PerfAmberBorderBrush}"
+                                                BorderThickness="1" CornerRadius="6"
+                                                Padding="12,10,12,10" Margin="0,10,0,0"
+                                                Visibility="Collapsed">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
+                                                    <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="{StaticResource PerfAmberTextBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="RTSSOfflineBannerTitleText" Text="RTSS is Not Running" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource PerfAmberTextBrush}" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                <TextBlock x:Name="RTSSOfflineBannerDescText"
+                                                           Text="Both Performance Overlay (OSD) and RTSS Frame Limiting are unavailable until RTSS is started."
+                                                           FontSize="11.5" Foreground="#D4D4D8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                                <Button x:Name="RTSSOfflineStartButton"
+                                                        HorizontalAlignment="Stretch"
+                                                        Padding="12,7,12,7"
+                                                        CornerRadius="6"
+                                                        Background="{StaticResource PerfGreenBrush}"
+                                                        BorderBrush="{StaticResource PerfGreenBorderBrush}"
+                                                        BorderThickness="1"
+                                                        Click="StartRTSSButton_Click">
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                        <FontIcon Glyph="&#xE768;" FontSize="11.5" Foreground="White" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Start RivaTuner Statistics Server" FontSize="12" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                        <!-- OSD + Limiter Sub-sections Wrapper (Dimmed to 0.42 when RTSS offline) -->
+                                        <StackPanel x:Name="RTSSSubControlsDimPanel" XYFocusKeyboardNavigation="Enabled">
+
+                                            <!-- SUB-SECTION 1: PERFORMANCE OVERLAY (OSD) -->
+                                            <Grid Margin="0,0,0,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                                                    <TextBlock x:Name="PerformanceOverlayText" Text="Performance Overlay (OSD)" FontWeight="SemiBold" FontSize="13.5" Foreground="#F3F3F6"
+                                                               TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center"/>
+                                                    <!-- Green ACTIVE badge shown in State 2 (mismatch) so user knows OSD still works -->
+                                                    <Border x:Name="OSDActiveBadge" Style="{StaticResource ValueBadgeStyle}"
+                                                            Background="{StaticResource PerfGreenBrush}" BorderBrush="{StaticResource PerfGreenBorderBrush}"
+                                                            Visibility="Collapsed">
+                                                        <TextBlock Text="ACTIVE" FontSize="10" FontWeight="Bold" Foreground="White"/>
+                                                    </Border>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border x:Name="OSDLevelValueBadge" Style="{StaticResource ValueBadgeStyle}"
+                                                            Background="{StaticResource PerfValueBadgeBgBrush}"
+                                                            BorderBrush="{StaticResource PerfValueBadgeBorderBrush}">
+                                                        <TextBlock x:Name="OSDLevelValueBadgeText" Text="OFF" FontSize="10" FontWeight="Bold" Foreground="White"/>
+                                                    </Border>
+                                                    <Border x:Name="OSDUnavailableBadge" Style="{StaticResource ValueBadgeStyle}"
+                                                            Background="{StaticResource PerfGrayBadgeBgBrush}"
+                                                            BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}"
+                                                            Visibility="Collapsed">
+                                                        <TextBlock Text="UNAVAILABLE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <!-- Segmented Quick Selector Bar -->
+                                            <Border Background="{StaticResource PerfSegmentedBgBrush}"
+                                                    BorderBrush="{StaticResource PerfDividerBrush}"
+                                                    BorderThickness="1" CornerRadius="7" Padding="3" Margin="0,2,0,6">
+                                                <Grid x:Name="OSDSegmentedGrid">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Button x:Name="OSDLevel0Button" Grid.Column="0" Content="Off" Tag="0"
+                                                            Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
+                                                            IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
+                                                            XYFocusRight="{Binding ElementName=OSDLevel1Button}"/>
+
+                                                    <Button x:Name="OSDLevel1Button" Grid.Column="1" Content="Compact" Tag="1"
+                                                            Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
+                                                            IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
+                                                            XYFocusLeft="{Binding ElementName=OSDLevel0Button}"
+                                                            XYFocusRight="{Binding ElementName=OSDLevel2Button}"/>
+
+                                                    <Button x:Name="OSDLevel2Button" Grid.Column="2" Content="Basic" Tag="2"
+                                                            Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
+                                                            IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
+                                                            XYFocusLeft="{Binding ElementName=OSDLevel1Button}"
+                                                            XYFocusRight="{Binding ElementName=OSDLevel3Button}"/>
+
+                                                    <Button x:Name="OSDLevel3Button" Grid.Column="3" Content="Full" Tag="3"
+                                                            Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
+                                                            IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
+                                                            XYFocusLeft="{Binding ElementName=OSDLevel2Button}"
+                                                            XYFocusRight="{Binding ElementName=OSDLevel4Button}"/>
+
+                                                    <Button x:Name="OSDLevel4Button" Grid.Column="4" Content="Graphs" Tag="4"
+                                                            Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
+                                                            IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
+                                                            XYFocusLeft="{Binding ElementName=OSDLevel3Button}"/>
+                                                </Grid>
+                                            </Border>
+
+                                            <!-- Underlying Slider (Preserved for OSDProperty compatibility) -->
+                                            <Slider x:Name="PerformanceOverlaySlider"
+                                                    Minimum="0" Maximum="4"
+                                                    TickFrequency="1"
+                                                    SnapsTo="StepValues"
+                                                    TickPlacement="None"
+                                                    IsEnabled="False"
+                                                    Height="0"
+                                                    Opacity="0"
+                                                    Margin="0"
+                                                    IsHitTestVisible="False"/>
+
+                                            <!-- OSD Text Size (Interactive even in mismatch; hidden when RTSS offline) -->
+                                            <StackPanel x:Name="OSDTextSizeContainer" Margin="0,4,0,0">
+                                                <Grid Margin="0,0,0,2">
+                                                    <TextBlock x:Name="OverlayTextSizeText" Text="OSD Text Size" FontSize="11.5"
+                                                               Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
+                                                    <Border Style="{StaticResource ValueBadgeStyle}"
+                                                            Background="{StaticResource PerfValueBadgeBgBrush}"
+                                                            BorderBrush="{StaticResource PerfValueBadgeBorderBrush}"
+                                                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding ElementName=OverlayTextSizeSlider, Path=Value, Converter={StaticResource OSDTextSizeStringConverter}}"
+                                                                   FontSize="10" FontWeight="Bold" Foreground="White"/>
+                                                    </Border>
+                                                </Grid>
+                                                <Slider x:Name="OverlayTextSizeSlider"
+                                                        Minimum="50" Maximum="200"
+                                                        StepFrequency="10"
+                                                        TickFrequency="10"
+                                                        SnapsTo="StepValues"
+                                                        TickPlacement="None"
+                                                        Foreground="{StaticResource PerfGreenBrush}"
+                                                        Margin="0,0,0,2"
+                                                        IsEnabled="False"/>
+                                            </StackPanel>
+
+                                            <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                            <!-- SUB-SECTION 2: RTSS FRAME LIMITER -->
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                                                        <TextBlock x:Name="FPSLimitText" Text="RTSS Frame Limiter" FontWeight="SemiBold" FontSize="13.5" Foreground="#F3F3F6"
+                                                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center"/>
+
+                                                        <!-- Elevation Mismatch Warning Badge (Amber READ-ONLY) -->
+                                                        <Border x:Name="FPSLimitElevationWarningBadge" Style="{StaticResource ValueBadgeStyle}"
+                                                                Background="{StaticResource PerfAmberBgBrush}"
+                                                                BorderBrush="{StaticResource PerfAmberBorderBrush}"
+                                                                Visibility="Collapsed">
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
+                                                                <FontIcon Glyph="&#xE72E;" FontSize="10" Foreground="{StaticResource PerfAmberTextBrush}" VerticalAlignment="Center"/>
+                                                                <TextBlock Text="READ-ONLY" FontSize="10" FontWeight="Bold" Foreground="{StaticResource PerfAmberTextBrush}"/>
+                                                            </StackPanel>
+                                                        </Border>
+
+                                                        <!-- Standard Value Badge -->
+                                                        <Border x:Name="FPSLimitValueBadge" Style="{StaticResource ValueBadgeStyle}"
+                                                                Background="{StaticResource PerfValueBadgeBgBrush}"
+                                                                BorderBrush="{StaticResource PerfValueBadgeBorderBrush}"
+                                                                Visibility="Collapsed">
+                                                            <TextBlock x:Name="FPSLimitValueBadgeText"
+                                                                       Text="{Binding ElementName=FPSLimitSlider, Path=Value, Converter={StaticResource FPSStringConverter}}"
+                                                                       FontSize="10" FontWeight="Bold" Foreground="White"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="FPSLimitSubtitleText"
+                                                               Text="Cap framerate via RTSS to stabilize frametimes"
+                                                               FontSize="11.5"
+                                                               Foreground="{StaticResource PerfSubtitleBrush}"
+                                                               TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                </StackPanel>
+
+                                                <Border x:Name="FPSLimitToggleLockedOutline" Grid.Column="1"
+                                                        BorderBrush="Transparent" BorderThickness="1" CornerRadius="14" Padding="2"
+                                                        VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                    <ToggleSwitch x:Name="LimitFPSToggle" IsEnabled="False"
+                                                                  OffContent="Disabled" OnContent="Enabled"
+                                                                  MinWidth="0"
+                                                                  VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                                                </Border>
+                                            </Grid>
+
+                                            <!-- Inline Elevation Mismatch Warning Banner -->
+                                            <Border x:Name="FPSLimitElevationWarningCard"
+                                                    Background="{StaticResource PerfAmberBgBrush}"
+                                                    BorderBrush="{StaticResource PerfAmberBorderBrush}"
+                                                    BorderThickness="1" CornerRadius="6"
+                                                    Padding="12,10,12,10" Margin="0,10,0,2"
+                                                    Visibility="Collapsed">
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
+                                                        <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="{StaticResource PerfAmberTextBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Administrator Permissions Required" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource PerfAmberTextBrush}" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+
+                                                    <TextBlock Text="RTSS is elevated while Helper is standard. OSD remains interactive, but FPS limit controls below are read-only."
+                                                               FontSize="11.5" Foreground="#D4D4D8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                                                    <Button x:Name="FPSLimitRestartElevatedButton"
+                                                            HorizontalAlignment="Stretch"
+                                                            Padding="10,7,10,7"
+                                                            CornerRadius="6"
+                                                            Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                                            BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}"
+                                                            BorderThickness="1"
+                                                            Click="RestartElevatedButton_Click">
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                            <FontIcon Glyph="&#xE7EF;" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource PerfGreenBrush}"/>
+                                                            <TextBlock Text="Restart Helper as Administrator" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}" VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Expanded Frame Limiter Settings (Interactive OR Read-Only Visualization) -->
+                                            <Grid x:Name="FPSLimitSettingsContainer" Margin="0,8,0,0" Visibility="Collapsed">
+                                                <!-- Dashed Amber Backdrop shown ONLY during Elevation Mismatch -->
+                                                <Rectangle x:Name="FPSLimitReadOnlyDashedFrame"
+                                                           Fill="{StaticResource PerfAmberReadOnlyFillBrush}"
+                                                           Stroke="{StaticResource PerfAmberReadOnlyStrokeBrush}"
+                                                           StrokeDashArray="4,2"
+                                                           StrokeThickness="1"
+                                                           RadiusX="6" RadiusY="6"
+                                                           Visibility="Collapsed"/>
+
+                                                <StackPanel x:Name="FPSLimitSettingsInnerPanel" Padding="0">
+                                                    <!-- Target Limit Display Row -->
+                                                    <Grid Margin="0,0,0,2">
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="5">
+                                                            <FontIcon x:Name="FPSLimitTargetLockIcon" Glyph="&#xE72E;" FontSize="11" Foreground="#E5E5EA" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                                            <TextBlock x:Name="FPSLimitTargetLabelText" Text="Target Limit" FontSize="11.5" Foreground="{StaticResource PerfSubtitleBrush}" VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                        <Border Style="{StaticResource ValueBadgeStyle}"
+                                                                Background="{StaticResource PerfValueBadgeBgBrush}"
+                                                                BorderBrush="{StaticResource PerfValueBadgeBorderBrush}"
+                                                                HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                            <TextBlock x:Name="FPSLimitTargetBadgeText"
+                                                                       Text="{Binding ElementName=FPSLimitSlider, Path=Value, Converter={StaticResource FPSStringConverter}}"
+                                                                       FontSize="10" FontWeight="Bold" Foreground="White"/>
+                                                        </Border>
+                                                    </Grid>
+
+                                                    <Slider x:Name="FPSLimitSlider"
+                                                            Minimum="30" Maximum="120"
+                                                            TickFrequency="1"
+                                                            SnapsTo="Ticks"
+                                                            TickPlacement="BottomRight"
+                                                            Foreground="{StaticResource PerfGreenBrush}"/>
+
+                                                    <Slider x:Name="FPSLimitJudderFreeSlider"
+                                                            Minimum="0" Maximum="1"
+                                                            StepFrequency="1"
+                                                            TickFrequency="1"
+                                                            SnapsTo="StepValues"
+                                                            TickPlacement="None"
+                                                            Foreground="{StaticResource PerfGreenBrush}"
+                                                            Visibility="Collapsed"/>
+
+                                                    <Canvas x:Name="FPSLimitJudderFreeCanvas" Height="20" Margin="10,-4,10,4"/>
+
+                                                    <!-- Interactive Mode Options (Hidden in Read-Only Mismatch) -->
+                                                    <StackPanel x:Name="FPSLimitInteractiveOptionsPanel">
+                                                        <!-- Judder Free Toggle -->
+                                                        <Grid Margin="0,6,0,8">
+                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                                                <TextBlock x:Name="JudderFreeFPSText" Text="Judder-Free Snap" FontWeight="Medium" FontSize="12.5" Foreground="#F3F3F6"/>
+                                                                <TextBlock Text="Snap to clean refresh rate dividers" FontSize="11.5" Foreground="{StaticResource PerfSubtitleBrush}" TextWrapping="Wrap"/>
+                                                            </StackPanel>
+                                                            <ToggleSwitch x:Name="JudderFreeFPSToggle" OffContent="All" OnContent="Judder Free"
+                                                                          MinWidth="0"
+                                                                          VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                                                        </Grid>
+
+                                                        <!-- Limiter Mode ComboBox -->
+                                                        <Grid Margin="0,2,0,2">
+                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                                                <TextBlock x:Name="FPSLimitModeText" Text="Limiter Sync Mode" FontWeight="Medium" FontSize="12.5" Foreground="#F3F3F6"/>
+                                                                <TextBlock Text="RTSS frame synchronization method" FontSize="11.5" Foreground="{StaticResource PerfSubtitleBrush}" TextWrapping="Wrap"/>
+                                                            </StackPanel>
+                                                            <ComboBox x:Name="FPSLimitModeComboBox" SelectedIndex="0" HorizontalAlignment="Right" VerticalAlignment="Center" Width="145"
+                                                                      Background="#1E1E22" BorderBrush="#45454E">
+                                                                <ComboBoxItem Content="Async"/>
+                                                                <ComboBoxItem Content="Front Edge Sync"/>
+                                                                <ComboBoxItem Content="Back Edge Sync"/>
+                                                                <ComboBoxItem Content="NVIDIA Reflex"/>
+                                                            </ComboBox>
+                                                        </Grid>
+                                                    </StackPanel>
+
+                                                    <!-- Read-Only Summary Row (Visible ONLY in Elevation Mismatch) -->
+                                                    <Grid x:Name="FPSLimitReadOnlySummaryRow" Margin="0,6,0,0" Visibility="Collapsed">
+                                                        <TextBlock x:Name="FPSLimitReadOnlySummaryText"
+                                                                   Text="Mode: Front Edge Sync • Judder-Free ON"
+                                                                   FontSize="11.5" Foreground="#D4D4DC"
+                                                                   VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0"/>
+                                                        <Border Style="{StaticResource ValueBadgeStyle}"
+                                                                Background="{StaticResource PerfAmberBgBrush}"
+                                                                BorderBrush="{StaticResource PerfAmberBorderBrush}"
+                                                                HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                            <TextBlock Text="LOCKED" FontSize="10" FontWeight="Bold" Foreground="{StaticResource PerfAmberTextBrush}"/>
+                                                        </Border>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Grid>
+
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- SECTION: DEDICATED COMPANION FRAME PACER -->
+                            <StackPanel x:Name="FramepacerSectionContainer" XYFocusKeyboardNavigation="Enabled">
+                                <TextBlock Text="COMPANION FRAME PACER"
+                                           Style="{StaticResource SectionHeaderTextStyle}"
+                                           Foreground="{StaticResource PerfSectionHeaderBrush}"/>
+
+                                <Border x:Name="FramepacerCard"
+                                        Background="{StaticResource PerfCardBgBrush}"
+                                        BorderBrush="{StaticResource PerfCardBorderBrush}"
+                                        BorderThickness="1" CornerRadius="8"
+                                        Padding="14,12,14,12" Margin="10,0,10,10">
+                                    <StackPanel XYFocusKeyboardNavigation="Enabled">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                                                    <TextBlock Text="Framepacer" FontWeight="SemiBold" FontSize="14.5" Foreground="White" VerticalAlignment="Center"/>
+                                                    <Border x:Name="FramepacerCardBadge" Style="{StaticResource ValueBadgeStyle}"
+                                                            Background="{StaticResource PerfGrayBadgeBgBrush}"
+                                                            BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
+                                                        <TextBlock x:Name="FramepacerCardBadgeText" Text="OFFLINE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBlock x:Name="FramepacerCardSubtitleText"
+                                                           Text="Standalone controller-navigable frame pacer app"
+                                                           FontSize="11.5"
+                                                           Foreground="{StaticResource PerfSubtitleBrush}"
+                                                           TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                            </StackPanel>
+
+                                            <Button x:Name="FramepacerStartCompactButton"
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    Padding="10,5,10,5"
+                                                    CornerRadius="6"
+                                                    Background="{StaticResource PerfGreenBrush}"
+                                                    BorderBrush="{StaticResource PerfGreenBorderBrush}"
+                                                    BorderThickness="1"
+                                                    Click="StartFramepacerButton_Click">
+                                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                                    <FontIcon Glyph="&#xE768;" FontSize="10.5" Foreground="White" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Start" FontSize="11" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+
+                                        <!-- Active Controls (Bring to Front + Stop Framepacer) -->
+                                        <Grid x:Name="FramepacerRunningButtonsGrid" ColumnSpacing="8" Margin="0,10,0,0" Visibility="Collapsed">
+                                            <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
 
-                                            <Button x:Name="OSDLevel0Button" Grid.Column="0" Content="OFF" Tag="0" 
-                                                    Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
-                                                    IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
-                                                    XYFocusRight="{Binding ElementName=OSDLevel1Button}"/>
-
-                                            <Button x:Name="OSDLevel1Button" Grid.Column="1" Content="FPS" Tag="1" 
-                                                    Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
-                                                    IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
-                                                    XYFocusLeft="{Binding ElementName=OSDLevel0Button}"
-                                                    XYFocusRight="{Binding ElementName=OSDLevel2Button}"/>
-
-                                            <Button x:Name="OSDLevel2Button" Grid.Column="2" Content="DETAIL" Tag="2" 
-                                                    Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
-                                                    IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
-                                                    XYFocusLeft="{Binding ElementName=OSDLevel1Button}"
-                                                    XYFocusRight="{Binding ElementName=OSDLevel3Button}"/>
-
-                                            <Button x:Name="OSDLevel3Button" Grid.Column="3" Content="FULL" Tag="3" 
-                                                    Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
-                                                    IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
-                                                    XYFocusLeft="{Binding ElementName=OSDLevel2Button}"
-                                                    XYFocusRight="{Binding ElementName=OSDLevel4Button}"/>
-
-                                            <Button x:Name="OSDLevel4Button" Grid.Column="4" Content="ALL" Tag="4" 
-                                                    Style="{StaticResource SegmentedButtonStyle}" Click="OSDLevelButton_Click"
-                                                    IsEnabled="{Binding ElementName=PerformanceOverlaySlider, Path=IsEnabled}"
-                                                    XYFocusLeft="{Binding ElementName=OSDLevel3Button}"/>
-                                        </Grid>
-                                    </Border>
-
-                                    <!-- Underlying Slider (Preserved for OSDProperty compatibility) -->
-                                    <Slider x:Name="PerformanceOverlaySlider"
-                                        Minimum="0" Maximum="4"
-                                        TickFrequency="1"
-                                        SnapsTo="StepValues"
-                                        TickPlacement="None"
-                                        IsEnabled="False"
-                                        Height="0"
-                                        Opacity="0"
-                                        Margin="0"
-                                        IsHitTestVisible="False"/>
-
-                                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
-
-                                    <Grid Margin="0,2,0,2">
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="OverlayTextSizeText" Text="Text Size" FontWeight="SemiBold" FontSize="15"
-                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-                                                <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
-                                                    <TextBlock Text="{Binding ElementName=OverlayTextSizeSlider, Path=Value, Converter={StaticResource OSDTextSizeStringConverter}}" 
-                                                               Style="{StaticResource ValueBadgeTextStyle}"/>
-                                                </Border>
-                                            </StackPanel>
-                                            <TextBlock Text="Scale overlay typography (relative to resolution)" Style="{StaticResource SubtitleTextStyle}"/>
-                                        </StackPanel>
-                                    </Grid>
-
-                                    <Slider x:Name="OverlayTextSizeSlider"
-                                        Minimum="50" Maximum="200"
-                                        StepFrequency="10"
-                                        TickFrequency="10"
-                                        SnapsTo="StepValues"
-                                        TickPlacement="None"
-                                        Margin="0,2,0,2"
-                                        IsEnabled="False"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- SECTION: FRAME PACING -->
-                            <TextBlock Text="FRAME PACING" Style="{StaticResource SectionHeaderTextStyle}"/>
-
-                            <Border Style="{StaticResource SettingsCardStyle}">
-                                <StackPanel XYFocusKeyboardNavigation="Enabled">
-                                    <!-- Frame Limiter Toggle Row with Header Value Badge -->
-                                    <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="FPSLimitText" Text="Frame Limiter" FontWeight="SemiBold" FontSize="15"
-                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-                                                
-                                                <!-- Standard Value Badge (Shown when active and no mismatch) -->
-                                                <Border x:Name="FPSLimitValueBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Visibility="Collapsed">
-                                                    <TextBlock x:Name="FPSLimitValueBadgeText"
-                                                               Text="{Binding ElementName=FPSLimitSlider, Path=Value, Converter={StaticResource FPSStringConverter}}" 
-                                                               Style="{StaticResource ValueBadgeTextStyle}"/>
-                                                </Border>
-
-                                                <!-- Elevation Mismatch Warning Badge (Amber) -->
-                                                <Border x:Name="FPSLimitElevationWarningBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#2D2305" BorderBrush="#CA8A04" Visibility="Collapsed">
-                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <FontIcon Glyph="&#xE72E;" FontSize="10" Foreground="#F59E0B" Margin="0,0,4,0" VerticalAlignment="Center"/>
-                                                        <TextBlock x:Name="FPSLimitElevationWarningBadgeText" Text="READ-ONLY" Style="{StaticResource ValueBadgeTextStyle}" Foreground="#F59E0B"/>
-                                                    </StackPanel>
-                                                </Border>
-
-                                                <!-- RTSS Offline / Not Running Warning Badge (Amber) -->
-                                                <Border x:Name="FPSLimitRTSSWarningBadge" Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0"
-                                                        Background="#2D2305" BorderBrush="#CA8A04" Visibility="Collapsed">
-                                                    <TextBlock x:Name="FPSLimitRTSSWarningBadgeText" Text="RTSS NOT RUNNING" Style="{StaticResource ValueBadgeTextStyle}" Foreground="#F59E0B"/>
-                                                </Border>
-                                            </StackPanel>
-                                            <TextBlock x:Name="FPSLimitSubtitleText" Text="Cap framerate via RTSS to stabilize frametimes" Style="{StaticResource SubtitleTextStyle}"/>
-                                        </StackPanel>
-                                        <ToggleSwitch x:Name="LimitFPSToggle" IsEnabled="False" 
-                                            OffContent="Disabled" OnContent="Enabled"
-                                            VerticalAlignment="Center" HorizontalAlignment="Right"/>
-                                    </Grid>
-
-                                    <!-- Inline RTSS Offline / Not Running Warning Banner -->
-                                    <Border x:Name="FPSLimitRTSSWarningCard"
-                                            Background="#2D2305" BorderBrush="#CA8A04" BorderThickness="1"
-                                            CornerRadius="6" Padding="12,10,12,10" Margin="0,10,0,2"
-                                            Visibility="Collapsed">
-                                        <StackPanel>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
-                                                <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="#F59E0B" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="FPSLimitRTSSWarningTitleText" Text="RTSS is Not Running" FontWeight="SemiBold" FontSize="13" Foreground="#F59E0B" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                            
-                                            <TextBlock x:Name="FPSLimitRTSSWarningDescText"
-                                                        Text="RivaTuner Statistics Server is required for framerate limiting and frame pacing. Start RTSS to enable framerate controls."
-                                                        Style="{StaticResource SubtitleTextStyle}"
-                                                        Foreground="#D0D0D0"
-                                                        TextWrapping="Wrap"
-                                                        Margin="0,0,0,2"/>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <!-- Inline Elevation Mismatch Warning Banner -->
-                                    <Border x:Name="FPSLimitElevationWarningCard"
-                                            Background="#2D2305" BorderBrush="#CA8A04" BorderThickness="1"
-                                            CornerRadius="6" Padding="12,10,12,10" Margin="0,10,0,2"
-                                            Visibility="Collapsed">
-                                        <StackPanel>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
-                                                <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="#F59E0B" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Administrator Permissions Required" FontWeight="SemiBold" FontSize="13" Foreground="#F59E0B" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                            
-                                            <TextBlock Text="RivaTuner Statistics Server is running with Administrator privileges. Settings below show your active configuration in read-only mode, but cannot be changed until the helper process is elevated."
-                                                       Style="{StaticResource SubtitleTextStyle}"
-                                                       Foreground="#D0D0D0"
-                                                       TextWrapping="Wrap"
-                                                       Margin="0,0,0,10"/>
-
-                                            <Button x:Name="FPSLimitRestartElevatedButton"
+                                            <Button x:Name="BringFramepacerToFrontButton"
+                                                    Grid.Column="0"
+                                                    Padding="10,7,10,7"
                                                     HorizontalAlignment="Stretch"
-                                                    Padding="10,6,10,6"
                                                     CornerRadius="6"
-                                                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
-                                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                    Background="{StaticResource PerfBlueBtnBgBrush}"
+                                                    BorderBrush="{StaticResource PerfBlueBtnBorderBrush}"
                                                     BorderThickness="1"
-                                                    Click="RestartElevatedButton_Click">
-                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                    <FontIcon Glyph="&#xE7EF;" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{StaticResource XboxGreenBrush}"/>
-                                                    <TextBlock Text="Restart Helper as Administrator" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                    XYFocusRight="{x:Bind FramepacerStopButton}"
+                                                    Click="BringFramepacerToFrontButton_Click">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                    <FontIcon Glyph="&#xE8A7;" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Bring to Front" FontSize="11.5" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Button>
-                                        </StackPanel>
-                                    </Border>
 
-                                    <!-- Expanded Frame Limiter Settings -->
-                                    <StackPanel x:Name="FPSLimitSettingsContainer" Visibility="Collapsed">
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,10,0,10"/>
-
-                                        <!-- Target Limit Display Row -->
-                                        <Grid Margin="0,0,0,2">
-                                            <TextBlock Text="Target Limit" FontWeight="Normal" FontSize="14" VerticalAlignment="Center"/>
-                                            <Border Style="{StaticResource ValueBadgeStyle}" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                <TextBlock x:Name="FPSLimitTargetBadgeText"
-                                                           Text="{Binding ElementName=FPSLimitSlider, Path=Value, Converter={StaticResource FPSStringConverter}}" 
-                                                           Style="{StaticResource ValueBadgeTextStyle}"/>
-                                            </Border>
-                                        </Grid>
-
-                                        <Slider x:Name="FPSLimitSlider"
-                                            Minimum="30" Maximum="120"
-                                            TickFrequency="1"
-                                            SnapsTo="Ticks"
-                                            TickPlacement="BottomRight"/>
-
-                                        <Slider x:Name="FPSLimitJudderFreeSlider"
-                                            Minimum="0" Maximum="1"
-                                            StepFrequency="1"
-                                            TickFrequency="1"
-                                            SnapsTo="StepValues"
-                                            TickPlacement="None"
-                                            Visibility="Collapsed"/>
-
-                                        <Canvas x:Name="FPSLimitJudderFreeCanvas" Height="24" Margin="10,-6,10,4"/>
-
-                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,4,0,10"/>
-
-                                        <!-- Judder Free Toggle -->
-                                        <Grid Margin="0,0,0,8">
-                                            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock x:Name="JudderFreeFPSText" Text="Judder Free FPS" FontWeight="Normal" FontSize="14"/>
-                                                <TextBlock Text="Snap slider to refresh rate divisors" Style="{StaticResource SubtitleTextStyle}"/>
-                                            </StackPanel>
-                                            <ToggleSwitch x:Name="JudderFreeFPSToggle" OffContent="All" OnContent="Judder Free"
-                                                VerticalAlignment="Center" HorizontalAlignment="Right"/>
-                                        </Grid>
-
-                                        <!-- Limiter Mode ComboBox -->
-                                        <Grid Margin="0,4,0,2">
-                                            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                <TextBlock x:Name="FPSLimitModeText" Text="Limiter Mode" FontWeight="Normal" FontSize="14"/>
-                                                <TextBlock Text="RTSS frame synchronization method" Style="{StaticResource SubtitleTextStyle}"/>
-                                            </StackPanel>
-                                            <ComboBox x:Name="FPSLimitModeComboBox" SelectedIndex="0" HorizontalAlignment="Right" VerticalAlignment="Center" Width="140">
-                                                <ComboBoxItem Content="Async"/>
-                                                <ComboBoxItem Content="Front Edge Sync"/>
-                                                <ComboBoxItem Content="Back Edge Sync"/>
-                                                <ComboBoxItem Content="NVIDIA Reflex"/>
-                                            </ComboBox>
+                                            <Button x:Name="FramepacerStopButton"
+                                                    Grid.Column="1"
+                                                    Padding="10,7,10,7"
+                                                    HorizontalAlignment="Stretch"
+                                                    CornerRadius="6"
+                                                    Background="{StaticResource PerfStopBtnBgBrush}"
+                                                    BorderBrush="{StaticResource PerfStopBtnBorderBrush}"
+                                                    BorderThickness="1"
+                                                    XYFocusLeft="{x:Bind BringFramepacerToFrontButton}"
+                                                    Click="StopFramepacerButton_Click">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                    <FontIcon Glyph="&#xE71A;" FontSize="11" Foreground="{StaticResource PerfStopBtnTextBrush}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Stop Framepacer" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource PerfStopBtnTextBrush}" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
                                         </Grid>
                                     </StackPanel>
-                                </StackPanel>
-                            </Border>
+                                </Border>
+                            </StackPanel>
 
                         </StackPanel>
                     </ScrollViewer>

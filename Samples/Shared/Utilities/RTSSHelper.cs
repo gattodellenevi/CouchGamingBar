@@ -271,6 +271,64 @@ namespace Shared.Utilities
             return false;
         }
 
+        public static bool StartRTSS()
+        {
+            if (IsRunning()) return true;
+            if (!IsInstalled(out string installDir)) return false;
+
+            string exePath = Path.Combine(installDir, $"{RTSS_FILE_NAME}.exe");
+            if (!File.Exists(exePath)) return false;
+
+            try
+            {
+                var startInfo = new ProcessStartInfo
+                {
+                    FileName = exePath,
+                    UseShellExecute = true
+                };
+                Process.Start(startInfo);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static bool StopRTSS()
+        {
+            try
+            {
+                // Graceful close via taskkill without /F to allow RTSS to unhook cleanly
+                var psi = new ProcessStartInfo
+                {
+                    FileName = "taskkill.exe",
+                    Arguments = $"/IM {RTSS_FILE_NAME}.exe",
+                    CreateNoWindow = true,
+                    UseShellExecute = false
+                };
+                using (var p = Process.Start(psi))
+                {
+                    p?.WaitForExit(2000);
+                }
+
+                // If still running after 2 seconds, force terminate
+                var remaining = Process.GetProcessesByName(RTSS_FILE_NAME);
+                foreach (var r in remaining)
+                {
+                    try { r.Kill(); } catch { }
+                    try { r.Dispose(); } catch { }
+                }
+
+                _cachedRtssProcess = null;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public static System.Collections.Generic.List<int> GetJudderFreeFPSValues(int refreshRate, int minFPS = 30)
         {
             var values = new System.Collections.Generic.List<int>();

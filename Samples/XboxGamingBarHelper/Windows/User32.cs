@@ -1375,6 +1375,46 @@ namespace XboxGamingBarHelper.Windows
 
 
 
+        public static IntPtr FindTopLevelWindowForProcess(int processId)
+        {
+            if (processId <= 0) return IntPtr.Zero;
+
+            IntPtr visibleTitledWindow = IntPtr.Zero;
+            IntPtr visibleWindow = IntPtr.Zero;
+            IntPtr hiddenTitledWindow = IntPtr.Zero;
+            IntPtr shellWindow = GetShellWindow();
+
+            EnumWindows((hWnd, lParam) =>
+            {
+                if (hWnd == shellWindow) return true;
+                if (GetWindowProcessId(hWnd) != processId) return true;
+
+                string title = GetWindowTitle(hWnd);
+                bool isVisible = IsWindowVisible(hWnd);
+
+                if (isVisible && !string.IsNullOrWhiteSpace(title))
+                {
+                    visibleTitledWindow = hWnd;
+                    return false;
+                }
+
+                if (isVisible && visibleWindow == IntPtr.Zero)
+                {
+                    visibleWindow = hWnd;
+                }
+                else if (!isVisible && !string.IsNullOrWhiteSpace(title) && hiddenTitledWindow == IntPtr.Zero)
+                {
+                    hiddenTitledWindow = hWnd;
+                }
+
+                return true;
+            }, 0);
+
+            if (visibleTitledWindow != IntPtr.Zero) return visibleTitledWindow;
+            if (visibleWindow != IntPtr.Zero) return visibleWindow;
+            return hiddenTitledWindow;
+        }
+
         public static bool ForceSetForegroundWindow(IntPtr hWnd)
         {
             if (hWnd == IntPtr.Zero || !IsWindow(hWnd)) return false;

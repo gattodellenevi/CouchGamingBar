@@ -31,8 +31,11 @@ namespace XboxGamingBar.ViewModels
         private int _osdLevel = 0;
         private int _osdTextSize = 100;
         private int _rtssElevationStatus = 0; // -1: not installed, 0: not running, 1: standard user, 2: elevated
+        private int _framepacerStatus = -1;   // -1: not installed, 0: not running, 1: running
         private bool _isElevationMismatch = false;
         private bool _isRtssRunning = false;
+        private bool _isFramepacerRunning = false;
+        private bool _isDualLimiterConflict = false;
         private bool _isElevationWarningVisible = false;
         private string _elevationWarningText = string.Empty;
 
@@ -80,8 +83,34 @@ namespace XboxGamingBar.ViewModels
                 if (SetProperty(ref _rtssElevationStatus, value))
                 {
                     IsRtssRunning = value > 0;
+                    IsDualLimiterConflict = IsRtssRunning && IsFramepacerRunning;
                 }
             }
+        }
+
+        public int FramepacerStatus
+        {
+            get => _framepacerStatus;
+            set
+            {
+                if (SetProperty(ref _framepacerStatus, value))
+                {
+                    IsFramepacerRunning = value > 0;
+                    IsDualLimiterConflict = IsRtssRunning && IsFramepacerRunning;
+                }
+            }
+        }
+
+        public bool IsFramepacerRunning
+        {
+            get => _isFramepacerRunning;
+            set => SetProperty(ref _isFramepacerRunning, value);
+        }
+
+        public bool IsDualLimiterConflict
+        {
+            get => _isDualLimiterConflict;
+            set => SetProperty(ref _isDualLimiterConflict, value);
         }
 
         public bool IsElevationMismatch
@@ -160,6 +189,7 @@ namespace XboxGamingBar.ViewModels
         {
             RtssElevationStatus = rtssElevation;
             IsRtssRunning = isConnected && rtssElevation > 0;
+            IsDualLimiterConflict = IsRtssRunning && IsFramepacerRunning;
             IsElevationMismatch = isConnected && rtssElevation == 2 && !isHelperElevated;
 
             if (IsElevationMismatch)

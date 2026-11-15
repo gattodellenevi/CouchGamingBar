@@ -99,6 +99,7 @@ namespace XboxGamingBar
         private readonly OSDTextSizeProperty osdTextSize;
         private readonly HelperElevationProperty helperElevation;
         private readonly RTSSElevationProperty rtssElevation;
+        private readonly FramepacerStatusProperty framepacerStatus;
         private readonly HardwareProviderProperty hardwareProviderProperty;
         private readonly HardwareTelemetryProperty hardwareTelemetry;
         private bool isRestartingElevated = false;
@@ -125,6 +126,16 @@ namespace XboxGamingBar
         public bool IsRTSSRunning => App.Connection != null &&
                                      rtssElevation != null &&
                                      rtssElevation.Value > 0;
+
+        public bool IsFramepacerRunning => App.Connection != null &&
+                                           framepacerStatus != null &&
+                                           framepacerStatus.Value > 0;
+
+        public bool IsFramepacerInstalled => App.Connection != null &&
+                                             framepacerStatus != null &&
+                                             framepacerStatus.Value >= 0;
+
+        public bool IsDualLimiterConflict => IsRTSSRunning && IsFramepacerRunning;
 
         public MainViewModel ViewModel { get; }
 
@@ -154,6 +165,7 @@ namespace XboxGamingBar
             hdrSupported = new HDRSupportedProperty(HDRToggle, this);
             helperElevation = new HelperElevationProperty(HelperElevationBadge, HelperElevationBadgeText, HelperStatusSubtitleText, this);
             rtssElevation = new RTSSElevationProperty(RTSSElevationBadge, RTSSElevationBadgeText, RTSSStatusSubtitleText, this);
+            framepacerStatus = new FramepacerStatusProperty();
             hardwareProviderProperty = new HardwareProviderProperty(HardwareProviderBadge, HardwareProviderBadgeText, HardwareProviderSubtitleText, this);
             hardwareTelemetry = new HardwareTelemetryProperty(
                 LiveCPUUsageText,
@@ -295,6 +307,7 @@ namespace XboxGamingBar
             {
                 HapticsManager.VibrateTick();
                 UpdateQuickFPSLimitButtonUI();
+                RenderJudderFreeMarkers();
             };
             FPSLimitJudderFreeSlider.ValueChanged += FPSLimitJudderFreeSlider_ValueChanged;
             WidgetSliderProperty.AttachEngagementHandler(FPSLimitJudderFreeSlider);
@@ -319,6 +332,14 @@ namespace XboxGamingBar
                 if (e.PropertyName == nameof(judderFreeFPS.Value))
                 {
                     UpdateFPSLimitSliderJudderFree();
+                    UpdatePerformanceServicesUI();
+                }
+            };
+            fpsLimitMode.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(fpsLimitMode.Value))
+                {
+                    UpdatePerformanceServicesUI();
                 }
             };
             refreshRates.PropertyChanged += (s, e) =>
@@ -391,6 +412,17 @@ namespace XboxGamingBar
                     UpdateQuickFPSLimitButtonUI();
                 });
             };
+            framepacerStatus.PropertyChanged += (s, e) =>
+            {
+                var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+                {
+                    if (ViewModel?.Performance != null)
+                    {
+                        ViewModel.Performance.FramepacerStatus = framepacerStatus.Value;
+                    }
+                    UpdateFPSLimiterElevationUI();
+                });
+            };
             onScreenDisplayProviderInstalled.PropertyChanged += (s, e) =>
             {
                 var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
@@ -448,6 +480,7 @@ namespace XboxGamingBar
                 judderFreeFPS,
                 helperElevation,
                 rtssElevation,
+                framepacerStatus,
                 hardwareProviderProperty,
                 hardwareTelemetry,
                 gameInputStatus,
@@ -616,6 +649,186 @@ namespace XboxGamingBar
             else
             {
                 Logger.Warn("App.Connection is null when attempting to restart elevated.");
+                await EnsureHelperConnectionOrLaunchAsync();
+            }
+        }
+
+        private async void StartRTSSButton_Click(object sender, RoutedEventArgs e)
+        {
+            Logger.Info("StartRTSSButton clicked.");
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+
+            if (App.Connection != null)
+            {
+                try
+                {
+                    var valueSet = new ValueSet();
+                    valueSet.Add(nameof(Command), (int)Command.Set);
+                    valueSet.Add(nameof(Function), (int)Function.StartRTSS);
+                    valueSet.Add(nameof(Content), true);
+                    valueSet.Add(nameof(UpdatedTime), DateTime.UtcNow.Ticks);
+
+                    var response = await App.Connection.SendMessageAsync(valueSet);
+                    Logger.Info($"SendMessageAsync StartRTSS status: {response?.Status}");
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error(ex, "Failed to send StartRTSS message to helper.");
+                }
+                finally
+                {
+                    if (btn != null) btn.IsEnabled = true;
+                }
+            }
+            else
+            {
+                Logger.Warn("App.Connection is null when attempting to start RTSS.");
+                if (btn != null) btn.IsEnabled = true;
+                await EnsureHelperConnectionOrLaunchAsync();
+            }
+        }
+
+        private async void StopRTSSButton_Click(object sender, RoutedEventArgs e)
+        {
+            Logger.Info("StopRTSSButton clicked.");
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+
+            if (App.Connection != null)
+            {
+                try
+                {
+                    var valueSet = new ValueSet();
+                    valueSet.Add(nameof(Command), (int)Command.Set);
+                    valueSet.Add(nameof(Function), (int)Function.StopRTSS);
+                    valueSet.Add(nameof(Content), true);
+                    valueSet.Add(nameof(UpdatedTime), DateTime.UtcNow.Ticks);
+
+                    var response = await App.Connection.SendMessageAsync(valueSet);
+                    Logger.Info($"SendMessageAsync StopRTSS status: {response?.Status}");
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error(ex, "Failed to send StopRTSS message to helper.");
+                }
+                finally
+                {
+                    if (btn != null) btn.IsEnabled = true;
+                }
+            }
+            else
+            {
+                Logger.Warn("App.Connection is null when attempting to stop RTSS.");
+                if (btn != null) btn.IsEnabled = true;
+                await EnsureHelperConnectionOrLaunchAsync();
+            }
+        }
+
+        private async void StartFramepacerButton_Click(object sender, RoutedEventArgs e)
+        {
+            Logger.Info("StartFramepacerButton clicked.");
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+
+            if (App.Connection != null)
+            {
+                try
+                {
+                    var valueSet = new ValueSet();
+                    valueSet.Add(nameof(Command), (int)Command.Set);
+                    valueSet.Add(nameof(Function), (int)Function.StartFramepacer);
+                    valueSet.Add(nameof(Content), true);
+                    valueSet.Add(nameof(UpdatedTime), DateTime.UtcNow.Ticks);
+
+                    var response = await App.Connection.SendMessageAsync(valueSet);
+                    Logger.Info($"SendMessageAsync StartFramepacer status: {response?.Status}");
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error(ex, "Failed to send StartFramepacer message to helper.");
+                }
+                finally
+                {
+                    if (btn != null) btn.IsEnabled = true;
+                }
+            }
+            else
+            {
+                Logger.Warn("App.Connection is null when attempting to start Framepacer.");
+                if (btn != null) btn.IsEnabled = true;
+                await EnsureHelperConnectionOrLaunchAsync();
+            }
+        }
+
+        private async void StopFramepacerButton_Click(object sender, RoutedEventArgs e)
+        {
+            Logger.Info("StopFramepacerButton clicked.");
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+
+            if (App.Connection != null)
+            {
+                try
+                {
+                    var valueSet = new ValueSet();
+                    valueSet.Add(nameof(Command), (int)Command.Set);
+                    valueSet.Add(nameof(Function), (int)Function.StopFramepacer);
+                    valueSet.Add(nameof(Content), true);
+                    valueSet.Add(nameof(UpdatedTime), DateTime.UtcNow.Ticks);
+
+                    var response = await App.Connection.SendMessageAsync(valueSet);
+                    Logger.Info($"SendMessageAsync StopFramepacer status: {response?.Status}");
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error(ex, "Failed to send StopFramepacer message to helper.");
+                }
+                finally
+                {
+                    if (btn != null) btn.IsEnabled = true;
+                }
+            }
+            else
+            {
+                Logger.Warn("App.Connection is null when attempting to stop Framepacer.");
+                if (btn != null) btn.IsEnabled = true;
+                await EnsureHelperConnectionOrLaunchAsync();
+            }
+        }
+
+        private async void BringFramepacerToFrontButton_Click(object sender, RoutedEventArgs e)
+        {
+            Logger.Info("BringFramepacerToFrontButton clicked.");
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+
+            if (App.Connection != null)
+            {
+                try
+                {
+                    var valueSet = new ValueSet();
+                    valueSet.Add(nameof(Command), (int)Command.Set);
+                    valueSet.Add(nameof(Function), (int)Function.BringFramepacerToFront);
+                    valueSet.Add(nameof(Content), true);
+                    valueSet.Add(nameof(UpdatedTime), DateTime.UtcNow.Ticks);
+
+                    var response = await App.Connection.SendMessageAsync(valueSet);
+                    Logger.Info($"SendMessageAsync BringFramepacerToFront status: {response?.Status}");
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error(ex, "Failed to send BringFramepacerToFront message to helper.");
+                }
+                finally
+                {
+                    if (btn != null) btn.IsEnabled = true;
+                }
+            }
+            else
+            {
+                Logger.Warn("App.Connection is null when attempting to bring Framepacer to front.");
+                if (btn != null) btn.IsEnabled = true;
                 await EnsureHelperConnectionOrLaunchAsync();
             }
         }
@@ -1053,10 +1266,10 @@ namespace XboxGamingBar
             Button[] buttons = new Button[] {
                 OSDLevel0Button, OSDLevel1Button, OSDLevel2Button, OSDLevel3Button, OSDLevel4Button
             };
-            var accentBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65)); // Xbox Green
+            var accentBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 16, 124, 65)); // #107C41
             var transparentBrush = new SolidColorBrush(Windows.UI.Colors.Transparent);
             var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
-            var textMutedBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(200, 200, 200, 200));
+            var textMutedBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 160, 160, 170)); // #A0A0AA
 
             for (int i = 0; i < buttons.Length; i++)
             {
@@ -1075,6 +1288,18 @@ namespace XboxGamingBar
                         buttons[i].Foreground = textMutedBrush;
                         buttons[i].FontWeight = Windows.UI.Text.FontWeights.SemiBold;
                     }
+                }
+            }
+
+            if (OSDLevelValueBadgeText != null)
+            {
+                switch (level)
+                {
+                    case 1: OSDLevelValueBadgeText.Text = "COMPACT"; break;
+                    case 2: OSDLevelValueBadgeText.Text = "BASIC"; break;
+                    case 3: OSDLevelValueBadgeText.Text = "FULL"; break;
+                    case 4: OSDLevelValueBadgeText.Text = "GRAPHS"; break;
+                    default: OSDLevelValueBadgeText.Text = "OFF"; break;
                 }
             }
         }
@@ -1799,6 +2024,7 @@ namespace XboxGamingBar
             if (osd != null) ViewModel.Performance.OsdLevel = osd.Value;
             if (osdTextSize != null) ViewModel.Performance.OsdTextSize = osdTextSize.Value;
             if (rtssElevation != null) ViewModel.Performance.RtssElevationStatus = rtssElevation.Value;
+            if (framepacerStatus != null) ViewModel.Performance.FramepacerStatus = framepacerStatus.Value;
 
             if (amdSettingsSupported != null) ViewModel.AMD.IsAmdSettingsSupported = amdSettingsSupported.Value;
             if (amdRadeonSuperResolutionSupported != null) ViewModel.AMD.IsRsrSupported = amdRadeonSuperResolutionSupported.Value;
@@ -2725,14 +2951,12 @@ namespace XboxGamingBar
                 {
                     await disp.RunAsync(CoreDispatcherPriority.Normal, () =>
                     {
-                        if (OSDRestartElevatedButton != null) OSDRestartElevatedButton.IsEnabled = true;
                         if (FPSLimitRestartElevatedButton != null) FPSLimitRestartElevatedButton.IsEnabled = true;
                         HideLoadingModal();
                     });
                 }
                 else
                 {
-                    if (OSDRestartElevatedButton != null) OSDRestartElevatedButton.IsEnabled = true;
                     if (FPSLimitRestartElevatedButton != null) FPSLimitRestartElevatedButton.IsEnabled = true;
                     HideLoadingModal();
                 }
@@ -3082,81 +3306,286 @@ namespace XboxGamingBar
 
         public void UpdateFPSLimiterElevationUI()
         {
+            UpdatePerformanceServicesUI();
+        }
+
+        public void UpdateOSDStatusUI()
+        {
+            UpdatePerformanceServicesUI();
+        }
+
+        private SolidColorBrush GetPerfResourceBrush(string key, Windows.UI.Color fallback)
+        {
+            if (Resources.ContainsKey(key) && Resources[key] is SolidColorBrush brush)
+            {
+                return brush;
+            }
+            return new SolidColorBrush(fallback);
+        }
+
+        private string GetFPSLimitModeDisplayName(int modeIndex)
+        {
+            switch (modeIndex)
+            {
+                case 1: return "Front Edge Sync";
+                case 2: return "Back Edge Sync";
+                case 3: return "NVIDIA Reflex";
+                default: return "Async";
+            }
+        }
+
+        public void UpdatePerformanceServicesUI()
+        {
             if (Dispatcher != null && !Dispatcher.HasThreadAccess)
             {
-                var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => UpdateFPSLimiterElevationUI());
+                var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => UpdatePerformanceServicesUI());
                 return;
             }
 
-            if (FPSLimitElevationWarningCard == null || FPSLimitElevationWarningBadge == null) return;
+            if (RTSSUnifiedCard == null || FramepacerCard == null) return;
 
+            UpdateQuickRTSSStatus();
+
+            bool isConnected = App.Connection != null;
+            int rtssStatus = rtssElevation != null ? rtssElevation.Value : 0;
             bool isRtssRunning = IsRTSSRunning;
+            bool isHelperElevated = helperElevation != null && helperElevation.Value;
             bool isMismatch = IsElevationMismatch;
+            bool isFramepacerRunning = IsFramepacerRunning;
+            bool isFramepacerInstalled = IsFramepacerInstalled;
+            bool isConflict = isRtssRunning && isFramepacerRunning;
 
-            if (App.Connection != null && !isRtssRunning)
+            // Theme Brushes (matching mockup palette)
+            var greenBrush = GetPerfResourceBrush("PerfGreenBrush", Windows.UI.Color.FromArgb(255, 16, 124, 65));
+            var greenBorderBrush = GetPerfResourceBrush("PerfGreenBorderBrush", Windows.UI.Color.FromArgb(255, 22, 152, 80));
+            var greenCardBgBrush = GetPerfResourceBrush("PerfGreenCardBgBrush", Windows.UI.Color.FromArgb(255, 26, 40, 32));
+            var greenSubtleTextBrush = GetPerfResourceBrush("PerfGreenSubtleTextBrush", Windows.UI.Color.FromArgb(255, 203, 229, 213));
+            var cardBgBrush = GetPerfResourceBrush("PerfCardBgBrush", Windows.UI.Color.FromArgb(255, 37, 37, 41));
+            var cardBorderBrush = GetPerfResourceBrush("PerfCardBorderBrush", Windows.UI.Color.FromArgb(255, 54, 54, 60));
+            var subtitleBrush = GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
+            var grayBadgeBgBrush = GetPerfResourceBrush("PerfGrayBadgeBgBrush", Windows.UI.Color.FromArgb(255, 58, 58, 64));
+            var grayBadgeBorderBrush = GetPerfResourceBrush("PerfGrayBadgeBorderBrush", Windows.UI.Color.FromArgb(255, 82, 82, 91));
+            var grayBadgeTextBrush = GetPerfResourceBrush("PerfGrayBadgeTextBrush", Windows.UI.Color.FromArgb(255, 208, 208, 216));
+            var amberBgBrush = GetPerfResourceBrush("PerfAmberBgBrush", Windows.UI.Color.FromArgb(255, 45, 35, 5));
+            var amberBorderBrush = GetPerfResourceBrush("PerfAmberBorderBrush", Windows.UI.Color.FromArgb(255, 202, 138, 4));
+            var amberTextBrush = GetPerfResourceBrush("PerfAmberTextBrush", Windows.UI.Color.FromArgb(255, 245, 158, 11));
+            var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
+            var transparentBrush = new SolidColorBrush(Windows.UI.Colors.Transparent);
+
+            // 1. Top Dual-Limiter Conflict Banner
+            if (PerfDualLimiterConflictBanner != null)
             {
-                limitFPS?.EnableControl(false);
-                if (FPSLimitValueBadge != null)
-                {
-                    FPSLimitValueBadge.Visibility = Visibility.Collapsed;
-                }
-                if (FPSLimitElevationWarningBadge != null)
-                {
-                    FPSLimitElevationWarningBadge.Visibility = Visibility.Collapsed;
-                }
-                if (FPSLimitElevationWarningCard != null)
-                {
-                    FPSLimitElevationWarningCard.Visibility = Visibility.Collapsed;
-                }
-                if (QuickElevationWarningCard != null)
-                {
-                    QuickElevationWarningCard.Visibility = Visibility.Collapsed;
-                }
+                PerfDualLimiterConflictBanner.Visibility = isConflict ? Visibility.Visible : Visibility.Collapsed;
+            }
 
-                if (FPSLimitRTSSWarningBadge != null)
+            // 2. Dynamically promote active Framepacer card above RTSS card (States 3 & 4), or demote below (States 1 & 2)
+            if (PerformanceStackPanel != null && RTSSSectionContainer != null && FramepacerSectionContainer != null)
+            {
+                int idxRtss = PerformanceStackPanel.Children.IndexOf(RTSSSectionContainer);
+                int idxFp = PerformanceStackPanel.Children.IndexOf(FramepacerSectionContainer);
+                if (idxRtss >= 0 && idxFp >= 0)
                 {
-                    if (FPSLimitRTSSWarningBadgeText != null)
+                    if (isFramepacerRunning && idxFp > idxRtss)
                     {
-                        FPSLimitRTSSWarningBadgeText.Text = (rtssElevation != null && rtssElevation.Value == -1)
-                            ? "NOT INSTALLED"
-                            : "RTSS NOT RUNNING";
+                        PerformanceStackPanel.Children.Remove(FramepacerSectionContainer);
+                        PerformanceStackPanel.Children.Insert(idxRtss, FramepacerSectionContainer);
                     }
-                    FPSLimitRTSSWarningBadge.Visibility = Visibility.Visible;
+                    else if (!isFramepacerRunning && idxFp < idxRtss)
+                    {
+                        PerformanceStackPanel.Children.Remove(FramepacerSectionContainer);
+                        idxRtss = PerformanceStackPanel.Children.IndexOf(RTSSSectionContainer);
+                        PerformanceStackPanel.Children.Insert(idxRtss + 1, FramepacerSectionContainer);
+                    }
+                }
+            }
+
+            // 3. Companion Framepacer Card
+            if (isFramepacerRunning)
+            {
+                FramepacerCard.BorderBrush = greenBrush;
+                FramepacerCard.Background = isRtssRunning ? cardBgBrush : greenCardBgBrush;
+                if (FramepacerCardBadge != null)
+                {
+                    FramepacerCardBadge.Background = greenBrush;
+                    FramepacerCardBadge.BorderBrush = greenBorderBrush;
+                }
+                if (FramepacerCardBadgeText != null)
+                {
+                    FramepacerCardBadgeText.Text = "RUNNING";
+                    FramepacerCardBadgeText.Foreground = whiteBrush;
+                }
+                if (FramepacerCardSubtitleText != null)
+                {
+                    FramepacerCardSubtitleText.Text = !isRtssRunning
+                        ? "Active — bring Framepacer to front to adjust cap with controller"
+                        : "Bring Framepacer to front for controller UI";
+                    FramepacerCardSubtitleText.Foreground = !isRtssRunning ? greenSubtleTextBrush : subtitleBrush;
+                }
+                if (FramepacerStartCompactButton != null) FramepacerStartCompactButton.Visibility = Visibility.Collapsed;
+                if (FramepacerRunningButtonsGrid != null) FramepacerRunningButtonsGrid.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                FramepacerCard.BorderBrush = cardBorderBrush;
+                FramepacerCard.Background = cardBgBrush;
+                if (FramepacerCardBadge != null)
+                {
+                    FramepacerCardBadge.Background = grayBadgeBgBrush;
+                    FramepacerCardBadge.BorderBrush = grayBadgeBorderBrush;
+                }
+                if (FramepacerCardBadgeText != null)
+                {
+                    FramepacerCardBadgeText.Text = (isConnected && !isFramepacerInstalled) ? "NOT INSTALLED" : "OFFLINE";
+                    FramepacerCardBadgeText.Foreground = grayBadgeTextBrush;
+                }
+                if (FramepacerCardSubtitleText != null)
+                {
+                    FramepacerCardSubtitleText.Text = (isConnected && !isFramepacerInstalled)
+                        ? "Steam App 4874400 not detected on this system"
+                        : "Standalone controller-navigable frame pacer app";
+                    FramepacerCardSubtitleText.Foreground = subtitleBrush;
+                }
+                if (FramepacerStartCompactButton != null)
+                {
+                    FramepacerStartCompactButton.Visibility = isFramepacerInstalled ? Visibility.Visible : Visibility.Collapsed;
+                }
+                if (FramepacerRunningButtonsGrid != null) FramepacerRunningButtonsGrid.Visibility = Visibility.Collapsed;
+            }
+
+            // 4. Unified RTSS Header & Offline Warning
+            if (!isConnected || !isRtssRunning)
+            {
+                if (RTSSHeaderStopButton != null) RTSSHeaderStopButton.Visibility = Visibility.Collapsed;
+                if (RTSSServiceStatusBadge != null)
+                {
+                    RTSSServiceStatusBadge.Background = grayBadgeBgBrush;
+                    RTSSServiceStatusBadge.BorderBrush = grayBadgeBorderBrush;
+                }
+                if (RTSSServiceStatusBadgeText != null)
+                {
+                    RTSSServiceStatusBadgeText.Text = (isConnected && rtssStatus == -1) ? "NOT INSTALLED" : "OFFLINE";
+                    RTSSServiceStatusBadgeText.Foreground = grayBadgeTextBrush;
+                }
+                if (RTSSServiceSubtitleText != null)
+                {
+                    RTSSServiceSubtitleText.Text = (isConnected && rtssStatus == -1)
+                        ? "RivaTuner Statistics Server not detected on this system"
+                        : "Required for Performance Overlay & RTSS FPS Limiter";
                 }
 
-                if (FPSLimitRTSSWarningCard != null)
+                if (RTSSOfflineBanner != null)
                 {
-                    if (rtssElevation != null && rtssElevation.Value == -1)
+                    RTSSOfflineBanner.Visibility = isConnected ? Visibility.Visible : Visibility.Collapsed;
+                    if (rtssStatus == -1)
                     {
-                        if (FPSLimitRTSSWarningTitleText != null)
-                        {
-                            FPSLimitRTSSWarningTitleText.Text = "RTSS Not Installed";
-                        }
-                        if (FPSLimitRTSSWarningDescText != null)
-                        {
-                            FPSLimitRTSSWarningDescText.Text = "RivaTuner Statistics Server was not detected on this system. Install RTSS to enable framerate limiting and frame pacing.";
-                        }
+                        if (RTSSOfflineBannerTitleText != null) RTSSOfflineBannerTitleText.Text = "RTSS Not Installed";
+                        if (RTSSOfflineBannerDescText != null) RTSSOfflineBannerDescText.Text = "RivaTuner Statistics Server was not detected on this system. Install RTSS to enable the OSD overlay and frame limiter.";
+                        if (RTSSOfflineStartButton != null) RTSSOfflineStartButton.Visibility = Visibility.Collapsed;
                     }
                     else
                     {
-                        if (FPSLimitRTSSWarningTitleText != null)
-                        {
-                            FPSLimitRTSSWarningTitleText.Text = "RTSS is Not Running";
-                        }
-                        if (FPSLimitRTSSWarningDescText != null)
-                        {
-                            FPSLimitRTSSWarningDescText.Text = "RivaTuner Statistics Server is required for framerate limiting and frame pacing. Start RTSS to enable framerate controls.";
-                        }
+                        if (RTSSOfflineBannerTitleText != null) RTSSOfflineBannerTitleText.Text = "RTSS is Not Running";
+                        if (RTSSOfflineBannerDescText != null) RTSSOfflineBannerDescText.Text = "Both Performance Overlay (OSD) and RTSS Frame Limiting are unavailable until RTSS is started.";
+                        if (RTSSOfflineStartButton != null) RTSSOfflineStartButton.Visibility = Visibility.Visible;
                     }
-                    FPSLimitRTSSWarningCard.Visibility = Visibility.Visible;
+                }
+            }
+            else
+            {
+                if (RTSSOfflineBanner != null) RTSSOfflineBanner.Visibility = Visibility.Collapsed;
+                if (RTSSHeaderStopButton != null) RTSSHeaderStopButton.Visibility = Visibility.Visible;
+
+                if (isMismatch)
+                {
+                    if (RTSSServiceStatusBadge != null)
+                    {
+                        RTSSServiceStatusBadge.Background = amberBgBrush;
+                        RTSSServiceStatusBadge.BorderBrush = amberBorderBrush;
+                    }
+                    if (RTSSServiceStatusBadgeText != null)
+                    {
+                        RTSSServiceStatusBadgeText.Text = "ELEVATED • MISMATCH";
+                        RTSSServiceStatusBadgeText.Foreground = amberTextBrush;
+                    }
+                    if (RTSSServiceSubtitleText != null)
+                    {
+                        RTSSServiceSubtitleText.Text = "OSD active; helper elevation needed to change FPS cap";
+                    }
+                }
+                else
+                {
+                    if (RTSSServiceStatusBadge != null)
+                    {
+                        RTSSServiceStatusBadge.Background = greenBrush;
+                        RTSSServiceStatusBadge.BorderBrush = greenBorderBrush;
+                    }
+                    if (RTSSServiceStatusBadgeText != null)
+                    {
+                        RTSSServiceStatusBadgeText.Text = (rtssStatus == 2 && isHelperElevated) ? "RUNNING • ELEVATED" : "RUNNING";
+                        RTSSServiceStatusBadgeText.Foreground = whiteBrush;
+                    }
+                    if (RTSSServiceSubtitleText != null)
+                    {
+                        RTSSServiceSubtitleText.Text = isConflict
+                            ? "OSD & RTSS Frame Limiter active"
+                            : "Controls in-game OSD & RTSS frame limiter";
+                    }
+                }
+            }
+
+            // 5. Sub-controls Dimming + OSD Section
+            if (!isConnected || !isRtssRunning)
+            {
+                if (RTSSSubControlsDimPanel != null)
+                {
+                    RTSSSubControlsDimPanel.Opacity = 0.42;
+                    RTSSSubControlsDimPanel.IsHitTestVisible = false;
                 }
 
-                if (FPSLimitSubtitleText != null)
+                onScreenDisplayProviderInstalled?.EnableControl(false);
+                osdTextSize?.EnableControl(false);
+                if (PerformanceOverlaySlider != null) PerformanceOverlaySlider.IsEnabled = false;
+                if (OverlayTextSizeSlider != null) OverlayTextSizeSlider.IsEnabled = false;
+
+                if (OSDActiveBadge != null) OSDActiveBadge.Visibility = Visibility.Collapsed;
+                if (OSDLevelValueBadge != null) OSDLevelValueBadge.Visibility = Visibility.Collapsed;
+                if (OSDUnavailableBadge != null) OSDUnavailableBadge.Visibility = Visibility.Visible;
+                if (OSDTextSizeContainer != null) OSDTextSizeContainer.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                if (RTSSSubControlsDimPanel != null)
                 {
-                    FPSLimitSubtitleText.Text = (rtssElevation != null && rtssElevation.Value == -1)
-                        ? "RivaTuner Statistics Server is not installed"
-                        : "Requires RivaTuner Statistics Server to be running";
+                    RTSSSubControlsDimPanel.Opacity = 1.0;
+                    RTSSSubControlsDimPanel.IsHitTestVisible = true;
                 }
+
+                onScreenDisplayProviderInstalled?.EnableControl(true);
+                osdTextSize?.EnableControl(true);
+
+                if (OSDActiveBadge != null) OSDActiveBadge.Visibility = isMismatch ? Visibility.Visible : Visibility.Collapsed;
+                if (OSDLevelValueBadge != null) OSDLevelValueBadge.Visibility = Visibility.Visible;
+                if (OSDUnavailableBadge != null) OSDUnavailableBadge.Visibility = Visibility.Collapsed;
+                if (OSDTextSizeContainer != null) OSDTextSizeContainer.Visibility = Visibility.Visible;
+                if (OverlayTextSizeText != null)
+                {
+                    OverlayTextSizeText.Text = isMismatch ? "OSD Text Size (Interactive)" : "OSD Text Size";
+                }
+            }
+
+            // 6. RTSS Frame Limiter Sub-section
+            bool isLimitOn = LimitFPSToggle != null && LimitFPSToggle.IsOn;
+
+            if (!isConnected || !isRtssRunning)
+            {
+                if (FPSLimitElevationWarningBadge != null) FPSLimitElevationWarningBadge.Visibility = Visibility.Collapsed;
+                if (FPSLimitElevationWarningCard != null) FPSLimitElevationWarningCard.Visibility = Visibility.Collapsed;
+                if (QuickElevationWarningCard != null) QuickElevationWarningCard.Visibility = Visibility.Collapsed;
+                if (FPSLimitValueBadge != null) FPSLimitValueBadge.Visibility = Visibility.Collapsed;
+                if (FPSLimitToggleLockedOutline != null) FPSLimitToggleLockedOutline.BorderBrush = transparentBrush;
+                if (FPSLimitReadOnlyDashedFrame != null) FPSLimitReadOnlyDashedFrame.Visibility = Visibility.Collapsed;
+                if (FPSLimitSettingsContainer != null) FPSLimitSettingsContainer.Visibility = Visibility.Collapsed;
+                if (FPSLimitSubtitleText != null) FPSLimitSubtitleText.Text = "Requires RTSS to be running";
 
                 SetFPSControlsReadOnly(false);
                 limitFPS?.EnableControl(false);
@@ -3168,111 +3597,101 @@ namespace XboxGamingBar
                 if (FPSLimitJudderFreeSlider != null) FPSLimitJudderFreeSlider.IsEnabled = false;
                 if (JudderFreeFPSToggle != null) JudderFreeFPSToggle.IsEnabled = false;
                 if (FPSLimitModeComboBox != null) FPSLimitModeComboBox.IsEnabled = false;
-                if (FPSLimitSettingsContainer != null)
-                {
-                    FPSLimitSettingsContainer.Visibility = Visibility.Collapsed;
-                }
             }
             else if (isMismatch)
             {
-                if (FPSLimitRTSSWarningBadge != null)
-                {
-                    FPSLimitRTSSWarningBadge.Visibility = Visibility.Collapsed;
-                }
-                if (FPSLimitRTSSWarningCard != null)
-                {
-                    FPSLimitRTSSWarningCard.Visibility = Visibility.Collapsed;
-                }
-
-                if (FPSLimitElevationWarningBadge != null)
-                {
-                    FPSLimitElevationWarningBadge.Visibility = Visibility.Visible;
-                }
-                if (FPSLimitElevationWarningCard != null)
-                {
-                    FPSLimitElevationWarningCard.Visibility = Visibility.Visible;
-                }
-                if (QuickElevationWarningCard != null)
-                {
-                    QuickElevationWarningCard.Visibility = Visibility.Visible;
-                }
-
-                bool isLimitOn = LimitFPSToggle != null && LimitFPSToggle.IsOn;
-
-                if (FPSLimitValueBadge != null)
-                {
-                    FPSLimitValueBadge.Visibility = isLimitOn ? Visibility.Visible : Visibility.Collapsed;
-                }
+                if (FPSLimitElevationWarningBadge != null) FPSLimitElevationWarningBadge.Visibility = Visibility.Visible;
+                if (FPSLimitElevationWarningCard != null) FPSLimitElevationWarningCard.Visibility = Visibility.Visible;
+                if (QuickElevationWarningCard != null) QuickElevationWarningCard.Visibility = Visibility.Visible;
+                if (FPSLimitValueBadge != null) FPSLimitValueBadge.Visibility = Visibility.Visible;
+                if (FPSLimitToggleLockedOutline != null) FPSLimitToggleLockedOutline.BorderBrush = amberBorderBrush;
 
                 if (FPSLimitSubtitleText != null)
                 {
                     FPSLimitSubtitleText.Text = isLimitOn
-                        ? "Active RTSS configuration (elevate permissions to modify)"
-                        : "Framerate limiter disabled (elevate permissions to modify)";
+                        ? "Showing active RTSS config (cannot modify)"
+                        : "Limiter disabled — showing configured limit (read-only)";
                 }
 
-                // In elevation mismatch, ALWAYS keep settings container visible so user can inspect active RTSS configuration
-                if (FPSLimitSettingsContainer != null)
+                // High-contrast dashed-amber read-only visualization (always shown in mismatch!)
+                if (FPSLimitSettingsContainer != null) FPSLimitSettingsContainer.Visibility = Visibility.Visible;
+                if (FPSLimitReadOnlyDashedFrame != null) FPSLimitReadOnlyDashedFrame.Visibility = Visibility.Visible;
+                if (FPSLimitSettingsInnerPanel != null) FPSLimitSettingsInnerPanel.Padding = new Thickness(10, 8, 10, 8);
+                if (FPSLimitTargetLockIcon != null) FPSLimitTargetLockIcon.Visibility = Visibility.Visible;
+                if (FPSLimitTargetLabelText != null)
                 {
-                    FPSLimitSettingsContainer.Visibility = Visibility.Visible;
+                    FPSLimitTargetLabelText.Text = "Active Target Limit";
+                    FPSLimitTargetLabelText.Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 229, 229, 234));
+                }
+                if (FPSLimitInteractiveOptionsPanel != null) FPSLimitInteractiveOptionsPanel.Visibility = Visibility.Collapsed;
+                if (FPSLimitReadOnlySummaryRow != null) FPSLimitReadOnlySummaryRow.Visibility = Visibility.Visible;
+                if (FPSLimitReadOnlySummaryText != null)
+                {
+                    int modeVal = fpsLimitMode != null ? fpsLimitMode.Value : (FPSLimitModeComboBox != null ? FPSLimitModeComboBox.SelectedIndex : 0);
+                    bool isJudder = JudderFreeFPSToggle != null && JudderFreeFPSToggle.IsOn;
+                    string modeText = GetFPSLimitModeDisplayName(modeVal);
+                    string judderText = isJudder ? "Judder-Free ON" : "Judder-Free OFF";
+                    FPSLimitReadOnlySummaryText.Text = isLimitOn
+                        ? $"Mode: {modeText} • {judderText}"
+                        : $"Disabled • Mode: {modeText} • {judderText}";
                 }
 
                 SetFPSControlsReadOnly(true);
             }
             else
             {
-                if (FPSLimitRTSSWarningBadge != null)
+                if (FPSLimitElevationWarningBadge != null) FPSLimitElevationWarningBadge.Visibility = Visibility.Collapsed;
+                if (FPSLimitElevationWarningCard != null) FPSLimitElevationWarningCard.Visibility = Visibility.Collapsed;
+                if (QuickElevationWarningCard != null) QuickElevationWarningCard.Visibility = Visibility.Collapsed;
+                if (FPSLimitToggleLockedOutline != null) FPSLimitToggleLockedOutline.BorderBrush = transparentBrush;
+                if (FPSLimitReadOnlyDashedFrame != null) FPSLimitReadOnlyDashedFrame.Visibility = Visibility.Collapsed;
+                if (FPSLimitSettingsInnerPanel != null) FPSLimitSettingsInnerPanel.Padding = new Thickness(0);
+                if (FPSLimitTargetLockIcon != null) FPSLimitTargetLockIcon.Visibility = Visibility.Collapsed;
+                if (FPSLimitTargetLabelText != null)
                 {
-                    FPSLimitRTSSWarningBadge.Visibility = Visibility.Collapsed;
+                    FPSLimitTargetLabelText.Text = "Target Limit";
+                    FPSLimitTargetLabelText.Foreground = subtitleBrush;
                 }
-                if (FPSLimitRTSSWarningCard != null)
-                {
-                    FPSLimitRTSSWarningCard.Visibility = Visibility.Collapsed;
-                }
-                if (FPSLimitElevationWarningBadge != null)
-                {
-                    FPSLimitElevationWarningBadge.Visibility = Visibility.Collapsed;
-                }
-                if (FPSLimitElevationWarningCard != null)
-                {
-                    FPSLimitElevationWarningCard.Visibility = Visibility.Collapsed;
-                }
-                if (QuickElevationWarningCard != null)
-                {
-                    QuickElevationWarningCard.Visibility = Visibility.Collapsed;
-                }
+                if (FPSLimitInteractiveOptionsPanel != null) FPSLimitInteractiveOptionsPanel.Visibility = Visibility.Visible;
+                if (FPSLimitReadOnlySummaryRow != null) FPSLimitReadOnlySummaryRow.Visibility = Visibility.Collapsed;
 
                 if (FPSLimitSubtitleText != null)
                 {
-                    FPSLimitSubtitleText.Text = "Cap framerate via RTSS to stabilize frametimes";
+                    FPSLimitSubtitleText.Text = isConflict
+                        ? "Tip: Keep FPS Limiter Off if using RTSS only for OSD"
+                        : "Cap framerate via RTSS to stabilize frametimes";
                 }
-                if (App.Connection != null)
-                {
-                    limitFPS?.EnableControl(true);
-                    fpsLimit?.EnableControl(true);
-                    fpsLimitMode?.EnableControl(true);
-                    judderFreeFPS?.EnableControl(true);
-                }
+
+                limitFPS?.EnableControl(true);
+                fpsLimit?.EnableControl(true);
+                fpsLimitMode?.EnableControl(true);
+                judderFreeFPS?.EnableControl(true);
                 SetFPSControlsReadOnly(false);
+
                 if (FPSLimitSettingsContainer != null)
                 {
-                    FPSLimitSettingsContainer.Visibility = (LimitFPSToggle != null && LimitFPSToggle.IsOn) 
-                        ? Visibility.Visible 
-                        : Visibility.Collapsed;
+                    FPSLimitSettingsContainer.Visibility = isLimitOn ? Visibility.Visible : Visibility.Collapsed;
                 }
                 if (FPSLimitValueBadge != null)
                 {
-                    FPSLimitValueBadge.Visibility = (LimitFPSToggle != null && LimitFPSToggle.IsOn) 
-                        ? Visibility.Visible 
-                        : Visibility.Collapsed;
+                    FPSLimitValueBadge.Visibility = isLimitOn ? Visibility.Visible : Visibility.Collapsed;
                 }
             }
+
             UpdateFPSLimitSliderJudderFree();
             UpdateQuickFPSLimitButtonUI();
+            if (PerformanceOverlaySlider != null)
+            {
+                UpdateQuickOSDButtonUI((int)PerformanceOverlaySlider.Value);
+            }
         }
 
         private void SetFPSControlsReadOnly(bool isReadOnly)
         {
+            var sliderBrush = isReadOnly
+                ? GetPerfResourceBrush("PerfAmberBorderBrush", Windows.UI.Color.FromArgb(255, 202, 138, 4))
+                : GetPerfResourceBrush("PerfGreenBrush", Windows.UI.Color.FromArgb(255, 16, 124, 65));
+
             if (isReadOnly)
             {
                 if (LimitFPSToggle != null)
@@ -3288,6 +3707,7 @@ namespace XboxGamingBar
                     FPSLimitSlider.IsHitTestVisible = false;
                     FPSLimitSlider.IsTabStop = false;
                     FPSLimitSlider.Opacity = 1.0;
+                    FPSLimitSlider.Foreground = sliderBrush;
                 }
                 if (FPSLimitJudderFreeSlider != null)
                 {
@@ -3295,6 +3715,7 @@ namespace XboxGamingBar
                     FPSLimitJudderFreeSlider.IsHitTestVisible = false;
                     FPSLimitJudderFreeSlider.IsTabStop = false;
                     FPSLimitJudderFreeSlider.Opacity = 1.0;
+                    FPSLimitJudderFreeSlider.Foreground = sliderBrush;
                 }
                 if (JudderFreeFPSToggle != null)
                 {
@@ -3326,6 +3747,7 @@ namespace XboxGamingBar
                     FPSLimitSlider.IsHitTestVisible = true;
                     FPSLimitSlider.IsTabStop = true;
                     FPSLimitSlider.Opacity = 1.0;
+                    FPSLimitSlider.Foreground = sliderBrush;
                 }
                 if (FPSLimitJudderFreeSlider != null)
                 {
@@ -3333,6 +3755,7 @@ namespace XboxGamingBar
                     FPSLimitJudderFreeSlider.IsHitTestVisible = true;
                     FPSLimitJudderFreeSlider.IsTabStop = true;
                     FPSLimitJudderFreeSlider.Opacity = 1.0;
+                    FPSLimitJudderFreeSlider.Foreground = sliderBrush;
                 }
                 if (JudderFreeFPSToggle != null)
                 {
@@ -3349,130 +3772,6 @@ namespace XboxGamingBar
                     FPSLimitModeComboBox.Opacity = 1.0;
                 }
             }
-        }
-
-        public void UpdateOSDStatusUI()
-        {
-            if (Dispatcher != null && !Dispatcher.HasThreadAccess)
-            {
-                var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => UpdateOSDStatusUI());
-                return;
-            }
-
-            if (OSDRTSSWarningCard == null || OSDRTSSWarningBadge == null) return;
-
-            UpdateQuickRTSSStatus();
-
-            bool isRtssRunning = IsRTSSRunning;
-
-            if (App.Connection != null && !isRtssRunning)
-            {
-                onScreenDisplayProviderInstalled?.EnableControl(false);
-                osdTextSize?.EnableControl(false);
-
-                if (OSDElevationWarningBadge != null)
-                {
-                    OSDElevationWarningBadge.Visibility = Visibility.Collapsed;
-                }
-                if (OSDElevationWarningCard != null)
-                {
-                    OSDElevationWarningCard.Visibility = Visibility.Collapsed;
-                }
-
-                if (OSDRTSSWarningBadge != null)
-                {
-                    if (OSDRTSSWarningBadgeText != null)
-                    {
-                        OSDRTSSWarningBadgeText.Text = (rtssElevation != null && rtssElevation.Value == -1)
-                            ? "NOT INSTALLED"
-                            : "RTSS NOT RUNNING";
-                    }
-                    OSDRTSSWarningBadge.Visibility = Visibility.Visible;
-                }
-
-                if (OSDRTSSWarningCard != null)
-                {
-                    if (rtssElevation != null && rtssElevation.Value == -1)
-                    {
-                        if (OSDRTSSWarningTitleText != null)
-                        {
-                            OSDRTSSWarningTitleText.Text = "RTSS Not Installed";
-                        }
-                        if (OSDRTSSWarningDescText != null)
-                        {
-                            OSDRTSSWarningDescText.Text = "RivaTuner Statistics Server was not detected on this system. Install RTSS to enable the overlay.";
-                        }
-                    }
-                    else
-                    {
-                        if (OSDRTSSWarningTitleText != null)
-                        {
-                            OSDRTSSWarningTitleText.Text = "RTSS is Not Running";
-                        }
-                        if (OSDRTSSWarningDescText != null)
-                        {
-                            OSDRTSSWarningDescText.Text = "RivaTuner Statistics Server is required for on-screen metrics display. Start RTSS to enable the overlay.";
-                        }
-                    }
-                    OSDRTSSWarningCard.Visibility = Visibility.Visible;
-                }
-
-                if (OSDSubtitleText != null)
-                {
-                    OSDSubtitleText.Text = (rtssElevation != null && rtssElevation.Value == -1)
-                        ? "RivaTuner Statistics Server is not installed"
-                        : "Requires RivaTuner Statistics Server to be running";
-                }
-
-                if (OSDControlsContainer != null)
-                {
-                    OSDControlsContainer.Visibility = Visibility.Collapsed;
-                }
-                if (PerformanceOverlaySlider != null)
-                {
-                    PerformanceOverlaySlider.IsEnabled = false;
-                }
-                if (OverlayTextSizeSlider != null)
-                {
-                    OverlayTextSizeSlider.IsEnabled = false;
-                }
-            }
-            else
-            {
-                if (OSDRTSSWarningBadge != null)
-                {
-                    OSDRTSSWarningBadge.Visibility = Visibility.Collapsed;
-                }
-                if (OSDRTSSWarningCard != null)
-                {
-                    OSDRTSSWarningCard.Visibility = Visibility.Collapsed;
-                }
-                if (OSDElevationWarningBadge != null)
-                {
-                    OSDElevationWarningBadge.Visibility = Visibility.Collapsed;
-                }
-                if (OSDElevationWarningCard != null)
-                {
-                    OSDElevationWarningCard.Visibility = Visibility.Collapsed;
-                }
-
-                if (OSDSubtitleText != null)
-                {
-                    OSDSubtitleText.Text = "RTSS / ADLX in-game metrics overlay";
-                }
-
-                if (OSDControlsContainer != null)
-                {
-                    OSDControlsContainer.Visibility = Visibility.Visible;
-                }
-
-                if (App.Connection != null)
-                {
-                    onScreenDisplayProviderInstalled?.EnableControl(true);
-                    osdTextSize?.EnableControl(true);
-                }
-            }
-            UpdateQuickOSDButtonUI((int)PerformanceOverlaySlider.Value);
         }
 
         private async void RenderJudderFreeMarkers()
@@ -3498,20 +3797,36 @@ namespace XboxGamingBar
             double max = FPSLimitSlider != null ? FPSLimitSlider.Maximum : maxRefresh;
 
             var markers = ViewModel.Performance.CalculateMarkers(maxRefresh, isJudderFree, min, max);
+            int currentFps = FPSLimitSlider != null ? (int)Math.Round(FPSLimitSlider.Value) : (fpsLimit != null ? fpsLimit.Value : 60);
+            bool isMismatch = IsElevationMismatch;
             foreach (var marker in markers)
             {
                 double xPos = marker.XPercent * canvasWidth;
-                AddCanvasLabel(marker.Value.ToString(), xPos, canvasWidth);
+                bool isActiveTick = marker.Value == currentFps;
+                AddCanvasLabel(marker.Value.ToString(), xPos, canvasWidth, isActiveTick, isMismatch);
             }
         }
 
-        private void AddCanvasLabel(string text, double xPos, double canvasWidth)
+        private void AddCanvasLabel(string text, double xPos, double canvasWidth, bool isActiveTick = false, bool isMismatch = false)
         {
+            Brush labelBrush;
+            if (isActiveTick)
+            {
+                labelBrush = isMismatch
+                    ? GetPerfResourceBrush("PerfAmberTextBrush", Windows.UI.Color.FromArgb(255, 245, 158, 11))
+                    : GetPerfResourceBrush("PerfGreenHighlightTextBrush", Windows.UI.Color.FromArgb(255, 52, 211, 153));
+            }
+            else
+            {
+                labelBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 150, 150, 160));
+            }
+
             var textBlock = new TextBlock
             {
                 Text = text,
-                FontSize = 16,
-                Foreground = (Windows.UI.Xaml.Media.Brush)Application.Current.Resources["SystemControlForegroundBaseMediumBrush"]
+                FontSize = 11,
+                FontWeight = isActiveTick ? Windows.UI.Text.FontWeights.Bold : Windows.UI.Text.FontWeights.Normal,
+                Foreground = labelBrush
             };
 
             textBlock.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
