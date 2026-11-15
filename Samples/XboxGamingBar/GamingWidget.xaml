@@ -41,12 +41,12 @@
         <SolidColorBrush x:Key="RadeonBannerBorderBrush" Color="#7F1D1D"/>
         <SolidColorBrush x:Key="RadeonBadgeBgBrush" Color="#3B181B"/>
 
-        <!-- Unified Tab Navigation Accent Colors (Emerald across standard tabs; GPU adapts by vendor) -->
+        <!-- Harmonized Tab Navigation Accent Colors (Option 1; GPU adapts by vendor) -->
         <SolidColorBrush x:Key="TabQuickAccessBrush" Color="#34D399"/>
-        <SolidColorBrush x:Key="TabPerformanceBrush" Color="#34D399"/>
-        <SolidColorBrush x:Key="TabShortcutsBrush" Color="#34D399"/>
-        <SolidColorBrush x:Key="TabCursorBrush" Color="#34D399"/>
-        <SolidColorBrush x:Key="TabSystemBrush" Color="#34D399"/>
+        <SolidColorBrush x:Key="TabPerformanceBrush" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="TabShortcutsBrush" Color="#A78BFA"/>
+        <SolidColorBrush x:Key="TabCursorBrush" Color="#22D3EE"/>
+        <SolidColorBrush x:Key="TabSystemBrush" Color="#60A5FA"/>
         <SolidColorBrush x:Key="TabGpuConfigBrush" Color="#34D399"/>
 
         <!-- Unified Obsidian Slate & Xbox Emerald Palette (Derived from Performance Tab) -->
@@ -553,11 +553,11 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- 10-Foot Living Room Tab Navigation Strip (Unified Obsidian Slate & Emerald + GPU Vendor Accent) -->
-            <Border x:Name="TabNavigationHeaderCard" Grid.Row="0" Margin="10,0,10,2" CornerRadius="10"
+            <!-- 10-Foot Living Room Tab Navigation Strip (Option 1: Harmonized Colored Icons & Horizontal Pills) -->
+            <Border x:Name="TabNavigationHeaderCard" Grid.Row="0" Margin="10,2,10,4" CornerRadius="20"
                     Background="{StaticResource PerfCardBgBrush}"
                     BorderBrush="{StaticResource PerfCardBorderBrush}"
-                    BorderThickness="1" Padding="4,4,4,4"
+                    BorderThickness="1" Padding="6,5,6,5"
                     XYFocusKeyboardNavigation="Enabled"
                     Canvas.ZIndex="2"
                     PointerWheelChanged="NavTabHUD_PointerWheelChanged">
@@ -573,18 +573,18 @@
 
                     <!-- Left Trigger Button (LT) -->
                     <Button x:Name="NavTriggerLeftButton" Grid.Column="0"
-                            Width="32" Height="44" CornerRadius="6" Padding="0"
+                            Width="30" Height="32" CornerRadius="16" Padding="0"
                             Background="{StaticResource PerfSegmentedBgBrush}"
                             BorderBrush="{StaticResource PerfCardBorderBrush}" BorderThickness="1.2"
-                            VerticalAlignment="Center" HorizontalAlignment="Left" Margin="2,0,4,0"
+                            VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,4,0"
                             UseSystemFocusVisuals="False"
                             ToolTipService.ToolTip="Previous Tab (Left Trigger - LT)"
                             Click="NavTriggerLeftButton_Click">
-                        <TextBlock Text="LT" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        <TextBlock Text="LT" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                     </Button>
 
-                    <!-- Tab Badges Row (Equal 6 Columns) -->
+                    <!-- Tab Badges Row (Equal 6 Columns, Horizontal Icon + Label) -->
                     <Grid Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Stretch">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -595,53 +595,53 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- Tab 1: Quick Access (Xbox Emerald) -->
+                        <!-- Tab 1: Quick Access (Emerald) -->
                         <Button x:Name="NavTabButton_QuickAccess" Grid.Column="0"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="0">
-                            <Border x:Name="NavTabBorder_QuickAccess" CornerRadius="8" Padding="1,4,1,4"
+                            <Border x:Name="NavTabBorder_QuickAccess" CornerRadius="8" Padding="2,6,2,6"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <FontIcon x:Name="NavTabIcon_QuickAccess" Glyph="&#xEC7A;" FontSize="18"
-                                              Foreground="{StaticResource TabQuickAccessBrush}" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <FontIcon x:Name="NavTabIcon_QuickAccess" Glyph="&#xE945;" FontSize="13"
+                                              Foreground="{StaticResource TabQuickAccessBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                     <TextBlock x:Name="NavTabLabel_QuickAccess" Text="Quick" FontSize="11" FontWeight="SemiBold"
-                                               HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                 </StackPanel>
                             </Border>
                         </Button>
 
-                        <!-- Tab 2: Performance (Flame Orange) -->
+                        <!-- Tab 2: Performance (Warm Amber) -->
                         <Button x:Name="NavTabButton_Performance" Grid.Column="1"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="1">
-                            <Border x:Name="NavTabBorder_Performance" CornerRadius="8" Padding="1,4,1,4"
+                            <Border x:Name="NavTabBorder_Performance" CornerRadius="8" Padding="2,6,2,6"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <FontIcon x:Name="NavTabIcon_Performance" Glyph="&#xE9D2;" FontSize="18"
-                                              Foreground="{StaticResource TabPerformanceBrush}" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <FontIcon x:Name="NavTabIcon_Performance" Glyph="&#xEC4A;" FontSize="13"
+                                              Foreground="{StaticResource TabPerformanceBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                     <TextBlock x:Name="NavTabLabel_Performance" Text="Perf" FontSize="11" FontWeight="SemiBold"
-                                               HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                 </StackPanel>
                             </Border>
                         </Button>
 
-                        <!-- Tab 3: Shortcuts (Electric Violet) -->
+                        <!-- Tab 3: Shortcuts (Soft Violet) -->
                         <Button x:Name="NavTabButton_Shortcuts" Grid.Column="2"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="2">
-                            <Border x:Name="NavTabBorder_Shortcuts" CornerRadius="8" Padding="1,4,1,4"
+                            <Border x:Name="NavTabBorder_Shortcuts" CornerRadius="8" Padding="2,6,2,6"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <FontIcon x:Name="NavTabIcon_Shortcuts" Glyph="&#xE765;" FontSize="18"
-                                              Foreground="{StaticResource TabShortcutsBrush}" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <FontIcon x:Name="NavTabIcon_Shortcuts" Glyph="&#xE765;" FontSize="13"
+                                              Foreground="{StaticResource TabShortcutsBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                     <TextBlock x:Name="NavTabLabel_Shortcuts" Text="Keys" FontSize="11" FontWeight="SemiBold"
-                                               HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                 </StackPanel>
                             </Border>
                         </Button>
@@ -652,47 +652,47 @@
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="3">
-                            <Border x:Name="NavTabBorder_Cursor" CornerRadius="8" Padding="1,4,1,4"
+                            <Border x:Name="NavTabBorder_Cursor" CornerRadius="8" Padding="2,6,2,6"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <FontIcon x:Name="NavTabIcon_Cursor" Glyph="&#xE962;" FontSize="18"
-                                              Foreground="{StaticResource TabCursorBrush}" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <FontIcon x:Name="NavTabIcon_Cursor" Glyph="&#xE8B0;" FontSize="13"
+                                              Foreground="{StaticResource TabCursorBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                     <TextBlock x:Name="NavTabLabel_Cursor" Text="Cursor" FontSize="11" FontWeight="SemiBold"
-                                               HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                 </StackPanel>
                             </Border>
                         </Button>
 
-                        <!-- Tab 5: System (Azure Windows Blue) -->
+                        <!-- Tab 5: System (Azure Blue) -->
                         <Button x:Name="NavTabButton_System" Grid.Column="4"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="4">
-                            <Border x:Name="NavTabBorder_System" CornerRadius="8" Padding="1,4,1,4"
+                            <Border x:Name="NavTabBorder_System" CornerRadius="8" Padding="2,6,2,6"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <FontIcon x:Name="NavTabIcon_System" Glyph="&#xE770;" FontSize="18"
-                                              Foreground="{StaticResource TabSystemBrush}" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <FontIcon x:Name="NavTabIcon_System" Glyph="&#xE713;" FontSize="13"
+                                              Foreground="{StaticResource TabSystemBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                     <TextBlock x:Name="NavTabLabel_System" Text="System" FontSize="11" FontWeight="SemiBold"
-                                               HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                 </StackPanel>
                             </Border>
                         </Button>
 
-                        <!-- Tab 6: GPU Config (Radeon Ruby) -->
+                        <!-- Tab 6: GPU Config (Vendor-Adaptive GeForce Lime / Radeon Crimson) -->
                         <Button x:Name="NavTabButton_GpuConfig" Grid.Column="5"
                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="1,0,1,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 CornerRadius="8" UseSystemFocusVisuals="False"
                                 Click="NavTabButton_Click" Tag="5">
-                            <Border x:Name="NavTabBorder_GpuConfig" CornerRadius="8" Padding="1,4,1,4"
+                            <Border x:Name="NavTabBorder_GpuConfig" CornerRadius="8" Padding="2,6,2,6"
                                     HorizontalAlignment="Stretch" BorderThickness="1.5">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <FontIcon x:Name="NavTabIcon_GpuConfig" Glyph="&#xE7F4;" FontSize="18"
-                                              Foreground="{StaticResource TabGpuConfigBrush}" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <FontIcon x:Name="NavTabIcon_GpuConfig" Glyph="&#xE950;" FontSize="13"
+                                              Foreground="{StaticResource TabGpuConfigBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                     <TextBlock x:Name="NavTabLabel_GpuConfig" Text="GPU" FontSize="11" FontWeight="SemiBold"
-                                               HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                 </StackPanel>
                             </Border>
                         </Button>
@@ -700,14 +700,14 @@
 
                     <!-- Right Trigger Button (RT) -->
                     <Button x:Name="NavTriggerRightButton" Grid.Column="2"
-                            Width="32" Height="44" CornerRadius="6" Padding="0"
+                            Width="30" Height="32" CornerRadius="16" Padding="0"
                             Background="{StaticResource PerfSegmentedBgBrush}"
                             BorderBrush="{StaticResource PerfCardBorderBrush}" BorderThickness="1.2"
-                            VerticalAlignment="Center" HorizontalAlignment="Right" Margin="4,0,2,0"
+                            VerticalAlignment="Center" HorizontalAlignment="Right" Margin="4,0,0,0"
                             UseSystemFocusVisuals="False"
                             ToolTipService.ToolTip="Next Tab (Right Trigger - RT)"
                             Click="NavTriggerRightButton_Click">
-                        <TextBlock Text="RT" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        <TextBlock Text="RT" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Foreground="{StaticResource PerfSecondaryBtnTextBrush}"/>
                     </Button>
                 </Grid>
@@ -719,7 +719,7 @@
                 <PivotItem x:Name="QuickAccessPivotItem">
                     <PivotItem.Header>
                         <StackPanel Orientation="Horizontal" Margin="24,0,6,0">
-                            <FontIcon Glyph="&#xEC7A;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabQuickAccessBrush}"/>
+                            <FontIcon Glyph="&#xE945;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabQuickAccessBrush}"/>
                             <TextBlock Text="Quick Access" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </PivotItem.Header>
@@ -1436,7 +1436,7 @@
                 <PivotItem x:Name="PerformancePivotItem">
                     <PivotItem.Header>
                         <StackPanel Orientation="Horizontal" Margin="6,0,6,0">
-                            <FontIcon Glyph="&#xE9D2;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabPerformanceBrush}"/>
+                            <FontIcon Glyph="&#xEC4A;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabPerformanceBrush}"/>
                             <TextBlock Text="Performance" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </PivotItem.Header>
@@ -2224,7 +2224,7 @@
                 <PivotItem x:Name="CursorPivotItem">
                     <PivotItem.Header>
                         <StackPanel Orientation="Horizontal" Margin="6,0,6,0">
-                            <FontIcon Glyph="&#xE962;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabCursorBrush}"/>
+                            <FontIcon Glyph="&#xE8B0;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabCursorBrush}"/>
                             <TextBlock Text="Cursor" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </PivotItem.Header>
@@ -2441,7 +2441,7 @@
                 <PivotItem x:Name="SystemPivotItem">
                     <PivotItem.Header>
                         <StackPanel Orientation="Horizontal" Margin="6,0,6,0">
-                            <FontIcon Glyph="&#xE770;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabSystemBrush}"/>
+                            <FontIcon Glyph="&#xE713;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabSystemBrush}"/>
                             <TextBlock Text="System" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </PivotItem.Header>
@@ -2639,7 +2639,7 @@
                 <PivotItem x:Name="GpuConfigPivotItem">
                     <PivotItem.Header>
                         <StackPanel x:Name="GpuConfigPivotItemStackPanel" Orientation="Horizontal" Margin="6,0,24,0">
-                            <FontIcon Glyph="&#xE7F4;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabGpuConfigBrush}"/>
+                            <FontIcon Glyph="&#xE950;" Margin="0,0,8,0" FontSize="15" VerticalAlignment="Center" Foreground="{StaticResource TabGpuConfigBrush}"/>
                             <TextBlock Text="GPU Config" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </PivotItem.Header>

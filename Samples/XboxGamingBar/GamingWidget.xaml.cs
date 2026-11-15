@@ -2131,13 +2131,19 @@ namespace XboxGamingBar
 
         private void InitializeTabNavigation()
         {
-            var emeraldColor = Windows.UI.Color.FromArgb(255, 52, 211, 153);       // #34D399 Xbox Emerald Highlight
-            var quickAccessBrush = Resources.ContainsKey("TabQuickAccessBrush") ? (SolidColorBrush)Resources["TabQuickAccessBrush"] : new SolidColorBrush(emeraldColor);
-            var performanceBrush = Resources.ContainsKey("TabPerformanceBrush") ? (SolidColorBrush)Resources["TabPerformanceBrush"] : new SolidColorBrush(emeraldColor);
-            var shortcutsBrush = Resources.ContainsKey("TabShortcutsBrush") ? (SolidColorBrush)Resources["TabShortcutsBrush"] : new SolidColorBrush(emeraldColor);
-            var cursorBrush = Resources.ContainsKey("TabCursorBrush") ? (SolidColorBrush)Resources["TabCursorBrush"] : new SolidColorBrush(emeraldColor);
-            var systemBrush = Resources.ContainsKey("TabSystemBrush") ? (SolidColorBrush)Resources["TabSystemBrush"] : new SolidColorBrush(emeraldColor);
-            var gpuConfigBrush = Resources.ContainsKey("TabGpuConfigBrush") ? (SolidColorBrush)Resources["TabGpuConfigBrush"] : new SolidColorBrush(emeraldColor);
+            var quickAccessColor = Windows.UI.Color.FromArgb(255, 52, 211, 153);   // #34D399 Emerald
+            var performanceColor = Windows.UI.Color.FromArgb(255, 245, 158, 11);   // #F59E0B Warm Amber
+            var shortcutsColor = Windows.UI.Color.FromArgb(255, 167, 139, 250);    // #A78BFA Soft Violet
+            var cursorColor = Windows.UI.Color.FromArgb(255, 34, 211, 238);        // #22D3EE Precision Cyan
+            var systemColor = Windows.UI.Color.FromArgb(255, 96, 165, 250);        // #60A5FA Azure Blue
+            var gpuConfigColor = Windows.UI.Color.FromArgb(255, 52, 211, 153);     // #34D399 Default Emerald (overridden by GPU vendor)
+
+            var quickAccessBrush = GetPerfResourceBrush("TabQuickAccessBrush", quickAccessColor);
+            var performanceBrush = GetPerfResourceBrush("TabPerformanceBrush", performanceColor);
+            var shortcutsBrush = GetPerfResourceBrush("TabShortcutsBrush", shortcutsColor);
+            var cursorBrush = GetPerfResourceBrush("TabCursorBrush", cursorColor);
+            var systemBrush = GetPerfResourceBrush("TabSystemBrush", systemColor);
+            var gpuConfigBrush = GetPerfResourceBrush("TabGpuConfigBrush", gpuConfigColor);
 
             tabInfos = new List<TabNavigationInfo>
             {
@@ -2146,9 +2152,9 @@ namespace XboxGamingBar
                     Item = QuickAccessPivotItem,
                     Title = "QUICK ACCESS",
                     ShortName = "Quick",
-                    Glyph = "\uEC7A",
+                    Glyph = "\uE945",
                     AccentBrush = quickAccessBrush,
-                    AccentColor = emeraldColor,
+                    AccentColor = quickAccessColor,
                     TabButton = NavTabButton_QuickAccess,
                     BadgeBorder = NavTabBorder_QuickAccess,
                     IconElement = NavTabIcon_QuickAccess,
@@ -2159,9 +2165,9 @@ namespace XboxGamingBar
                     Item = PerformancePivotItem,
                     Title = "PERFORMANCE",
                     ShortName = "Perf",
-                    Glyph = "\uE9D2",
+                    Glyph = "\uEC4A",
                     AccentBrush = performanceBrush,
-                    AccentColor = emeraldColor,
+                    AccentColor = performanceColor,
                     TabButton = NavTabButton_Performance,
                     BadgeBorder = NavTabBorder_Performance,
                     IconElement = NavTabIcon_Performance,
@@ -2174,7 +2180,7 @@ namespace XboxGamingBar
                     ShortName = "Keys",
                     Glyph = "\uE765",
                     AccentBrush = shortcutsBrush,
-                    AccentColor = emeraldColor,
+                    AccentColor = shortcutsColor,
                     TabButton = NavTabButton_Shortcuts,
                     BadgeBorder = NavTabBorder_Shortcuts,
                     IconElement = NavTabIcon_Shortcuts,
@@ -2185,9 +2191,9 @@ namespace XboxGamingBar
                     Item = CursorPivotItem,
                     Title = "CURSOR",
                     ShortName = "Cursor",
-                    Glyph = "\uE962",
+                    Glyph = "\uE8B0",
                     AccentBrush = cursorBrush,
-                    AccentColor = emeraldColor,
+                    AccentColor = cursorColor,
                     TabButton = NavTabButton_Cursor,
                     BadgeBorder = NavTabBorder_Cursor,
                     IconElement = NavTabIcon_Cursor,
@@ -2198,9 +2204,9 @@ namespace XboxGamingBar
                     Item = SystemPivotItem,
                     Title = "SYSTEM",
                     ShortName = "System",
-                    Glyph = "\uE770",
+                    Glyph = "\uE713",
                     AccentBrush = systemBrush,
-                    AccentColor = emeraldColor,
+                    AccentColor = systemColor,
                     TabButton = NavTabButton_System,
                     BadgeBorder = NavTabBorder_System,
                     IconElement = NavTabIcon_System,
@@ -2211,9 +2217,9 @@ namespace XboxGamingBar
                     Item = GpuConfigPivotItem,
                     Title = "GPU CONFIG",
                     ShortName = "GPU",
-                    Glyph = "\uE7F4",
+                    Glyph = "\uE950",
                     AccentBrush = gpuConfigBrush,
-                    AccentColor = emeraldColor,
+                    AccentColor = gpuConfigColor,
                     TabButton = NavTabButton_GpuConfig,
                     BadgeBorder = NavTabBorder_GpuConfig,
                     IconElement = NavTabIcon_GpuConfig,
@@ -2282,7 +2288,7 @@ namespace XboxGamingBar
         {
             if (tabInfos == null || MainPivot == null) return;
 
-            var mediumBrush = GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
+            var inactiveLabelBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 200, 200, 210)); // #C8C8D2
             var transparentBrush = new SolidColorBrush(Windows.UI.Colors.Transparent);
             var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
 
@@ -2308,13 +2314,13 @@ namespace XboxGamingBar
                 }
                 else
                 {
-                    // Inactive badge style: transparent pill, neutral muted icon and label to avoid visual clutter
+                    // Inactive badge style: transparent pill with harmonized colored icon and crisp silver-gray label
                     tab.BadgeBorder.BorderBrush = transparentBrush;
                     tab.BadgeBorder.BorderThickness = new Thickness(1.5);
                     tab.BadgeBorder.Background = transparentBrush;
-                    tab.IconElement.Foreground = mediumBrush;
-                    tab.IconElement.Opacity = 0.85;
-                    tab.LabelElement.Foreground = mediumBrush;
+                    tab.IconElement.Foreground = tab.AccentBrush;
+                    tab.IconElement.Opacity = 0.90;
+                    tab.LabelElement.Foreground = inactiveLabelBrush;
                     tab.LabelElement.FontWeight = Windows.UI.Text.FontWeights.SemiBold;
                 }
             }
