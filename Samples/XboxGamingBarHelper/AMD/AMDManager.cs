@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.AppService;
 using Windows.System;
@@ -48,7 +49,7 @@ namespace XboxGamingBarHelper.AMD
         private IADLXGPU adlxInternalGPU;
         private IADLXGPU adlxDedicatedGPU;
         private IADLXGPU adlxSecondDedicatedGPU;
-        private IADLX3DSettingsServices2 adlx3DSettingsServices;
+        private IADLX3DSettingsServices adlx3DSettingsServices;
         private IADLXPerformanceMonitoringServices adlxPerformanceMonitoringServices;
         private IADLXGPUMetrics adlxGPUMetrics;
         private bool isSupportGPUUsage;
@@ -477,12 +478,12 @@ namespace XboxGamingBarHelper.AMD
 
                 Logger.Info("Get AMD 3D Settings Services.");
                 var threeDSettingsServicesPointer = ADLX.new_threeDSettingsSerP_Ptr();
-                adlxSystemSevices.Get3DSettingsServices(threeDSettingsServicesPointer);
-                IntPtr threeDPtr = ADLXPINVOKE.threeDSettingsSerP_Ptr_value(SWIGTYPE_p_p_adlx__IADLX3DSettingsServices.getCPtr(threeDSettingsServicesPointer));
-                if (threeDPtr != IntPtr.Zero)
+                var threeDSettingsResult = adlxSystemSevices.Get3DSettingsServices(threeDSettingsServicesPointer);
+                adlx3DSettingsServices = threeDSettingsResult == ADLX_RESULT.ADLX_OK
+                    ? ADLX.threeDSettingsSerP_Ptr_value(threeDSettingsServicesPointer)
+                    : null;
+                if (adlx3DSettingsServices != null)
                 {
-                    adlx3DSettingsServices = new IADLX3DSettingsServices2(threeDPtr, false);
-
                     var batchTokens = new List<IDisposable>();
                     if (!Program.HasServedInitialSnapshot)
                     {
@@ -507,8 +508,10 @@ namespace XboxGamingBarHelper.AMD
                     {
                         Logger.Info("Get Radeon Super Resolution.");
                         var threeDRadeonSuperResolutionPointer = ADLX.new_threeDRadeonSuperResolutionP_Ptr();
-                        adlx3DSettingsServices.GetRadeonSuperResolution(threeDRadeonSuperResolutionPointer);
-                        var threeDRadeonSuperResolution = ADLX.threeDRadeonSuperResolutionP_Ptr_value(threeDRadeonSuperResolutionPointer);
+                        var rsrResult = adlx3DSettingsServices.GetRadeonSuperResolution(threeDRadeonSuperResolutionPointer);
+                        var threeDRadeonSuperResolution = rsrResult == ADLX_RESULT.ADLX_OK
+                            ? ADLX.threeDRadeonSuperResolutionP_Ptr_value(threeDRadeonSuperResolutionPointer)
+                            : null;
                         if (threeDRadeonSuperResolution != null)
                         {
                             amdRadeonSuperResolutionSetting = new AMDRadeonSuperResolutionSetting(threeDRadeonSuperResolution);
@@ -531,27 +534,72 @@ namespace XboxGamingBarHelper.AMD
                         }
 
                         Logger.Info("Get AMD Fluid Motion Frame.");
-                        var threeDFluidMotionFramePointer = ADLX.new_threeDAMDFluidMotionFramesP_Ptr();
-                        adlx3DSettingsServices.GetAMDFluidMotionFrames(threeDFluidMotionFramePointer);
-                        var threeDFluidMotionFrame = ADLX.threeDAMDFluidMotionFramesP_Ptr_value(threeDFluidMotionFramePointer);
-                        if (threeDFluidMotionFrame != null)
+                        IADLX3DSettingsServices1 adlx3DSettingsServices1 = null;
+                        IntPtr ppServices1 = Marshal.AllocHGlobal(IntPtr.Size);
+                        try
                         {
-                            amdFluidMotionFrameSetting = new AMDFluidMotionFrameSetting(threeDFluidMotionFrame);
-                            bool afmfSupported = amdFluidMotionFrameSetting.IsSupported();
-                            amdFluidMotionFrameSupported.SetValue(afmfSupported);
-                            if (afmfSupported)
+                            Marshal.WriteIntPtr(ppServices1, IntPtr.Zero);
+                            var qiResult = adlx3DSettingsServices.QueryInterface(
+                                IADLX3DSettingsServices1.IID(),
+                                new SWIGTYPE_p_p_void(ppServices1, false));
+                            if (qiResult == ADLX_RESULT.ADLX_OK)
                             {
-                                if (amdFluidMotionFrameEnabled.Value)
-                                    amdFluidMotionFrameSetting.SetEnabled(true);
-                                else
-                                    amdFluidMotionFrameEnabled.SetValue(amdFluidMotionFrameSetting.IsEnabled());
+                                IntPtr services1Ptr = Marshal.ReadIntPtr(ppServices1);
+                                if (services1Ptr != IntPtr.Zero)
+                                {
+                                    adlx3DSettingsServices1 = new IADLX3DSettingsServices1(services1Ptr, false);
+                                }
                             }
+                            else
+                            {
+                                Logger.Info($"IADLX3DSettingsServices1 not supported by installed AMD driver (QueryInterface returned {qiResult}). Skipping AMD Fluid Motion Frames.");
+                            }
+                        }
+                        finally
+                        {
+                            Marshal.FreeHGlobal(ppServices1);
+                        }
+
+                        if (adlx3DSettingsServices1 != null)
+                        {
+                            try
+                            {
+                                var threeDFluidMotionFramePointer = ADLX.new_threeDAMDFluidMotionFramesP_Ptr();
+                                var afmfResult = adlx3DSettingsServices1.GetAMDFluidMotionFrames(threeDFluidMotionFramePointer);
+                                var threeDFluidMotionFrame = afmfResult == ADLX_RESULT.ADLX_OK
+                                    ? ADLX.threeDAMDFluidMotionFramesP_Ptr_value(threeDFluidMotionFramePointer)
+                                    : null;
+                                if (threeDFluidMotionFrame != null)
+                                {
+                                    amdFluidMotionFrameSetting = new AMDFluidMotionFrameSetting(threeDFluidMotionFrame);
+                                    bool afmfSupported = amdFluidMotionFrameSetting.IsSupported();
+                                    amdFluidMotionFrameSupported.SetValue(afmfSupported);
+                                    if (afmfSupported)
+                                    {
+                                        if (amdFluidMotionFrameEnabled.Value)
+                                            amdFluidMotionFrameSetting.SetEnabled(true);
+                                        else
+                                            amdFluidMotionFrameEnabled.SetValue(amdFluidMotionFrameSetting.IsEnabled());
+                                    }
+                                }
+                            }
+                            finally
+                            {
+                                adlx3DSettingsServices1.Release();
+                                adlx3DSettingsServices1.Dispose();
+                            }
+                        }
+                        else
+                        {
+                            amdFluidMotionFrameSupported.SetValue(false);
                         }
 
                         Logger.Info("Get AMD Anti-Lag.");
                         var threeDAntiLagPointer = ADLX.new_threeDAntiLagP_Ptr();
-                        adlx3DSettingsServices.GetAntiLag(targetGpu, threeDAntiLagPointer);
-                        var threeDAntiLag = ADLX.threeDAntiLagP_Ptr_value(threeDAntiLagPointer);
+                        var antiLagResult = adlx3DSettingsServices.GetAntiLag(targetGpu, threeDAntiLagPointer);
+                        var threeDAntiLag = antiLagResult == ADLX_RESULT.ADLX_OK
+                            ? ADLX.threeDAntiLagP_Ptr_value(threeDAntiLagPointer)
+                            : null;
                         if (threeDAntiLag != null)
                         {
                             amdRadeonAntiLagSetting = new AMDRadeonAntiLagSetting(threeDAntiLag);
@@ -568,8 +616,10 @@ namespace XboxGamingBarHelper.AMD
 
                         Logger.Info("Get AMD Radeon Boost.");
                         var threeDRadeonBoostPointer = ADLX.new_threeDBoostP_Ptr();
-                        adlx3DSettingsServices.GetBoost(targetGpu, threeDRadeonBoostPointer);
-                        var threeDRadeonBoost = ADLX.threeDBoostP_Ptr_value(threeDRadeonBoostPointer);
+                        var boostResult = adlx3DSettingsServices.GetBoost(targetGpu, threeDRadeonBoostPointer);
+                        var threeDRadeonBoost = boostResult == ADLX_RESULT.ADLX_OK
+                            ? ADLX.threeDBoostP_Ptr_value(threeDRadeonBoostPointer)
+                            : null;
                         if (threeDRadeonBoost != null)
                         {
                             amdRadeonBoostSetting = new AMDRadeonBoostSetting(threeDRadeonBoost);
@@ -590,8 +640,10 @@ namespace XboxGamingBarHelper.AMD
 
                         Logger.Info("Get AMD Radeon Chill.");
                         var threeDRadeonChillPointer = ADLX.new_threeDChillP_Ptr();
-                        adlx3DSettingsServices.GetChill(targetGpu, threeDRadeonChillPointer);
-                        var threeDRadeonChill = ADLX.threeDChillP_Ptr_value(threeDRadeonChillPointer);
+                        var chillResult = adlx3DSettingsServices.GetChill(targetGpu, threeDRadeonChillPointer);
+                        var threeDRadeonChill = chillResult == ADLX_RESULT.ADLX_OK
+                            ? ADLX.threeDChillP_Ptr_value(threeDRadeonChillPointer)
+                            : null;
                         if (threeDRadeonChill != null)
                         {
                             amdRadeonChillSetting = new AMDRadeonChillSetting(threeDRadeonChill);
@@ -622,8 +674,10 @@ namespace XboxGamingBarHelper.AMD
                         amdRadeonChillEnabled.PropertyChanged += AmdRadeonChillEnabled;
 
                         var threeDSettingsChangedHandlingPointer = ADLX.new_threeDSettingsChangedHandlingP_Ptr();
-                        adlx3DSettingsServices.Get3DSettingsChangedHandling(threeDSettingsChangedHandlingPointer);
-                        var threeDSettingsChangedHandling = ADLX.threeDSettingsChangedHandlingP_Ptr_value(threeDSettingsChangedHandlingPointer);
+                        var handlingResult = adlx3DSettingsServices.Get3DSettingsChangedHandling(threeDSettingsChangedHandlingPointer);
+                        var threeDSettingsChangedHandling = handlingResult == ADLX_RESULT.ADLX_OK
+                            ? ADLX.threeDSettingsChangedHandlingP_Ptr_value(threeDSettingsChangedHandlingPointer)
+                            : null;
                         if (threeDSettingsChangedHandling != null)
                         {
                             amd3DSettingsChangedListener = new AMD3DSettingsChangedListener(this);

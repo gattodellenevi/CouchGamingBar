@@ -18,7 +18,7 @@ namespace XboxGamingBarHelper.AMD
         {
          
 
-            if (p3DSettingsChangedEvent.IsAntiLagChanged())
+            if (p3DSettingsChangedEvent.IsAntiLagChanged() && amdManager.AMDRadeonAntiLagSetting != null)
             {
                 var isEnabled = amdManager.AMDRadeonAntiLagSetting.IsEnabled();
                 if (amdManager.AMDRadeonAntiLagEnabled != isEnabled)
@@ -27,7 +27,7 @@ namespace XboxGamingBarHelper.AMD
                 }
             }
 
-            if (p3DSettingsChangedEvent.IsChillChanged())
+            if (p3DSettingsChangedEvent.IsChillChanged() && amdManager.AMDRadeonChillSetting != null)
             {
                 var isEnabled = amdManager.AMDRadeonChillSetting.IsEnabled();
                 if (amdManager.AMDRadeonChillEnabled != isEnabled)
@@ -36,7 +36,7 @@ namespace XboxGamingBarHelper.AMD
                 }
             }
 
-            if (p3DSettingsChangedEvent.IsRadeonSuperResolutionChanged())
+            if (p3DSettingsChangedEvent.IsRadeonSuperResolutionChanged() && amdManager.AMDRadeonSuperResolutionSetting != null)
             {
                 var isEnabled = amdManager.AMDRadeonSuperResolutionSetting.IsEnabled();
                 if (amdManager.AMDRadeonSuperResolutionEnabled != isEnabled)
@@ -45,7 +45,7 @@ namespace XboxGamingBarHelper.AMD
                 }
             }
 
-            if (p3DSettingsChangedEvent.IsBoostChanged())
+            if (p3DSettingsChangedEvent.IsBoostChanged() && amdManager.AMDRadeonBoostSetting != null)
             {
                 var isEnabled = amdManager.AMDRadeonBoostSetting.IsEnabled();
                 if (amdManager.AMDRadeonBoostEnabled != isEnabled)
@@ -54,10 +54,13 @@ namespace XboxGamingBarHelper.AMD
                 }
             }
 
-            var isAMDFluidMotionFramesEnabled = amdManager.AMDFluidMotionFrameSetting.IsEnabled();
-            if (amdManager.AMDFluidMotionFrameEnabled != isAMDFluidMotionFramesEnabled)
+            if (amdManager.AMDFluidMotionFrameSetting != null)
             {
-                amdManager.AMDFluidMotionFrameEnabled.SetValue(isAMDFluidMotionFramesEnabled);
+                var isAMDFluidMotionFramesEnabled = amdManager.AMDFluidMotionFrameSetting.IsEnabled();
+                if (amdManager.AMDFluidMotionFrameEnabled != isAMDFluidMotionFramesEnabled)
+                {
+                    amdManager.AMDFluidMotionFrameEnabled.SetValue(isAMDFluidMotionFramesEnabled);
+                }
             }
 
             return true;
