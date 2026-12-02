@@ -115,6 +115,13 @@ namespace XboxGamingBar
         private readonly CursorSizeProperty cursorSize;
         private readonly MouseScrollSpeedProperty mouseScrollSpeed;
         private readonly MouseEnhancePointerPrecisionProperty mouseEnhancePointerPrecision;
+        private readonly GamepadCursorEnabledProperty gamepadCursorEnabled;
+        private readonly GamepadCursorSpeedProperty gamepadCursorSpeed;
+        private readonly GamepadCursorAccelerationProperty gamepadCursorAcceleration;
+        private readonly GamepadCursorDeadzoneProperty gamepadCursorDeadzone;
+        private readonly GamepadCursorAutoOffInGameProperty gamepadCursorAutoOffInGame;
+        private readonly GamepadCursorChordToggleProperty gamepadCursorChordToggle;
+        private readonly GamepadCursorClickPresetProperty gamepadCursorClickPreset;
         private readonly ActiveGpuProperty activeGpu;
 
         public bool IsElevationMismatch => App.Connection != null &&
@@ -190,6 +197,13 @@ namespace XboxGamingBar
             cursorSize = new CursorSizeProperty(1, CursorSizeSlider, this);
             mouseScrollSpeed = new MouseScrollSpeedProperty(3, MouseScrollSpeedSlider, this);
             mouseEnhancePointerPrecision = new MouseEnhancePointerPrecisionProperty(EnhancePointerPrecisionToggle, this);
+            gamepadCursorEnabled = new GamepadCursorEnabledProperty(GamepadCursorEnabledToggle, this);
+            gamepadCursorSpeed = new GamepadCursorSpeedProperty(10, GamepadCursorSpeedSlider, this);
+            gamepadCursorAcceleration = new GamepadCursorAccelerationProperty(20, GamepadCursorAccelerationSlider, this);
+            gamepadCursorDeadzone = new GamepadCursorDeadzoneProperty(15, GamepadCursorDeadzoneSlider, this);
+            gamepadCursorAutoOffInGame = new GamepadCursorAutoOffInGameProperty(GamepadCursorAutoOffInGameToggle, this);
+            gamepadCursorChordToggle = new GamepadCursorChordToggleProperty(GamepadCursorChordToggleSwitch, this);
+            gamepadCursorClickPreset = new GamepadCursorClickPresetProperty(0);
             trackedGame = new TrackedGameProperty(new TrackedGame());
             onScreenDisplayProviderInstalled = new OnScreenDisplayProviderInstalledProperty(PerformanceOverlaySlider, this);
             isForeground = new IsForegroundProperty();
@@ -492,6 +506,13 @@ namespace XboxGamingBar
                 cursorSize,
                 mouseScrollSpeed,
                 mouseEnhancePointerPrecision,
+                gamepadCursorEnabled,
+                gamepadCursorSpeed,
+                gamepadCursorAcceleration,
+                gamepadCursorDeadzone,
+                gamepadCursorAutoOffInGame,
+                gamepadCursorChordToggle,
+                gamepadCursorClickPreset,
                 nvidiaVSyncMode,
                 nvidiaVSyncSupported
             );
@@ -526,6 +547,23 @@ namespace XboxGamingBar
             UpdateQuickDisplayInfo();
             UpdateQuickRTSSStatus();
             UpdateQuickHDRButtonUI(hdr != null && hdr.Value, hdrSupported != null && hdrSupported.Value);
+            UpdateQuickGamepadCursorButtonUI();
+            UpdateGamepadCursorPresetUI();
+            UpdateGamepadCursorBadges();
+            if (GamepadCursorAccelerationSlider != null)
+            {
+                GamepadCursorAccelerationSlider.ValueChanged += (s, e) => UpdateGamepadCursorBadges();
+            }
+            if (GamepadCursorDeadzoneSlider != null)
+            {
+                GamepadCursorDeadzoneSlider.ValueChanged += (s, e) => UpdateGamepadCursorBadges();
+            }
+            if (GamepadCursorEnabledToggle != null)
+            {
+                GamepadCursorEnabledToggle.Toggled += (s, e) => UpdateQuickGamepadCursorButtonUI();
+            }
+            gamepadCursorEnabled.PropertyChanged += (s, e) => UpdateQuickGamepadCursorButtonUI();
+            gamepadCursorClickPreset.PropertyChanged += (s, e) => UpdateGamepadCursorPresetUI();
             UpdateHeroGameUI();
             UpdateProfileSegmentedUI();
             UpdateHeroSubtitle();
@@ -1938,6 +1976,123 @@ namespace XboxGamingBar
             {
                 Logger.Warn("App.Connection is null when attempting to open Steam Overlay.");
                 await EnsureHelperConnectionOrLaunchAsync();
+            }
+        }
+
+        private async void QuickGamepadCursorButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (App.Connection == null)
+            {
+                Logger.Warn("App.Connection is null when toggling Gamepad Cursor Mode.");
+                await EnsureHelperConnectionOrLaunchAsync();
+                return;
+            }
+
+            bool newState = gamepadCursorEnabled != null ? !gamepadCursorEnabled.Value : true;
+            Logger.Info($"QuickGamepadCursorButton clicked: switching Gamepad Cursor Mode to {newState}.");
+            if (gamepadCursorEnabled != null)
+            {
+                gamepadCursorEnabled.SetValue(newState, DateTime.UtcNow.Ticks);
+            }
+            UpdateQuickGamepadCursorButtonUI();
+        }
+
+        private async void UpdateQuickGamepadCursorButtonUI()
+        {
+            if (Dispatcher != null && !Dispatcher.HasThreadAccess)
+            {
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => UpdateQuickGamepadCursorButtonUI());
+                return;
+            }
+
+            if (QuickGamepadCursorButton == null || QuickGamepadCursorSubtitleText == null || QuickGamepadCursorBadge == null || QuickGamepadCursorBadgeText == null)
+                return;
+
+            bool isActive = gamepadCursorEnabled != null && gamepadCursorEnabled.Value;
+            bool isBumperPreset = gamepadCursorClickPreset != null && gamepadCursorClickPreset.Value == 1;
+
+            QuickGamepadCursorSubtitleText.Text = isActive
+                ? (isBumperPreset ? "Active (RB/LB clicks)" : "Active (LS → Mouse)")
+                : "Disabled";
+            QuickGamepadCursorBadgeText.Text = isActive ? "ON" : "OFF";
+
+            ApplyQuickBadgeState(
+                QuickGamepadCursorIcon,
+                QuickGamepadCursorBadge,
+                QuickGamepadCursorBadgeText,
+                isActive ? QuickBadgeVisualState.Active : QuickBadgeVisualState.Inactive);
+        }
+
+        private void GamepadCursorPresetStandardButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (gamepadCursorClickPreset != null && gamepadCursorClickPreset.Value != 0)
+            {
+                gamepadCursorClickPreset.SetValue(0, DateTime.UtcNow.Ticks);
+            }
+            UpdateGamepadCursorPresetUI();
+            UpdateQuickGamepadCursorButtonUI();
+        }
+
+        private void GamepadCursorPresetBumperButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (gamepadCursorClickPreset != null && gamepadCursorClickPreset.Value != 1)
+            {
+                gamepadCursorClickPreset.SetValue(1, DateTime.UtcNow.Ticks);
+            }
+            UpdateGamepadCursorPresetUI();
+            UpdateQuickGamepadCursorButtonUI();
+        }
+
+        private async void UpdateGamepadCursorPresetUI()
+        {
+            if (Dispatcher != null && !Dispatcher.HasThreadAccess)
+            {
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => UpdateGamepadCursorPresetUI());
+                return;
+            }
+
+            bool isBumper = gamepadCursorClickPreset != null && gamepadCursorClickPreset.Value == 1;
+            var activeBrush = GetPerfResourceBrush("PerfGreenBrush", Windows.UI.Color.FromArgb(255, 16, 124, 65));
+            var transparentBrush = new SolidColorBrush(Windows.UI.Colors.Transparent);
+            var whiteBrush = new SolidColorBrush(Windows.UI.Colors.White);
+            var subtitleBrush = GetPerfResourceBrush("PerfSubtitleBrush", Windows.UI.Color.FromArgb(255, 160, 160, 170));
+
+            if (GamepadCursorPresetStandardButton != null)
+            {
+                GamepadCursorPresetStandardButton.Background = !isBumper ? activeBrush : transparentBrush;
+            }
+            if (GamepadCursorPresetStandardText != null)
+            {
+                GamepadCursorPresetStandardText.Foreground = !isBumper ? whiteBrush : subtitleBrush;
+                GamepadCursorPresetStandardText.FontWeight = !isBumper ? Windows.UI.Text.FontWeights.Bold : Windows.UI.Text.FontWeights.SemiBold;
+            }
+            if (GamepadCursorPresetBumperButton != null)
+            {
+                GamepadCursorPresetBumperButton.Background = isBumper ? activeBrush : transparentBrush;
+            }
+            if (GamepadCursorPresetBumperText != null)
+            {
+                GamepadCursorPresetBumperText.Foreground = isBumper ? whiteBrush : subtitleBrush;
+                GamepadCursorPresetBumperText.FontWeight = isBumper ? Windows.UI.Text.FontWeights.Bold : Windows.UI.Text.FontWeights.SemiBold;
+            }
+            if (GamepadCursorLegendText != null)
+            {
+                GamepadCursorLegendText.Text = isBumper
+                    ? "LS: Move • RS: Scroll • RB: Click • LB: Right Click • LT/RT: Slow/Fast • Y: Keyboard"
+                    : "LS: Move • RS: Scroll • A: Click • X: Right Click • B: Esc • LT/RT: Slow/Fast • Y: Keyboard";
+            }
+        }
+
+        private void UpdateGamepadCursorBadges()
+        {
+            if (GamepadCursorAccelerationBadgeText != null && GamepadCursorAccelerationSlider != null)
+            {
+                double exp = GamepadCursorAccelerationSlider.Value / 10.0;
+                GamepadCursorAccelerationBadgeText.Text = $"{exp:0.0}x";
+            }
+            if (GamepadCursorDeadzoneBadgeText != null && GamepadCursorDeadzoneSlider != null)
+            {
+                GamepadCursorDeadzoneBadgeText.Text = $"{(int)GamepadCursorDeadzoneSlider.Value}%";
             }
         }
 

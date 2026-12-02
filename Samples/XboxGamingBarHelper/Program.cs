@@ -14,6 +14,7 @@ using Windows.ApplicationModel.AppService;
 using System.Windows.Forms;
 using XboxGamingBarHelper.AMD;
 using XboxGamingBarHelper.Core;
+using XboxGamingBarHelper.Cursor;
 using XboxGamingBarHelper.Hardware;
 using XboxGamingBarHelper.Nvidia;
 using XboxGamingBarHelper.OnScreenDisplay;
@@ -41,6 +42,7 @@ namespace XboxGamingBarHelper
         private static NvidiaManager nvidiaManager;
         private static FramepacerManager framepacerManager;
         private static SettingsManager settingsManager;
+        private static GamepadCursorManager gamepadCursorManager;
         private static List<IManager> Managers;
         private static AppServiceConnectionStatus appServiceConnectionStatus = AppServiceConnectionStatus.AppServiceUnavailable;
         public static bool IsConnected => appServiceConnectionStatus == AppServiceConnectionStatus.Success;
@@ -157,6 +159,14 @@ namespace XboxGamingBarHelper
             Logger.Warn("Run: Application.Run() returned!");
             try
             {
+                gamepadCursorManager?.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Run: Failed to dispose GamepadCursorManager on exit.");
+            }
+            try
+            {
                 if (!mainLoopTask.IsCompleted)
                 {
                     Logger.Info("Run: Waiting for MainLoopAsync to observe state...");
@@ -212,12 +222,25 @@ namespace XboxGamingBarHelper
                 nvidiaManager = new NvidiaManager(connection);
                 Logger.Info("Initialize Framepacer Manager.");
                 framepacerManager = new FramepacerManager(connection);
+
+                Logger.Info("Initialize Gamepad Cursor Manager.");
+                gamepadCursorManager = new GamepadCursorManager(connection, profileManager.Store);
+                gamepadCursorManager.IsWidgetForeground = () => settingsManager != null && settingsManager.IsForeground.Value;
+                gamepadCursorManager.OnRequestVirtualKeyboard = () => Task.Run(() => VirtualKeyboardHelper.Toggle());
+                gamepadCursorManager.EnabledStateChanged += isEnabled => trayIconManager?.UpdateGamepadCursorState(isEnabled);
+                if (trayIconManager != null)
+                {
+                    trayIconManager.OnToggleGamepadCursor = () => gamepadCursorManager?.ToggleEnabled();
+                    trayIconManager.OnBeforeExit = () => gamepadCursorManager?.Dispose();
+                    trayIconManager.UpdateGamepadCursorState(gamepadCursorManager.Enabled.Value);
+                }
                 
                 Managers = new List<IManager>
                 {
                     hardwareManager,
                     rtssManager,
                     framepacerManager,
+                    gamepadCursorManager,
                     profileManager,
                     systemManager,
                     amdManager,
@@ -304,7 +327,14 @@ namespace XboxGamingBarHelper
                     systemManager.MouseScrollSpeed,
                     systemManager.CursorSize,
                     systemManager.TrayItems,
-                    systemManager.InvokeTrayItem);
+                    systemManager.InvokeTrayItem,
+                    gamepadCursorManager.Enabled,
+                    gamepadCursorManager.Speed,
+                    gamepadCursorManager.Acceleration,
+                    gamepadCursorManager.Deadzone,
+                    gamepadCursorManager.AutoOffInGame,
+                    gamepadCursorManager.ChordToggle,
+                    gamepadCursorManager.ClickPreset);
 
                 Logger.Info("Initialize callbacks.");
                 systemManager.RunningGame.PropertyChanged += RunningGame_PropertyChanged;
@@ -710,7 +740,10 @@ namespace XboxGamingBarHelper
 
         private static void RunningGame_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (systemManager.RunningGame.Value.IsValid())
+            bool isGameRunning = systemManager.RunningGame.Value.IsValid();
+            gamepadCursorManager?.OnRunningGameChanged(isGameRunning);
+
+            if (isGameRunning)
             {
                 profileManager.Store.SetActiveGame(systemManager.RunningGame.Value.GameId);
                 if (profileManager.Store.IsPerGameProfileActive)

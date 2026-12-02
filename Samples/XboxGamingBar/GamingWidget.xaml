@@ -1445,22 +1445,28 @@
                                         BorderBrush="{StaticResource PerfCardBorderBrush}"
                                         BorderThickness="1"
                                         XYFocusLeft="{x:Bind QuickVirtualKeyboardButton}"
-                                        Click="OpenGamepadCursorSettingsButton_Click">
+                                        Click="QuickGamepadCursorButton_Click">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
+                                        <Border x:Name="QuickGamepadCursorIconBorder" Grid.Column="0" Width="32" Height="32" CornerRadius="6" 
                                                 Background="{StaticResource PerfSegmentedBgBrush}" 
                                                 Margin="0,0,8,0" VerticalAlignment="Center">
-                                            <FontIcon Glyph="&#xE962;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
-                                                      Foreground="{StaticResource PerfGreenHighlightTextBrush}"/>
+                                            <FontIcon x:Name="QuickGamepadCursorIcon" Glyph="&#xE8B0;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                                      Foreground="{StaticResource PerfSubtitleBrush}"/>
                                         </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
                                             <TextBlock Text="Gamepad Cursor" FontWeight="SemiBold" FontSize="13" Foreground="#F4F4F6" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-                                            <TextBlock Text="Game Bar navigation" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock x:Name="QuickGamepadCursorSubtitleText" Text="Disabled" Style="{StaticResource SubtitleTextStyle}" FontSize="11" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                         </StackPanel>
+                                        <Border x:Name="QuickGamepadCursorBadge" Grid.Column="2" VerticalAlignment="Center"
+                                                Style="{StaticResource ValueBadgeStyle}" Padding="6,2,6,2"
+                                                Background="{StaticResource PerfGrayBadgeBgBrush}" BorderBrush="{StaticResource PerfGrayBadgeBorderBrush}">
+                                            <TextBlock x:Name="QuickGamepadCursorBadgeText" Text="OFF" Style="{StaticResource ValueBadgeTextStyle}" Foreground="{StaticResource PerfGrayBadgeTextBrush}"/>
+                                        </Border>
                                     </Grid>
                                 </Button>
 
@@ -2566,8 +2572,191 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" XYFocusKeyboardNavigation="Enabled">
                         <StackPanel Margin="0,2,0,16">
 
-                            <!-- SECTION: GAME BAR GAMEPAD CURSOR -->
-                            <TextBlock Text="GAME BAR GAMEPAD CURSOR" Style="{StaticResource SectionHeaderTextStyle}"/>
+                            <!-- SECTION: COUCH GAMEPAD CURSOR MODE -->
+                            <TextBlock Text="COUCH GAMEPAD CURSOR" Style="{StaticResource SectionHeaderTextStyle}"/>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <!-- Enable Gamepad Cursor Mode Toggle -->
+                                    <Grid Margin="0,2,0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock x:Name="GamepadCursorEnabledText" Text="Gamepad Cursor Mode" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
+                                                TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock x:Name="GamepadCursorLegendText" Text="LS: Move • RS: Scroll • A: Click • X: Right Click • LT/RT: Slow/Fast • Y: Keyboard" Style="{StaticResource SubtitleTextStyle}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="GamepadCursorEnabledToggle" Grid.Column="1"
+                                            VerticalAlignment="Center" HorizontalAlignment="Right"
+                                            OnContent="On" OffContent="Off"
+                                            IsEnabled="False"/>
+                                    </Grid>
+
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                    <!-- Stick Cursor Speed Slider -->
+                                    <Grid Margin="0,2,0,2">
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="GamepadCursorSpeedText" Text="Stick Cursor Speed" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
+                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                                <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
+                                                    <TextBlock Text="{Binding ElementName=GamepadCursorSpeedSlider, Path=Value}" 
+                                                               Style="{StaticResource ValueBadgeTextStyle}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="Maximum pointer velocity for left stick movement (1-20)" Style="{StaticResource SubtitleTextStyle}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Slider x:Name="GamepadCursorSpeedSlider"
+                                        Minimum="1" Maximum="20"
+                                        StepFrequency="1"
+                                        TickFrequency="1"
+                                        SnapsTo="StepValues"
+                                        TickPlacement="None"
+                                        Foreground="{StaticResource PerfGreenBrush}"
+                                        Margin="0,6,0,6"
+                                        IsEnabled="False"/>
+
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                    <!-- Response Curve / Acceleration Slider -->
+                                    <Grid Margin="0,2,0,2">
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="GamepadCursorAccelerationText" Text="Response Curve" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
+                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                                <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
+                                                    <TextBlock x:Name="GamepadCursorAccelerationBadgeText" Text="2.0x" 
+                                                               Style="{StaticResource ValueBadgeTextStyle}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="Higher values give finer aim at small tilts and faster travel at full tilt" Style="{StaticResource SubtitleTextStyle}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Slider x:Name="GamepadCursorAccelerationSlider"
+                                        Minimum="10" Maximum="30"
+                                        StepFrequency="1"
+                                        TickFrequency="5"
+                                        SnapsTo="StepValues"
+                                        TickPlacement="None"
+                                        Foreground="{StaticResource PerfGreenBrush}"
+                                        Margin="0,6,0,6"
+                                        IsEnabled="False"/>
+
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                    <!-- Stick Deadzone Slider -->
+                                    <Grid Margin="0,2,0,2">
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="GamepadCursorDeadzoneText" Text="Stick Deadzone" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
+                                                    TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                                <Border Style="{StaticResource ValueBadgeStyle}" Margin="8,0,0,0">
+                                                    <TextBlock x:Name="GamepadCursorDeadzoneBadgeText" Text="15%" 
+                                                               Style="{StaticResource ValueBadgeTextStyle}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="Circular inner deadzone to prevent analog stick drift" Style="{StaticResource SubtitleTextStyle}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Slider x:Name="GamepadCursorDeadzoneSlider"
+                                        Minimum="5" Maximum="35"
+                                        StepFrequency="1"
+                                        TickFrequency="5"
+                                        SnapsTo="StepValues"
+                                        TickPlacement="None"
+                                        Foreground="{StaticResource PerfGreenBrush}"
+                                        Margin="0,6,0,6"
+                                        IsEnabled="False"/>
+
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                    <!-- Click Layout Segmented Picker -->
+                                    <Grid Margin="0,2,0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock Text="Click Buttons" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
+                                                TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Use RB/LB to avoid A-button double input in UWP or Steam" Style="{StaticResource SubtitleTextStyle}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" VerticalAlignment="Center"
+                                                Background="{StaticResource PerfSegmentedBgBrush}" CornerRadius="8" Padding="3">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button x:Name="GamepadCursorPresetStandardButton" Grid.Column="0"
+                                                        Height="28" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="{StaticResource PerfGreenBrush}"
+                                                        BorderThickness="0"
+                                                        XYFocusRight="{x:Bind GamepadCursorPresetBumperButton}"
+                                                        Click="GamepadCursorPresetStandardButton_Click">
+                                                    <TextBlock x:Name="GamepadCursorPresetStandardText" Text="A / X" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                                </Button>
+                                                <Button x:Name="GamepadCursorPresetBumperButton" Grid.Column="1"
+                                                        Height="28" Padding="10,0,10,0" CornerRadius="6"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        XYFocusLeft="{x:Bind GamepadCursorPresetStandardButton}"
+                                                        Click="GamepadCursorPresetBumperButton_Click">
+                                                    <TextBlock x:Name="GamepadCursorPresetBumperText" Text="RB / LB" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PerfSubtitleBrush}"/>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                    <!-- Auto-Disable in Games Toggle -->
+                                    <Grid Margin="0,2,0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock x:Name="GamepadCursorAutoOffInGameText" Text="Auto-Disable in Games" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
+                                                TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Automatically turn off cursor mode when a game enters foreground" Style="{StaticResource SubtitleTextStyle}"/>
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="GamepadCursorAutoOffInGameToggle" Grid.Column="1"
+                                            VerticalAlignment="Center" HorizontalAlignment="Right"
+                                            OnContent="On" OffContent="Off"
+                                            IsEnabled="False"/>
+                                    </Grid>
+
+                                    <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
+
+                                    <!-- Controller Chord Toggle -->
+                                    <Grid Margin="0,2,0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock x:Name="GamepadCursorChordToggleText" Text="Quick Shortcut (View + Menu)" FontWeight="SemiBold" FontSize="15" Foreground="#F4F4F6"
+                                                TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                            <TextBlock Text="Hold View + Menu (400ms) anywhere to toggle cursor mode without Game Bar" Style="{StaticResource SubtitleTextStyle}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="GamepadCursorChordToggleSwitch" Grid.Column="1"
+                                            VerticalAlignment="Center" HorizontalAlignment="Right"
+                                            OnContent="On" OffContent="Off"
+                                            IsEnabled="False"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- SECTION: WINDOWS POINTER SETTINGS -->
+                            <TextBlock Text="WINDOWS POINTER SETTINGS" Style="{StaticResource SectionHeaderTextStyle}"/>
 
                             <Border Style="{StaticResource SettingsCardStyle}">
                                 <StackPanel>

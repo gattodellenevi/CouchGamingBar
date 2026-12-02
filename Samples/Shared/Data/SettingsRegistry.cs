@@ -54,6 +54,25 @@ namespace Shared.Data
         public static readonly ISettingDefinition<int> CursorSize = Register(
             new SettingDefinition<int>(Function.CursorSize, "CursorSize", SettingScope.GlobalOnly, 1, v => Math.Max(1, Math.Min(15, v))));
 
+        // Gamepad Cursor Mode Settings
+        public static readonly ISettingDefinition<int> GamepadCursorSpeed = Register(
+            new SettingDefinition<int>(Function.GamepadCursorSpeed, "GamepadCursorSpeed", SettingScope.GlobalOnly, 10, v => Math.Max(1, Math.Min(20, v))));
+
+        public static readonly ISettingDefinition<int> GamepadCursorAcceleration = Register(
+            new SettingDefinition<int>(Function.GamepadCursorAcceleration, "GamepadCursorAcceleration", SettingScope.GlobalOnly, 20, v => Math.Max(10, Math.Min(30, v))));
+
+        public static readonly ISettingDefinition<int> GamepadCursorDeadzone = Register(
+            new SettingDefinition<int>(Function.GamepadCursorDeadzone, "GamepadCursorDeadzone", SettingScope.GlobalOnly, 15, v => Math.Max(5, Math.Min(35, v))));
+
+        public static readonly ISettingDefinition<bool> GamepadCursorAutoOffInGame = Register(
+            new SettingDefinition<bool>(Function.GamepadCursorAutoOffInGame, "GamepadCursorAutoOffInGame", SettingScope.GlobalOnly, true));
+
+        public static readonly ISettingDefinition<bool> GamepadCursorChordToggle = Register(
+            new SettingDefinition<bool>(Function.GamepadCursorChordToggle, "GamepadCursorChordToggle", SettingScope.GlobalOnly, false));
+
+        public static readonly ISettingDefinition<int> GamepadCursorClickPreset = Register(
+            new SettingDefinition<int>(Function.GamepadCursorClickPreset, "GamepadCursorClickPreset", SettingScope.GlobalOnly, 0, v => v == 1 ? 1 : 0));
+
         public static ISettingDefinition<T> Register<T>(SettingDefinition<T> definition)
         {
             definitionsByFunction[definition.Function] = definition;

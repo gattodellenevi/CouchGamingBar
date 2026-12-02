@@ -76,6 +76,14 @@ namespace Shared.Enums
         StopFramepacer,
         BringFramepacerToFront,
 
+        GamepadCursorEnabled,
+        GamepadCursorSpeed,
+        GamepadCursorAcceleration,
+        GamepadCursorDeadzone,
+        GamepadCursorAutoOffInGame,
+        GamepadCursorChordToggle,
+        GamepadCursorClickPreset,
+
         AppExit = 100
     }
 }

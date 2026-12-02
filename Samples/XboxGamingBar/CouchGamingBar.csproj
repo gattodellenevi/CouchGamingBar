@@ -131,6 +131,7 @@
     <Compile Include="Data\CursorSizeProperty.cs" />
     <Compile Include="Data\MouseScrollSpeedProperty.cs" />
     <Compile Include="Data\MouseEnhancePointerPrecisionProperty.cs" />
+    <Compile Include="Data\GamepadCursorProperties.cs" />
     <Compile Include="Data\RefreshRateProperty.cs" />
     <Compile Include="Data\RefreshRatesProperty.cs" />
     <Compile Include="Data\HDRProperty.cs" />

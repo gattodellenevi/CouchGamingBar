@@ -11,10 +11,28 @@ namespace XboxGamingBarHelper.Windows
     {
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
+        private const uint INPUT_MOUSE = 0;
         private const uint INPUT_KEYBOARD = 1;
         private const uint KEYEVENTF_EXTENDEDKEY = 0x0001;
         private const uint KEYEVENTF_KEYUP = 0x0002;
         private const uint KEYEVENTF_SCANCODE = 0x0008;
+
+        private const uint MOUSEEVENTF_MOVE = 0x0001;
+        private const uint MOUSEEVENTF_LEFTDOWN = 0x0002;
+        private const uint MOUSEEVENTF_LEFTUP = 0x0004;
+        private const uint MOUSEEVENTF_RIGHTDOWN = 0x0008;
+        private const uint MOUSEEVENTF_RIGHTUP = 0x0010;
+        private const uint MOUSEEVENTF_MIDDLEDOWN = 0x0020;
+        private const uint MOUSEEVENTF_MIDDLEUP = 0x0040;
+        private const uint MOUSEEVENTF_WHEEL = 0x0800;
+        private const uint MOUSEEVENTF_HWHEEL = 0x01000;
+
+        public enum MouseButton
+        {
+            Left,
+            Right,
+            Middle
+        }
 
         private const ushort VK_SHIFT = 0x10;
         private const ushort VK_CONTROL = 0x11;
@@ -182,6 +200,84 @@ namespace XboxGamingBarHelper.Windows
                     Logger.Error(ex, "Failed to send Steam Overlay shortcut.");
                 }
             });
+        }
+
+        public static void SendMouseMove(int dx, int dy)
+        {
+            if (dx == 0 && dy == 0) return;
+
+            var inputs = new INPUT[1];
+            inputs[0].type = INPUT_MOUSE;
+            inputs[0].u.mi = new MOUSEINPUT
+            {
+                dx = dx,
+                dy = dy,
+                mouseData = 0,
+                dwFlags = MOUSEEVENTF_MOVE,
+                time = 0,
+                dwExtraInfo = IntPtr.Zero
+            };
+            SendInput(1, inputs, Marshal.SizeOf(typeof(INPUT)));
+        }
+
+        public static void SendMouseButton(MouseButton button, bool isDown)
+        {
+            uint flag;
+            switch (button)
+            {
+                case MouseButton.Left:
+                    flag = isDown ? MOUSEEVENTF_LEFTDOWN : MOUSEEVENTF_LEFTUP;
+                    break;
+                case MouseButton.Right:
+                    flag = isDown ? MOUSEEVENTF_RIGHTDOWN : MOUSEEVENTF_RIGHTUP;
+                    break;
+                case MouseButton.Middle:
+                    flag = isDown ? MOUSEEVENTF_MIDDLEDOWN : MOUSEEVENTF_MIDDLEUP;
+                    break;
+                default:
+                    return;
+            }
+
+            var inputs = new INPUT[1];
+            inputs[0].type = INPUT_MOUSE;
+            inputs[0].u.mi = new MOUSEINPUT
+            {
+                dx = 0,
+                dy = 0,
+                mouseData = 0,
+                dwFlags = flag,
+                time = 0,
+                dwExtraInfo = IntPtr.Zero
+            };
+            SendInput(1, inputs, Marshal.SizeOf(typeof(INPUT)));
+        }
+
+        public static void SendMouseWheel(int delta, bool horizontal = false)
+        {
+            if (delta == 0) return;
+
+            var inputs = new INPUT[1];
+            inputs[0].type = INPUT_MOUSE;
+            inputs[0].u.mi = new MOUSEINPUT
+            {
+                dx = 0,
+                dy = 0,
+                mouseData = unchecked((uint)delta),
+                dwFlags = horizontal ? MOUSEEVENTF_HWHEEL : MOUSEEVENTF_WHEEL,
+                time = 0,
+                dwExtraInfo = IntPtr.Zero
+            };
+            SendInput(1, inputs, Marshal.SizeOf(typeof(INPUT)));
+        }
+
+        public static void SendKeyTap(ushort vk)
+        {
+            var inputs = new INPUT[]
+            {
+                CreateKeyInput(vk, false),
+                CreateKeyInput(vk, true)
+            };
+            SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(INPUT)));
         }
 
         public static void SendKeyCombo(bool ctrl, bool alt, bool shift, bool win, int virtualKey)

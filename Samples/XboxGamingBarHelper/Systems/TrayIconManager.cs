@@ -18,7 +18,11 @@ namespace XboxGamingBarHelper.Systems
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
         private NotifyIcon notifyIcon;
         private ContextMenuStrip contextMenu;
+        private ToolStripMenuItem gamepadCursorMenuItem;
         private AppServiceConnection connection;
+
+        public Action OnToggleGamepadCursor { get; set; }
+        public Action OnBeforeExit { get; set; }
 
         public TrayIconManager(AppServiceConnection connection)
         {
@@ -40,6 +44,8 @@ namespace XboxGamingBarHelper.Systems
                 Font = new Font(contextMenu.Font, FontStyle.Bold)
             };
             contextMenu.Items.Add(openItem);
+            gamepadCursorMenuItem = new ToolStripMenuItem("Gamepad Cursor Mode", null, OnToggleGamepadCursorClicked);
+            contextMenu.Items.Add(gamepadCursorMenuItem);
             contextMenu.Items.Add(new ToolStripSeparator());
             contextMenu.Items.Add("Exit", null, OnExitClicked);
 
@@ -84,6 +90,51 @@ namespace XboxGamingBarHelper.Systems
             catch (Exception ex)
             {
                 Logger.Error(ex, "Failed to load tray icon image. Using default.");
+            }
+        }
+
+        private void OnToggleGamepadCursorClicked(object sender, EventArgs e)
+        {
+            try
+            {
+                OnToggleGamepadCursor?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Failed to toggle Gamepad Cursor Mode from tray icon.");
+            }
+        }
+
+        public void UpdateGamepadCursorState(bool isEnabled)
+        {
+            try
+            {
+                void ApplyState()
+                {
+                    if (gamepadCursorMenuItem != null)
+                    {
+                        gamepadCursorMenuItem.Checked = isEnabled;
+                    }
+                    if (notifyIcon != null)
+                    {
+                        notifyIcon.Text = isEnabled
+                            ? "CouchGamingBar Helper (Cursor ON)"
+                            : "CouchGamingBar Helper";
+                    }
+                }
+
+                if (contextMenu != null && contextMenu.InvokeRequired)
+                {
+                    contextMenu.BeginInvoke((Action)ApplyState);
+                }
+                else
+                {
+                    ApplyState();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Debug(ex, "Failed to update tray icon Gamepad Cursor state.");
             }
         }
 
@@ -182,6 +233,15 @@ namespace XboxGamingBarHelper.Systems
         private async void OnExitClicked(object sender, EventArgs e)
         {
             Logger.Info("Exit clicked from tray icon.");
+
+            try
+            {
+                OnBeforeExit?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Error in OnBeforeExit callback.");
+            }
             
             if (connection != null)
             {
