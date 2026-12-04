@@ -411,6 +411,7 @@ namespace XboxGamingBar
                 var ignore = Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
                 {
                     UpdateFPSLimiterElevationUI();
+                    UpdateGamepadCursorElevationUI();
                     UpdateOSDStatusUI();
                     UpdateQuickOSDButtonUI((int)PerformanceOverlaySlider.Value);
                     UpdateQuickFPSLimitButtonUI();
@@ -550,6 +551,7 @@ namespace XboxGamingBar
             UpdateQuickGamepadCursorButtonUI();
             UpdateGamepadCursorPresetUI();
             UpdateGamepadCursorBadges();
+            UpdateGamepadCursorElevationUI();
             if (GamepadCursorAccelerationSlider != null)
             {
                 GamepadCursorAccelerationSlider.ValueChanged += (s, e) => UpdateGamepadCursorBadges();
@@ -2096,6 +2098,21 @@ namespace XboxGamingBar
             }
         }
 
+        private async void UpdateGamepadCursorElevationUI()
+        {
+            if (Dispatcher != null && !Dispatcher.HasThreadAccess)
+            {
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => UpdateGamepadCursorElevationUI());
+                return;
+            }
+
+            if (GamepadCursorElevationWarningCard == null)
+                return;
+
+            bool showWarning = App.Connection != null && (helperElevation == null || !helperElevation.Value);
+            GamepadCursorElevationWarningCard.Visibility = showWarning ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         private void QuickHDRToggleButton_Click(object sender, RoutedEventArgs e)
         {
             if (hdrSupported == null || !hdrSupported.Value) return;
@@ -2218,7 +2235,7 @@ namespace XboxGamingBar
             if (onScreenDisplayProviderInstalled != null) onScreenDisplayProviderInstalled.PropertyChanged += (s, e) => { ViewModel.Settings.IsOsdProviderInstalled = onScreenDisplayProviderInstalled.Value; };
             if (dualGpuSupport != null) dualGpuSupport.PropertyChanged += (s, e) => { ViewModel.Settings.IsDualGpuSupported = !string.IsNullOrEmpty(dualGpuSupport.Value); };
             if (gpuTarget != null) gpuTarget.PropertyChanged += (s, e) => { ViewModel.Settings.GpuTarget = gpuTarget.Value; };
-            if (helperElevation != null) helperElevation.PropertyChanged += (s, e) => { ViewModel.Settings.IsHelperElevated = helperElevation.Value; UpdateFPSLimiterElevationUI(); UpdateOSDStatusUI(); UpdateQuickFPSLimitButtonUI(); UpdateQuickRTSSStatus(); };
+            if (helperElevation != null) helperElevation.PropertyChanged += (s, e) => { ViewModel.Settings.IsHelperElevated = helperElevation.Value; UpdateFPSLimiterElevationUI(); UpdateGamepadCursorElevationUI(); UpdateOSDStatusUI(); UpdateQuickFPSLimitButtonUI(); UpdateQuickRTSSStatus(); };
             if (rtssElevation != null) rtssElevation.PropertyChanged += (s, e) => { ViewModel.Performance.EvaluateElevationStatus(App.Connection != null, rtssElevation.Value, helperElevation != null && helperElevation.Value); UpdateFPSLimiterElevationUI(); UpdateOSDStatusUI(); UpdateQuickFPSLimitButtonUI(); UpdateQuickOSDButtonUI((int)PerformanceOverlaySlider.Value); UpdateQuickRTSSStatus(); };
             if (gameInputStatus != null) gameInputStatus.PropertyChanged += (s, e) => {
                 ViewModel.Settings.GameInputStatus = gameInputStatus.Value;
@@ -3177,6 +3194,7 @@ namespace XboxGamingBar
 
                 await properties.Sync();
                 UpdateFPSLimiterElevationUI();
+                UpdateGamepadCursorElevationUI();
                 UpdateOSDStatusUI();
                 _ = FetchTrayItemsAsync();
             }
@@ -3619,18 +3637,16 @@ namespace XboxGamingBar
 
                 if (RTSSOfflineBanner != null)
                 {
-                    RTSSOfflineBanner.Visibility = isConnected ? Visibility.Visible : Visibility.Collapsed;
-                    if (rtssStatus == -1)
+                    if (isConnected && rtssStatus != -1)
                     {
-                        if (RTSSOfflineBannerTitleText != null) RTSSOfflineBannerTitleText.Text = "RTSS Not Installed";
-                        if (RTSSOfflineBannerDescText != null) RTSSOfflineBannerDescText.Text = "RivaTuner Statistics Server was not detected on this system. Install RTSS to enable the OSD overlay and frame limiter.";
-                        if (RTSSOfflineStartButton != null) RTSSOfflineStartButton.Visibility = Visibility.Collapsed;
-                    }
-                    else
-                    {
+                        RTSSOfflineBanner.Visibility = Visibility.Visible;
                         if (RTSSOfflineBannerTitleText != null) RTSSOfflineBannerTitleText.Text = "RTSS is Not Running";
                         if (RTSSOfflineBannerDescText != null) RTSSOfflineBannerDescText.Text = "Both Performance Overlay (OSD) and RTSS Frame Limiting are unavailable until RTSS is started.";
                         if (RTSSOfflineStartButton != null) RTSSOfflineStartButton.Visibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        RTSSOfflineBanner.Visibility = Visibility.Collapsed;
                     }
                 }
             }

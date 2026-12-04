@@ -1994,7 +1994,7 @@
                                             </Button>
                                         </Grid>
 
-                                        <!-- RTSS Offline / Not Installed Banner -->
+                                        <!-- RTSS Offline Banner (shown when installed but not running) -->
                                         <Border x:Name="RTSSOfflineBanner"
                                                 Background="{StaticResource PerfAmberBgBrush}"
                                                 BorderBrush="{StaticResource PerfAmberBorderBrush}"
@@ -2593,6 +2593,38 @@
                                             OnContent="On" OffContent="Off"
                                             IsEnabled="False"/>
                                     </Grid>
+
+                                    <!-- Inline Elevation Warning Banner (shown when Helper is in standard mode) -->
+                                    <Border x:Name="GamepadCursorElevationWarningCard"
+                                            Background="{StaticResource PerfAmberBgBrush}"
+                                            BorderBrush="{StaticResource PerfAmberBorderBrush}"
+                                            BorderThickness="1" CornerRadius="6"
+                                            Padding="12,10,12,10" Margin="0,10,0,2"
+                                            Visibility="Collapsed">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
+                                                <FontIcon Glyph="&#xE7BA;" FontSize="13" Foreground="{StaticResource PerfAmberTextBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="Standard Permissions Mode" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource PerfAmberTextBrush}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+
+                                            <TextBlock Text="Helper is running without Administrator privileges. The cursor may pause over Task Manager, elevated apps, and some taskbar or tray menus."
+                                                       FontSize="11.5" Foreground="#D4D4D8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                                            <Button x:Name="GamepadCursorRestartElevatedButton"
+                                                    HorizontalAlignment="Stretch"
+                                                    Padding="10,7,10,7"
+                                                    CornerRadius="6"
+                                                    Background="{StaticResource PerfSecondaryBtnBgBrush}"
+                                                    BorderBrush="{StaticResource PerfSecondaryBtnBorderBrush}"
+                                                    BorderThickness="1"
+                                                    Click="RestartElevatedButton_Click">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                                    <FontIcon Glyph="&#xE7EF;" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource PerfGreenBrush}"/>
+                                                    <TextBlock Text="Restart Helper as Administrator" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource PerfSecondaryBtnTextBrush}" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                    </Border>
 
                                     <Border Height="1" Background="{StaticResource PerfDividerBrush}" Margin="0,10,0,10"/>
 
