@@ -8,10 +8,10 @@ description: Automated UI testing and visual verification workflow for CouchGami
 `CouchGamingBar` supports launching `GamingWidget.xaml` as a regular standalone UWP window via the `couchgamingbar:` protocol (`App.xaml.cs -> LaunchStandaloneApp()`), allowing full Windows UI Automation (UIA3) testing and screenshot capture without fighting the Xbox Game Bar overlay (`GameBar.exe`).
 
 ## Test Project & Runner
-* **Test project**: `Samples/CouchGamingBar.UITests/CouchGamingBar.UITests.csproj` (`FlaUI.UIA3` + `Nefarius.ViGEm.Client` + `xUnit`, `net8.0-windows`)
-* **Core UI & visual tests**: `Samples/CouchGamingBar.UITests/GamingWidgetUiTests.cs`
-* **Virtual Xbox 360 gamepad tests**: `Samples/CouchGamingBar.UITests/GamepadNavigationTests.cs` (uses `VirtualXbox360Gamepad.cs` via ViGEmBus — plugs in only during the test class and disconnects immediately on dispose)
-* **Runner script**: `Samples/Run-UITests.ps1`
+* **Test project**: `tests/CouchGamingBar.UITests/CouchGamingBar.UITests.csproj` (`FlaUI.UIA3` + `Nefarius.ViGEm.Client` + `xUnit`, `net8.0-windows`)
+* **Core UI & visual tests**: `tests/CouchGamingBar.UITests/GamingWidgetUiTests.cs`
+* **Virtual Xbox 360 gamepad tests**: `tests/CouchGamingBar.UITests/GamepadNavigationTests.cs` (uses `VirtualXbox360Gamepad.cs` via ViGEmBus — plugs in only during the test class and disconnects immediately on dispose)
+* **Runner script**: `scripts/Run-UITests.ps1`
 * **Screenshots & UIA tree dumps**: Written to `TestResults/UI/` (gitignored).
 
 ## Standard Verification Loop
@@ -19,22 +19,22 @@ description: Automated UI testing and visual verification workflow for CouchGami
 Follow this loop whenever modifying `GamingWidget.xaml`, `GamingWidget.xaml.cs`, or widget styling/navigation:
 
 1. **Build the UI & test projects** (can run inside the sandbox):
-   * Build `Samples/CouchGamingBar.UITests/CouchGamingBar.UITests.csproj` with `dotnet build`.
-   * If XAML or UWP code changed, build the UWP package layout with MSBuild (`Samples/Run-UITests.ps1 -Build` or `msbuild Samples\CouchGamingBar.sln /t:CouchGamingBarPackage /p:Configuration=Debug /p:Platform=x64`).
+   * Build `tests/CouchGamingBar.UITests/CouchGamingBar.UITests.csproj` with `dotnet build`.
+   * If XAML or UWP code changed, build the UWP package layout with MSBuild (`scripts/Run-UITests.ps1 -Build` or `msbuild CouchGamingBar.sln /t:CouchGamingBarPackage /p:Configuration=Debug /p:Platform=x64`).
 
 2. **Deploy loose layout & execute UI tests** (requires interactive desktop access, so run outside the sandbox when needed):
    * After UWP code/XAML changes:
      ```powershell
-     .\Samples\Run-UITests.ps1 -Register
+     .\scripts\Run-UITests.ps1 -Register
      ```
    * When testing the already-installed/registered build (no UWP rebuild needed):
      ```powershell
-     .\Samples\Run-UITests.ps1
+     .\scripts\Run-UITests.ps1
      ```
    * Targeted test runs:
      ```powershell
-     .\Samples\Run-UITests.ps1 -Filter "AllVisibleTabs"
-     .\Samples\Run-UITests.ps1 -Filter "Category=Gamepad"
+     .\scripts\Run-UITests.ps1 -Filter "AllVisibleTabs"
+     .\scripts\Run-UITests.ps1 -Filter "Category=Gamepad"
      ```
 
 3. **Visually inspect captured screenshots**:
@@ -47,8 +47,8 @@ Follow this loop whenever modifying `GamingWidget.xaml`, `GamingWidget.xaml.cs`,
    * Optionally inspect `TestResults/UI/ui-tree-QuickAccess.txt` to check element `AutomationId`s and bounding rectangles.
 
 ## Troubleshooting
-* **UIA sees 0 desktop windows**: Windows UI Automation (`FlaUI.UIA3`) requires an unlocked, interactive desktop session (`WinSta0\Default`). If a headless/isolated CLI runner reports 0 desktop windows, run `.\Samples\Run-UITests.ps1` directly in a normal Windows Terminal / PowerShell on your desktop, then ask Antigravity to inspect the resulting PNGs and UIA tree dump in `TestResults/UI/`.
-* **Window fails to open**: Verify `Zanchisoft.CouchGamingBar` is registered (`Get-AppxPackage *CouchGamingBar*`) or run `.\Samples\Run-UITests.ps1 -Build -Register`.
+* **UIA sees 0 desktop windows**: Windows UI Automation (`FlaUI.UIA3`) requires an unlocked, interactive desktop session (`WinSta0\Default`). If a headless/isolated CLI runner reports 0 desktop windows, run `.\scripts\Run-UITests.ps1` directly in a normal Windows Terminal / PowerShell on your desktop, then ask Antigravity to inspect the resulting PNGs and UIA tree dump in `TestResults/UI/`.
+* **Window fails to open**: Verify `Zanchisoft.CouchGamingBar` is registered (`Get-AppxPackage *CouchGamingBar*`) or run `.\scripts\Run-UITests.ps1 -Build -Register`.
 * **Keeping the window open**: Pass `-KeepOpen` (or set `COUCHGAMINGBAR_UITEST_KEEP_OPEN=1`) when debugging interactively.
 
 ## Writing & Extending UI Tests

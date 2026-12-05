@@ -33,7 +33,7 @@
 * CPU power management in CouchGamingBar now relies strictly on native Windows Power Scheme APIs (CPU Boost, Energy Performance Preference / EPP, and CPU Max Clock limits).
 
 ## Package Installation & Streamlined Sideloading
-* **Post-Packaging Target**: `CouchGamingBarPackage.wapproj` invokes `Samples/Create-ReleasePackage.ps1` after `_CreateTestLayout` during MSIX packaging.
+* **Post-Packaging Target**: `CouchGamingBarPackage.wapproj` invokes `scripts/Create-ReleasePackage.ps1` after `_CreateTestLayout` during MSIX packaging.
 * **Streamlined Zero-Prompt Installer & Clean Release Layout**:
   * `Create-ReleasePackage.ps1` removes legacy/confusing Visual Studio developer scripts (`Add-AppDevPackage.ps1`, `Add-AppDevPackage.resources/`, `*.appxsym`) and organizes the release:
     * **Root Folder**: Contains only `Install.cmd` and `README.txt`.

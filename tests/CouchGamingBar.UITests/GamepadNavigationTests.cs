@@ -6,7 +6,7 @@ namespace CouchGamingBar.UITests;
 
 /// <summary>
 /// End-to-end gamepad UI navigation tests driven by a ViGEmBus virtual Xbox 360 controller.
-/// Run just these tests with: <c>.\Samples\Run-UITests.ps1 -Filter "Category=Gamepad"</c>
+/// Run just these tests with: <c>.\scripts\Run-UITests.ps1 -Filter "Category=Gamepad"</c>
 /// </summary>
 [Collection("WidgetUI")]
 [Trait("Category", "Gamepad")]

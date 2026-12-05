@@ -4,15 +4,15 @@
     against Couch Gaming Bar in standalone UWP window mode (couchgamingbar:).
 
 .EXAMPLE
-    .\Samples\Run-UITests.ps1
+    .\scripts\Run-UITests.ps1
     Runs the UI tests against the currently installed/registered Couch Gaming Bar package.
 
 .EXAMPLE
-    .\Samples\Run-UITests.ps1 -Build -Register
+    .\scripts\Run-UITests.ps1 -Build -Register
     Builds Debug|x64 via MSBuild, registers the loose AppX layout, and runs the UI tests.
 
 .EXAMPLE
-    .\Samples\Run-UITests.ps1 -Filter "AllVisibleTabs" -KeepOpen
+    .\scripts\Run-UITests.ps1 -Filter "AllVisibleTabs" -KeepOpen
     Runs only the screenshot-capturing tab test and leaves the app window open.
 #>
 [CmdletBinding()]
@@ -32,9 +32,9 @@ $ErrorActionPreference = "Stop"
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$solutionPath = Join-Path $PSScriptRoot "CouchGamingBar.sln"
-$testProjectPath = Join-Path $PSScriptRoot "CouchGamingBar.UITests\CouchGamingBar.UITests.csproj"
-$appxManifestPath = Join-Path $PSScriptRoot "CouchGamingBarPackage\bin\$Platform\$Configuration\AppX\AppxManifest.xml"
+$solutionPath = Join-Path $repoRoot "CouchGamingBar.sln"
+$testProjectPath = Join-Path $repoRoot "tests\CouchGamingBar.UITests\CouchGamingBar.UITests.csproj"
+$appxManifestPath = Join-Path $repoRoot "src\CouchGamingBarPackage\bin\$Platform\$Configuration\AppX\AppxManifest.xml"
 
 if ([string]::IsNullOrWhiteSpace($ScreenshotDir)) {
     $ScreenshotDir = Join-Path $repoRoot "TestResults\UI"

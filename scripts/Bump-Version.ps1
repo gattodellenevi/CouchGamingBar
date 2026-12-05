@@ -15,8 +15,8 @@
     The new version number (e.g. "1.1.0" or "1.1.0.0").
 
 .EXAMPLE
-    .\Bump-Version.ps1 -NewVersion "1.1.0.0"
-    .\Bump-Version.ps1 "1.2.0"
+    .\scripts\Bump-Version.ps1 -NewVersion "1.1.0.0"
+    .\scripts\Bump-Version.ps1 "1.2.0"
 #>
 
 [CmdletBinding()]
@@ -50,39 +50,40 @@ Write-Host "--------------------------------------------------"
 
 $ScriptRoot = $PSScriptRoot
 if (-not $ScriptRoot) { $ScriptRoot = Get-Location }
+$RepoRoot = (Resolve-Path (Join-Path $ScriptRoot "..")).Path
 
 # Define target files relative to repository root
 $targets = @(
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarPackage\Package.appxmanifest"
+        Path = Join-Path $RepoRoot "src\CouchGamingBarPackage\Package.appxmanifest"
         Type = "AppxManifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarPackage\Package.Store.appxmanifest"
+        Path = Join-Path $RepoRoot "src\CouchGamingBarPackage\Package.Store.appxmanifest"
         Type = "AppxManifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBar\Package.appxmanifest"
+        Path = Join-Path $RepoRoot "src\CouchGamingBar\Package.appxmanifest"
         Type = "AppxManifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarHelper\CouchGamingBarHelper.csproj"
+        Path = Join-Path $RepoRoot "src\CouchGamingBarHelper\CouchGamingBarHelper.csproj"
         Type = "Csproj"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBar\Properties\AssemblyInfo.cs"
+        Path = Join-Path $RepoRoot "src\CouchGamingBar\Properties\AssemblyInfo.cs"
         Type = "AssemblyInfo"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarHelper\app.manifest"
+        Path = Join-Path $RepoRoot "src\CouchGamingBarHelper\app.manifest"
         Type = "Win32Manifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarHelper\app.Store.manifest"
+        Path = Join-Path $RepoRoot "src\CouchGamingBarHelper\app.Store.manifest"
         Type = "Win32Manifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\CouchGamingBar\app.manifest"
+        Path = Join-Path $RepoRoot "src\CouchGamingBar\app.manifest"
         Type = "Win32Manifest"
     }
 )

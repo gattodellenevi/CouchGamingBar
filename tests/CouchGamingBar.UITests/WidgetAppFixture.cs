@@ -146,12 +146,12 @@ public sealed class WidgetAppFixture : IDisposable
             return Path.GetFullPath(envDir);
         }
 
-        // Walk up from bin/<Config>/<TFM> to repository root (where .git or Samples exists).
+        // Walk up from bin/<Config>/<TFM> to repository root (where .git or CouchGamingBar.sln exists).
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
             if (Directory.Exists(Path.Combine(dir.FullName, ".git")) ||
-                Directory.Exists(Path.Combine(dir.FullName, "Samples")))
+                File.Exists(Path.Combine(dir.FullName, "CouchGamingBar.sln")))
             {
                 return Path.Combine(dir.FullName, "TestResults", "UI");
             }
@@ -199,7 +199,7 @@ public sealed class WidgetAppFixture : IDisposable
 
             throw new InvalidOperationException(
                 $"Could not find standalone UWP window '{WindowTitle}' among {topLevelCount} desktop windows after launching '{ProtocolUri}'. " +
-                "Make sure CouchGamingBarPackage is installed/registered (run Samples\\Run-UITests.ps1 -Register).");
+                "Make sure CouchGamingBarPackage is installed/registered (run scripts\\Run-UITests.ps1 -Register).");
         }
 
         return result.Result;
