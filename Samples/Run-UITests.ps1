@@ -34,7 +34,7 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $solutionPath = Join-Path $PSScriptRoot "CouchGamingBar.sln"
 $testProjectPath = Join-Path $PSScriptRoot "CouchGamingBar.UITests\CouchGamingBar.UITests.csproj"
-$appxManifestPath = Join-Path $PSScriptRoot "XboxGamingBarPackage\bin\$Platform\$Configuration\AppX\AppxManifest.xml"
+$appxManifestPath = Join-Path $PSScriptRoot "CouchGamingBarPackage\bin\$Platform\$Configuration\AppX\AppxManifest.xml"
 
 if ([string]::IsNullOrWhiteSpace($ScreenshotDir)) {
     $ScreenshotDir = Join-Path $repoRoot "TestResults\UI"

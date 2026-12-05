@@ -1,0 +1,24 @@
+﻿using Shared.Enums;
+using CouchGamingBarHelper.Core;
+using CouchGamingBarHelper.Windows;
+
+namespace CouchGamingBarHelper.Systems
+{
+    internal class RefreshRateProperty : HelperProperty<int, SystemManager>
+    {
+        public RefreshRateProperty(int inValue, SystemManager inManager) : base(inValue, null, Function.RefreshRate, inManager)
+        {
+        }
+
+        protected override void NotifyPropertyChanged(string propertyName = "")
+        {
+            base.NotifyPropertyChanged(propertyName);
+
+            var currentRate = User32.GetCurrentRefreshRate();
+            if (currentRate != Value)
+            {
+                User32.SetRefreshRate(Value);
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+﻿using System.Collections.Generic;
+using System.Drawing;
+using CouchGamingBarHelper.Hardware;
+
+namespace CouchGamingBarHelper.RTSS.OSDItems
+{
+    internal class OSDItemMemory : OSDItem
+    {
+        private HardwareSensor memoryUsageSensor;
+        private HardwareSensor memoryUsedSensor;
+
+        public OSDItemMemory(HardwareSensor memoryUsageSensor, HardwareSensor memoryUsedSensor) : base("RAM", Color.HotPink)
+        {
+            this.memoryUsageSensor = memoryUsageSensor;
+            this.memoryUsedSensor = memoryUsedSensor;
+        }
+
+        protected override List<OSDItemValue> GetValues(int osdLevel)
+        {
+            var osdItems = base.GetValues(osdLevel);
+
+            if (osdLevel >= 2)
+            {
+                osdItems.Add(new OSDItemValue(memoryUsageSensor.Value, "%"));
+            }
+
+            if (osdLevel >= 3)
+            {
+                osdItems.Add(new OSDItemValue(memoryUsedSensor.Value, "GB", string.Empty, false));
+            }
+
+            return osdItems;
+        }
+    }
+}

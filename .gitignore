@@ -330,7 +330,7 @@ ASALocalRun/
 .mfractor/
 Samples/DisplayEvents
 Samples/DisplayInfo
-/Samples/XboxGamingBar/CouchGameBar_TemporaryKey.cer
+/Samples/CouchGamingBar/CouchGamingBar_TemporaryKey.cer
 /Output/CouchGameBarSetup-1.0.1.exe
 .vscode/launch.json
 .vscode/tasks.json

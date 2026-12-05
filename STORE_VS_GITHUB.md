@@ -10,12 +10,12 @@ While both editions share the same core controller-first overlay interface and X
 
 | Feature / Aspect | GitHub Release (`Release`) | Microsoft Store (`Store`) |
 | :--- | :--- | :--- |
-| **Hardware Telemetry Provider** | **`LibreHardwareMonitorLib` (v0.9.6)**<br>via [`LibreHardwareProvider.cs`](Samples/XboxGamingBarHelper/Hardware/LibreHardwareProvider.cs) | **Windows Performance Counters & Native APIs**<br>via [`WindowsHardwareProvider.cs`](Samples/XboxGamingBarHelper/Hardware/WindowsHardwareProvider.cs) |
+| **Hardware Telemetry Provider** | **`LibreHardwareMonitorLib` (v0.9.6)**<br>via [`LibreHardwareProvider.cs`](Samples/CouchGamingBarHelper/Hardware/LibreHardwareProvider.cs) | **Windows Performance Counters & Native APIs**<br>via [`WindowsHardwareProvider.cs`](Samples/CouchGamingBarHelper/Hardware/WindowsHardwareProvider.cs) |
 | **CPU Temperature & Wattage** | **Supported**<br>Full package temperatures and wattage monitoring | **Unsupported / Hidden**<br>Native Windows APIs cannot query ring-0 temperature or power sensors without kernel drivers |
 | **Active Provider Badge (UI)** | Green badge: **`LIBREHARDWARE 0.9.6`** | Blue badge: **`WINDOWS API`** (*Store sandbox mode*) |
 | **Companion App Auto-Launch** | **Automatic**<br>Automatically launches RTSS and AMD Software via `Process.Start` if not running | **Manual**<br>External process launching is bypassed; RTSS or AMD Software must be opened manually |
-| **UAC Execution Level** | [`highestAvailable`](Samples/XboxGamingBarHelper/app.manifest) | [`asInvoker`](Samples/XboxGamingBarHelper/app.Store.manifest) |
-| **AppX / MSIX Capabilities** | Declares [`allowElevation`](Samples/XboxGamingBarPackage/Package.appxmanifest) capability | `allowElevation` omitted to comply with Store policies |
+| **UAC Execution Level** | [`highestAvailable`](Samples/CouchGamingBarHelper/app.manifest) | [`asInvoker`](Samples/CouchGamingBarHelper/app.Store.manifest) |
+| **AppX / MSIX Capabilities** | Declares [`allowElevation`](Samples/CouchGamingBarPackage/Package.appxmanifest) capability | `allowElevation` omitted to comply with Store policies |
 | **Installation Method** | Sideloaded package (`.msixbundle` / `.appxbundle`) via automated script (`Install.cmd`) | 1-Click install directly from Microsoft Store |
 | **Security Certificate** | Requires one-time import of self-signed `.cer` certificate into `Trusted People` / `Root` | Pre-trusted automatically via Microsoft Store signing |
 | **Autostart Setup** | Automated via Task Scheduler ([`Register-AutostartTask.ps1`](Samples/Register-AutostartTask.ps1)) with highest runlevel | Standard logon registration or manual Task Scheduler setup |

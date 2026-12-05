@@ -67,7 +67,7 @@ CouchGamingBar is available both on the Microsoft Store and as a sideloaded GitH
   - Download the release zip file
   - Right click on the Install.cmd and select "Run as Administrator"
 
-Xbox Gaming Bar is 100% free and open source. It's built upon C#.
+Couch Gaming Bar is 100% free and open source. It's built upon C#.
 Libraries used:
 - **[LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)** for performance statistics overlay.
 

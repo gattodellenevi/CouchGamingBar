@@ -1,0 +1,72 @@
+using Shared.Data;
+using Shared.Enums;
+using CouchGamingBarHelper.Core;
+
+namespace CouchGamingBarHelper.Profile
+{
+    internal class GameProfileProperty : HelperProperty<GameProfile, ProfileManager>
+    {
+        public GameProfileProperty(GameProfile inValue, ProfileManager inManager) : base(inValue, null, Function.None, inManager)
+        {
+        }
+
+
+        public int FPSLimit
+        {
+            get { return value.FPSLimit; }
+            set
+            {
+                if (this.value.FPSLimit != value)
+                {
+                    this.value.FPSLimit = value;
+                }
+            }
+        }
+
+        public int FPSLimitMode
+        {
+            get { return value.FPSLimitMode; }
+            set
+            {
+                if (this.value.FPSLimitMode != value)
+                {
+                    this.value.FPSLimitMode = value;
+                }
+            }
+        }
+
+        public bool JudderFreeFPS
+        {
+            get { return value.JudderFreeFPS; }
+            set
+            {
+                if (this.value.JudderFreeFPS != value)
+                {
+                    this.value.JudderFreeFPS = value;
+                }
+            }
+        }
+
+        public GameId GameId
+        {
+            get { return value.GameId; }
+        }
+
+        public bool Use
+        {
+            get { return value.Use; }
+            set
+            {
+                if (this.value.Use != value)
+                {
+                    this.value.Use = value;
+                }
+            }
+        }
+
+        public bool IsGlobalProfile
+        {
+            get { return value.IsGlobalProfile; }
+        }
+    }
+}

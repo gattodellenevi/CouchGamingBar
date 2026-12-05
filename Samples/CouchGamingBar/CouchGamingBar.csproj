@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{94D05A38-04B0-4EA4-AD28-4ADFE4719E84}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CouchGamingBar</RootNamespace>
+    <AssemblyName>CouchGamingBar</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion Condition=" '$(TargetPlatformVersion)' == '' ">10.0.26100.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.18362.0</TargetPlatformMinVersion>
+    <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <GenerateTestArtifacts>True</GenerateTestArtifacts>
+    <AppxBundle>Always</AppxBundle>
+    <AppxBundlePlatforms>x86|x64</AppxBundlePlatforms>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+    <GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseWinFormsOutOfProcDesigner>False</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008;MSB3277;MSB3243</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+    <UseWinFormsOutOfProcDesigner>False</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseWinFormsOutOfProcDesigner>False</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008;MSB3277;MSB3243</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+    <UseWinFormsOutOfProcDesigner>False</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Converter\BooleanToVisibilityConverter.cs" />
+    <Compile Include="Converter\FPSStringConverter.cs" />
+    <Compile Include="Converter\OSDTextSizeStringConverter.cs" />
+    <Compile Include="Converter\RadeonBoostResolutionStringConverter.cs" />
+    <Compile Include="Converter\RadeonChillMaxFPSStringConverter.cs" />
+    <Compile Include="Converter\RadeonChillMinFPSStringConverter.cs" />
+    <Compile Include="Converter\SharpnessPercentStringConverter.cs" />
+    <Compile Include="Data\OSDTextSizeProperty.cs" />
+    <Compile Include="Data\AMDRadeonAntiLagEnabledProperty.cs" />
+    <Compile Include="Data\AMDRadeonAntiLagSupportedProperty.cs" />
+    <Compile Include="Data\AMDFluidMotionFrameEnabledProperty.cs" />
+    <Compile Include="Data\AMDFluidMotionFrameSupportedProperty.cs" />
+    <Compile Include="Data\AMDRadeonBoostEnabledProperty.cs" />
+    <Compile Include="Data\AMDRadeonBoostResolutionProperty.cs" />
+    <Compile Include="Data\AMDRadeonBoostSupportedProperty.cs" />
+    <Compile Include="Data\AMDRadeonChillEnabledProperty.cs" />
+    <Compile Include="Data\AMDRadeonChillMaxFPSProperty.cs" />
+    <Compile Include="Data\AMDRadeonChillMinFPSProperty.cs" />
+    <Compile Include="Data\AMDRadeonChillSupportedProperty.cs" />
+    <Compile Include="Data\AMDRadeonSuperResolutionEnabledProperty.cs" />
+    <Compile Include="Data\AMDRadeonSuperResolutionSharpnessProperty.cs" />
+    <Compile Include="Data\AMDSettingsSupportedProperty.cs" />
+    <Compile Include="Data\FocusingOnOSDSliderProperty.cs" />
+    <Compile Include="Data\FPSLimitProperty.cs" />
+    <Compile Include="Data\FPSLimitModeProperty.cs" />
+    <Compile Include="Data\LimitFPSProperty.cs" />
+    <Compile Include="Data\JudderFreeFPSProperty.cs" />
+    <Compile Include="Data\IsForegroundProperty.cs" />
+    <Compile Include="Data\OnScreenDisplayProviderProperty.cs" />
+    <Compile Include="Data\PerGameProfileProperty.cs" />
+    <Compile Include="Data\OSDProperty.cs" />
+    <Compile Include="Data\AMDRadeonSuperResolutionSupportedProperty.cs" />
+    <Compile Include="Data\HelperElevationProperty.cs" />
+    <Compile Include="Data\RTSSElevationProperty.cs" />
+    <Compile Include="Data\FramepacerStatusProperty.cs" />
+    <Compile Include="Data\HardwareProviderProperty.cs" />
+    <Compile Include="Data\HardwareTelemetryProperty.cs" />
+    <Compile Include="Data\GpuTargetProperty.cs" />
+    <Compile Include="Data\DualGpuSupportProperty.cs" />
+    <Compile Include="Data\ActiveGpuProperty.cs" />
+    <Compile Include="Data\NvidiaVSyncModeProperty.cs" />
+    <Compile Include="Data\NvidiaVSyncSupportedProperty.cs" />
+    <Compile Include="Data\GameInputStatusProperty.cs" />
+    <Compile Include="Data\ControllerBatteryProperty.cs" />
+    <Compile Include="Data\MouseSpeedProperty.cs" />
+    <Compile Include="Data\CursorSizeProperty.cs" />
+    <Compile Include="Data\MouseScrollSpeedProperty.cs" />
+    <Compile Include="Data\MouseEnhancePointerPrecisionProperty.cs" />
+    <Compile Include="Data\GamepadCursorProperties.cs" />
+    <Compile Include="Data\RefreshRateProperty.cs" />
+    <Compile Include="Data\RefreshRatesProperty.cs" />
+    <Compile Include="Data\HDRProperty.cs" />
+    <Compile Include="Data\HDRSupportedProperty.cs" />
+    <Compile Include="Data\OnScreenDisplayProviderInstalledProperty.cs" />
+    <Compile Include="Data\ResolutionProperty.cs" />
+    <Compile Include="Data\ResolutionsProperty.cs" />
+    <Compile Include="Data\RunningGameProperty.cs" />
+    <Compile Include="Data\ShortcutManager.cs" />
+    <Compile Include="Data\TrackedGameProperty.cs" />
+    <Compile Include="Data\TrayItemViewModel.cs" />
+    <Compile Include="Data\WidgetAppServiceRequest.cs" />
+    <Compile Include="Data\WidgetAppServiceResponse.cs" />
+    <Compile Include="Data\WidgetComboBoxSelectionProperty.cs" />
+    <Compile Include="Data\WidgetControlEnabledProperty.cs" />
+    <Compile Include="Data\WidgetControlFocusProperty.cs" />
+    <Compile Include="Data\WidgetControlVisibleProperty.cs" />
+    <Compile Include="Data\WidgetSliderProperty.cs" />
+    <Compile Include="Data\WidgetControlProperty.cs" />
+    <Compile Include="Data\WidgetProperties.cs" />
+    <Compile Include="Data\WidgetProperty.cs" />
+    <Compile Include="Data\WidgetPropertyWithAdditionalUI.cs" />
+    <Compile Include="Data\WidgetToggleProperty.cs" />
+    <Compile Include="Data\WidgetValueSet.cs" />
+    <Compile Include="Event\BackgroundTaskCancellationEventArgs.cs" />
+    <Compile Include="GamingWidget.xaml.cs">
+      <DependentUpon>GamingWidget.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Converter\MegahertzStringConverter.cs" />
+    <Compile Include="GamingWidgetSettings.xaml.cs">
+      <DependentUpon>GamingWidgetSettings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModels\ViewModelBase.cs" />
+    <Compile Include="ViewModels\QuickAccessViewModel.cs" />
+    <Compile Include="ViewModels\DisplayViewModel.cs" />
+    <Compile Include="ViewModels\PerformanceViewModel.cs" />
+    <Compile Include="ViewModels\AMDFeaturesViewModel.cs" />
+    <Compile Include="ViewModels\SettingsViewModel.cs" />
+    <Compile Include="ViewModels\MainViewModel.cs" />
+    <Compile Include="Utilities\HapticsManager.cs" />
+    <Compile Include="Utilities\ImageHelper.cs" />
+    <Compile Include="WidgetUIProperty.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Icons\icon.png" />
+    <Content Include="Assets\Icons\icon.light.png" />
+    <Content Include="Assets\Icons\icon.light.targetsize-16.png" />
+    <Content Include="Assets\Icons\icon.light.targetsize-20.png" />
+    <Content Include="Assets\Icons\icon.light.targetsize-24.png" />
+    <Content Include="Assets\Icons\icon.light.targetsize-256.png" />
+    <Content Include="Assets\Icons\icon.light.targetsize-32.png" />
+    <Content Include="Assets\Icons\icon.light.targetsize-44.png" />
+    <Content Include="Assets\Icons\icon.targetsize-16.png" />
+    <Content Include="Assets\Icons\icon.targetsize-20.png" />
+    <Content Include="Assets\Icons\icon.targetsize-24.png" />
+    <Content Include="Assets\Icons\icon.targetsize-256.png" />
+    <Content Include="Assets\Icons\icon.targetsize-32.png" />
+    <Content Include="Assets\Icons\icon.targetsize-44.png" />
+    <Content Include="Assets\LargeTile.scale-100.png" />
+    <Content Include="Assets\LargeTile.scale-125.png" />
+    <Content Include="Assets\LargeTile.scale-150.png" />
+    <Content Include="Assets\LargeTile.scale-200.png" />
+    <Content Include="Assets\LargeTile.scale-400.png" />
+    <Content Include="Assets\SmallTile.scale-100.png" />
+    <Content Include="Assets\SmallTile.scale-125.png" />
+    <Content Include="Assets\SmallTile.scale-150.png" />
+    <Content Include="Assets\SmallTile.scale-200.png" />
+    <Content Include="Assets\SmallTile.scale-400.png" />
+    <Content Include="Assets\SplashScreen.scale-100.png" />
+    <Content Include="Assets\SplashScreen.scale-125.png" />
+    <Content Include="Assets\SplashScreen.scale-150.png" />
+    <Content Include="Assets\SplashScreen.scale-400.png" />
+    <Content Include="Assets\Square150x150Logo.scale-100.png" />
+    <Content Include="Assets\Square150x150Logo.scale-125.png" />
+    <Content Include="Assets\Square150x150Logo.scale-150.png" />
+    <Content Include="Assets\Square150x150Logo.scale-400.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-16.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-256.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-32.png" />
+    <Content Include="Assets\Square44x44Logo.altform-unplated_targetsize-48.png" />
+    <Content Include="Assets\Square44x44Logo.light.altform-unplated_targetsize-16.png" />
+    <Content Include="Assets\Square44x44Logo.light.altform-unplated_targetsize-256.png" />
+    <Content Include="Assets\Square44x44Logo.light.altform-unplated_targetsize-32.png" />
+    <Content Include="Assets\Square44x44Logo.light.altform-unplated_targetsize-48.png" />
+    <Content Include="Assets\Square44x44Logo.light.scale-100.png" />
+    <Content Include="Assets\Square44x44Logo.light.scale-125.png" />
+    <Content Include="Assets\Square44x44Logo.light.scale-150.png" />
+    <Content Include="Assets\Square44x44Logo.light.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.light.scale-400.png" />
+    <Content Include="Assets\Square44x44Logo.light.targetsize-16.png" />
+    <Content Include="Assets\Square44x44Logo.light.targetsize-24.png" />
+    <Content Include="Assets\Square44x44Logo.light.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\Square44x44Logo.light.targetsize-256.png" />
+    <Content Include="Assets\Square44x44Logo.light.targetsize-32.png" />
+    <Content Include="Assets\Square44x44Logo.light.targetsize-48.png" />
+    <Content Include="Assets\Square44x44Logo.png" />
+    <Content Include="Assets\Square150x150Logo.png" />
+    <Content Include="Assets\Square44x44Logo.scale-100.png" />
+    <Content Include="Assets\Square44x44Logo.scale-125.png" />
+    <Content Include="Assets\Square44x44Logo.scale-150.png" />
+    <Content Include="Assets\Square44x44Logo.scale-400.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-16.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-16_altform-lightunplated.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-lightunplated.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-256.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-256_altform-lightunplated.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-32.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-32_altform-lightunplated.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-48.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png" />
+    <Content Include="Assets\StoreLogo.scale-100.png" />
+    <Content Include="Assets\StoreLogo.scale-125.png" />
+    <Content Include="Assets\StoreLogo.scale-150.png" />
+    <Content Include="Assets\StoreLogo.scale-200.png" />
+    <Content Include="Assets\StoreLogo.scale-400.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-100.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-125.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-150.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-400.png" />
+    <None Include="app.manifest" />
+    <Content Include="Properties\Default.rd.xml" />
+    <Content Include="Assets\LockScreenLogo.scale-200.png" />
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="GamingWidget.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="GamingWidgetSettings.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Gaming.XboxGameBar">
+      <Version>7.3.2506120</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform">
+      <Version>6.2.9</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.UI.Xaml">
+      <Version>2.8.7</Version>
+    </PackageReference>
+    <PackageReference Include="NLog">
+      <Version>6.0.4</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Shared\Shared.csproj">
+      <Project>{dab6c52a-b200-4478-925e-fa2e05169c7e}</Project>
+      <Name>Shared</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <SDKReference Include="WindowsDesktop, Version=10.0.26100.0">
+      <Name>Windows Desktop Extensions for the UWP</Name>
+    </SDKReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="NLog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <XboxGameBar-Platform Condition="'$(Platform)' == 'x86'">win32</XboxGameBar-Platform>
+    <XboxGameBar-Platform Condition="'$(Platform)' != 'x86'">$(Platform)</XboxGameBar-Platform>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
+    <VisualStudioVersion>14.0</VisualStudioVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Store|x86'">
+    <OutputPath>bin\x86\Store\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP;CODE_ANALYSIS;STORE</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008;MSB3277;MSB3243</NoWarn>
+    <NoStdLib>true</NoStdLib>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Store|x64'">
+    <OutputPath>bin\x64\Store\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP;CODE_ANALYSIS;STORE</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008;MSB3277;MSB3243</NoWarn>
+    <NoStdLib>true</NoStdLib>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+  <!-- Override _RemoveDisposableSigningCertificate target for clean CLI AppX package generation -->
+  <Target Name="_RemoveDisposableSigningCertificate" />
+</Project>

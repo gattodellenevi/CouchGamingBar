@@ -1,14 +1,14 @@
 <#
 .SYNOPSIS
-    Bumps version numbers across all CouchGamingBar / XboxGamingBar manifests, C# project files, and assembly metadata.
+    Bumps version numbers across all CouchGamingBar manifests, C# project files, and assembly metadata.
 
 .DESCRIPTION
     This script updates the version in:
-    - Package.appxmanifest (XboxGamingBarPackage)
-    - Package.Store.appxmanifest (XboxGamingBarPackage)
-    - Package.appxmanifest (XboxGamingBar)
+    - Package.appxmanifest (CouchGamingBarPackage)
+    - Package.Store.appxmanifest (CouchGamingBarPackage)
+    - Package.appxmanifest (CouchGamingBar)
     - CouchGamingBarHelper.csproj (<ApplicationVersion>)
-    - AssemblyInfo.cs (XboxGamingBar)
+    - AssemblyInfo.cs (CouchGamingBar)
     - app.manifest / app.Store.manifest files (Application identity)
 
 .PARAMETER NewVersion
@@ -54,35 +54,35 @@ if (-not $ScriptRoot) { $ScriptRoot = Get-Location }
 # Define target files relative to repository root
 $targets = @(
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBarPackage\Package.appxmanifest"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarPackage\Package.appxmanifest"
         Type = "AppxManifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBarPackage\Package.Store.appxmanifest"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarPackage\Package.Store.appxmanifest"
         Type = "AppxManifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBar\Package.appxmanifest"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBar\Package.appxmanifest"
         Type = "AppxManifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBarHelper\CouchGamingBarHelper.csproj"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarHelper\CouchGamingBarHelper.csproj"
         Type = "Csproj"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBar\Properties\AssemblyInfo.cs"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBar\Properties\AssemblyInfo.cs"
         Type = "AssemblyInfo"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBarHelper\app.manifest"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarHelper\app.manifest"
         Type = "Win32Manifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBarHelper\app.Store.manifest"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBarHelper\app.Store.manifest"
         Type = "Win32Manifest"
     },
     @{
-        Path = Join-Path $ScriptRoot "Samples\XboxGamingBar\app.manifest"
+        Path = Join-Path $ScriptRoot "Samples\CouchGamingBar\app.manifest"
         Type = "Win32Manifest"
     }
 )
