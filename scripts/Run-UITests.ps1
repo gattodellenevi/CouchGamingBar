@@ -19,7 +19,7 @@
 param(
     [switch]$Build,
     [switch]$Register,
-    [ValidateSet("Debug", "Release", "Store")]
+    [ValidateSet("Debug", "Release")]
     [string]$Configuration = "Debug",
     [ValidateSet("x64", "x86")]
     [string]$Platform = "x64",

@@ -1,7 +1,3 @@
-#if !STORE
-using LibreHardwareMonitor.Hardware;
-#endif
-
 namespace CouchGamingBarHelper.Hardware.Sensors
 {
     internal class GPUMemoryUsedSensor : HardwareSensor

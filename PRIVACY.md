@@ -31,7 +31,7 @@ To provide its core functionality, Couch Gaming Bar interacts with system APIs a
 ### a. Hardware & System Telemetry
 - **Metrics Read:** GPU/CPU temperatures, clock speeds, usage percentages, fan speeds, power profiles, frame rates, and display configurations (refresh rates and resolutions).
 - **Purpose:** Displaying real-time performance statistics in the on-screen display (OSD) overlay and allowing the user to adjust power/performance settings.
-- **Processing:** This data is queried in real time via local APIs (e.g., Windows native APIs, AMD ADLX, LibreHardwareMonitor) and is retained only in volatile system memory (RAM). It is never recorded permanently or transmitted over any network.
+- **Processing:** This data is queried in real time via local APIs (e.g., Windows native APIs, NVIDIA NVAPI, AMD ADLX) and is retained only in volatile system memory (RAM). It is never recorded permanently or transmitted over any network.
 
 ### b. Active Process & Foreground Window Detection
 - **Information Read:** Process names / window titles of currently running games.
@@ -63,8 +63,8 @@ To provide its core functionality, Couch Gaming Bar interacts with system APIs a
 ## 5. Third-Party Libraries
 
 Couch Gaming Bar utilizes trusted open-source and vendor libraries for local hardware communication:
-- **[LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)**: For local hardware sensor queries.
-- **AMD ADLX SDK**: For local AMD GPU driver setting adjustments.
+- **NVIDIA NVAPI**: For local NVIDIA GPU telemetry and settings queries.
+- **AMD ADLX SDK**: For local AMD GPU telemetry and driver setting adjustments.
 - **RivaTuner Statistics Server (RTSS)**: For local on-screen performance overlay rendering.
 
 None of these integrated libraries are configured to collect or transmit telemetry to external servers.

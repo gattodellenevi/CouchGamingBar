@@ -60,16 +60,14 @@ Whether you are playing on a big-screen TV from the couch, a desktop gaming rig,
 *Note: Performance overlay and advanced frame limiting features require RivaTuner Statistics Server (RTSS) installed on the system. AMD features require compatible AMD Radeon graphics drivers.*
 
 ## Editions (Store vs. GitHub Release)
-CouchGamingBar is available both on the Microsoft Store and as a sideloaded GitHub release. For a detailed comparison of features, hardware sensors, and privilege models, see **[Store vs. GitHub Differences](STORE_VS_GITHUB.md)**.
+CouchGamingBar is available both on the Microsoft Store and as a sideloaded GitHub release. Both use the exact same binary; for differences in installation, updates, and default elevation setup, see **[Store vs. GitHub Differences](STORE_VS_GITHUB.md)**.
 
 ## Installation
 
   - Download the release zip file
-  - Right click on the Install.cmd and select "Run as Administrator"
+  - Double-click `Install.cmd` (accept the UAC prompt to install the package and configure elevated helper autostart)
 
-Couch Gaming Bar is 100% free and open source. It's built upon C#.
-Libraries used:
-- **[LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)** for performance statistics overlay.
+Couch Gaming Bar is 100% free and open source, built with C# using native Windows APIs, NVIDIA NVAPI, and AMD ADLX.
 
 ## Privacy & License
 - [Privacy Policy](PRIVACY.md)

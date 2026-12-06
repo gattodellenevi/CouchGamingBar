@@ -46,8 +46,6 @@ namespace CouchGamingBarHelper.RTSS
         private readonly StopRTSSProperty stopRTSS;
         public StopRTSSProperty StopRTSS => stopRTSS;
 
-        private bool _userRequestedStop = false;
-
         private const string OSDNewLine = "\n";
         private const string OSDNewLinePadding = " ";
         private const string OSDMultipleLinesAlignment = "<A0=4><A1=10>";
@@ -102,18 +100,8 @@ namespace CouchGamingBarHelper.RTSS
             SystemEvents.PowerModeChanged += OnPowerModeChanged;
         }
 
-        public override void SetLevel(int level)
-        {
-            base.SetLevel(level);
-            if (level > 0)
-            {
-                _userRequestedStop = false;
-            }
-        }
-
         public void ExecuteStartRTSS()
         {
-            _userRequestedStop = false;
             Logger.Info("RTSSManager: User requested to start RTSS.");
             RTSSHelper.StartRTSS();
             var currentElevationStatus = RTSSHelper.GetRTSSElevationStatus();
@@ -122,7 +110,6 @@ namespace CouchGamingBarHelper.RTSS
 
         public void ExecuteStopRTSS()
         {
-            _userRequestedStop = true;
             Logger.Info("RTSSManager: User requested to stop RTSS.");
             RTSSHelper.StopRTSS();
             if (rtssOSD != null)
@@ -248,7 +235,6 @@ namespace CouchGamingBarHelper.RTSS
             if (isRunning && !_lastRTSSRunning)
             {
                 _lastRTSSRunning = true;
-                _userRequestedStop = false;
 
                 // Event-driven elevation check: only query elevation on state transition
                 var currentElevationStatus = RTSSHelper.GetRTSSElevationStatus();
@@ -296,31 +282,6 @@ namespace CouchGamingBarHelper.RTSS
 
             if (!isRunning)
             {
-#if !STORE
-                if (_userRequestedStop)
-                {
-                    return;
-                }
-
-                if (applicationState == ApplicationState.Starting)
-                {
-                    Logger.Info("Starting Rivatuner Statistics Server..");
-                }
-                else
-                {
-                    applicationState = ApplicationState.Starting;
-                    try
-                    {
-                        Logger.Info("Start Rivatuner Statistics Server.");
-                        Process.Start(executablePath);
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Error(ex, "Failed to start Rivatuner Statistics Server.");
-                        applicationState = ApplicationState.NotRunning;
-                    }
-                }
-#endif
                 return;
             }
 

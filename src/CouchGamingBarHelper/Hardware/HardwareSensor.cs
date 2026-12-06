@@ -1,6 +1,5 @@
 ﻿namespace CouchGamingBarHelper.Hardware
 {
-#if STORE
     enum HardwareType
     {
         Cpu,
@@ -27,9 +26,6 @@
         TimeSpan,
         SmallData
     }
-#else
-    using LibreHardwareMonitor.Hardware;
-#endif
 
     internal abstract class HardwareSensor
     {

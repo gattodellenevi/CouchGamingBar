@@ -5,11 +5,10 @@
 .DESCRIPTION
     This script updates the version in:
     - Package.appxmanifest (CouchGamingBarPackage)
-    - Package.Store.appxmanifest (CouchGamingBarPackage)
     - Package.appxmanifest (CouchGamingBar)
     - CouchGamingBarHelper.csproj (<ApplicationVersion>)
     - AssemblyInfo.cs (CouchGamingBar)
-    - app.manifest / app.Store.manifest files (Application identity)
+    - app.manifest files (Application identity)
 
 .PARAMETER NewVersion
     The new version number (e.g. "1.1.0" or "1.1.0.0").
@@ -59,10 +58,6 @@ $targets = @(
         Type = "AppxManifest"
     },
     @{
-        Path = Join-Path $RepoRoot "src\CouchGamingBarPackage\Package.Store.appxmanifest"
-        Type = "AppxManifest"
-    },
-    @{
         Path = Join-Path $RepoRoot "src\CouchGamingBar\Package.appxmanifest"
         Type = "AppxManifest"
     },
@@ -76,10 +71,6 @@ $targets = @(
     },
     @{
         Path = Join-Path $RepoRoot "src\CouchGamingBarHelper\app.manifest"
-        Type = "Win32Manifest"
-    },
-    @{
-        Path = Join-Path $RepoRoot "src\CouchGamingBarHelper\app.Store.manifest"
         Type = "Win32Manifest"
     },
     @{

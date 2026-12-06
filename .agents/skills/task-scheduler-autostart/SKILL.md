@@ -11,7 +11,7 @@ When configuring Windows Task Scheduler to autostart `CouchGamingBarHelper.exe` 
 * **Security Options**: Select **"Run only when user is logged on"**.
   * *Reason*: Selecting "Run whether user is logged on or not" or running under "At system startup" forces the process into **Session 0**, where Windows system tray notification icons (`NotifyIcon`) cannot be rendered or displayed.
 * **Privileges**: Check **"Run with highest privileges"**.
-  * *Reason*: Required for hardware monitoring (LibreHardwareMonitorLib, CPU power schemes, native performance counters).
+  * *Reason*: Required for elevated hardware and frame-pacing controls (CPU power schemes, native performance counters, elevated RTSS interaction).
 * **Configure for**: Windows 10 or Windows 11.
 
 ## 2. Triggers Tab

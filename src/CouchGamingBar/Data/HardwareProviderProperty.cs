@@ -12,9 +12,8 @@ namespace CouchGamingBar.Data
     {
         private readonly TextBlock subtitleText;
 
-        private static readonly Color LibreHardwareColor = Color.FromArgb(255, 16, 124, 65); // Xbox Green #107C41
-        private static readonly Color LibreHardwareBorderColor = Color.FromArgb(255, 22, 152, 80); // Emerald Border #169850
         private static readonly Color WindowsApiColor = Color.FromArgb(255, 2, 132, 199);   // Sky/Steel Blue #0284C7
+        private static readonly Color WindowsApiBorderColor = Color.FromArgb(255, 14, 165, 233); // Bright Sky Border #0EA5E9
         private static readonly Color OfflineColor = Color.FromArgb(255, 58, 58, 64);       // Neutral Slate #3A3A40
         private static readonly Color OfflineBorderColor = Color.FromArgb(255, 82, 82, 91); // Neutral Border #52525B
         private static readonly Color OfflineTextColor = Color.FromArgb(255, 208, 208, 216); // Muted Light Text #D0D0D8
@@ -98,32 +97,21 @@ namespace CouchGamingBar.Data
                     subtitleText.Text = "Helper process is not running or disconnected";
                 }
             }
-            else if (provider.IndexOf("Libre", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                UI.Background = new SolidColorBrush(LibreHardwareColor);
-                UI.BorderBrush = new SolidColorBrush(LibreHardwareBorderColor);
-                AdditionalUI.Text = "LIBREHARDWARE 0.9.6";
-                AdditionalUI.Foreground = new SolidColorBrush(WhiteColor);
-                if (subtitleText != null)
-                {
-                    subtitleText.Text = "LibreHardwareMonitorLib (Hardware sensors: CPU/GPU temps, wattage, clocks)";
-                }
-            }
             else if (provider.IndexOf("Windows", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 UI.Background = new SolidColorBrush(WindowsApiColor);
-                UI.BorderBrush = new SolidColorBrush(WindowsApiColor);
+                UI.BorderBrush = new SolidColorBrush(WindowsApiBorderColor);
                 AdditionalUI.Text = "WINDOWS API";
                 AdditionalUI.Foreground = new SolidColorBrush(WhiteColor);
                 if (subtitleText != null)
                 {
-                    subtitleText.Text = "Windows Performance Counters (Store sandbox mode)";
+                    subtitleText.Text = $"{provider} — Native Windows & GPU vendor telemetry";
                 }
             }
             else
             {
-                UI.Background = new SolidColorBrush(LibreHardwareColor);
-                UI.BorderBrush = new SolidColorBrush(LibreHardwareColor);
+                UI.Background = new SolidColorBrush(WindowsApiColor);
+                UI.BorderBrush = new SolidColorBrush(WindowsApiBorderColor);
                 AdditionalUI.Text = provider.ToUpperInvariant();
                 AdditionalUI.Foreground = new SolidColorBrush(WhiteColor);
                 if (subtitleText != null)

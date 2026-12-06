@@ -1,6 +1,6 @@
 ---
 name: hidden-widget-features
-description: Explains hidden and conditionally loaded features in the CouchGamingBar widget, including AMD ADLX checks, Store build restrictions, and OSD providers.
+description: Explains hidden and conditionally loaded features in the CouchGamingBar widget, including AMD ADLX checks and OSD providers.
 ---
 
 # Hidden and Conditionally Loaded Features in CouchGamingBar

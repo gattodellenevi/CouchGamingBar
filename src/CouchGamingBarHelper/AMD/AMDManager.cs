@@ -848,27 +848,6 @@ namespace CouchGamingBarHelper.AMD
 
             if (!isRunning)
             {
-#if !STORE
-                if (applicationState == ApplicationState.Starting)
-                {
-                    Logger.Info("Starting AMD Software: Adrenaline Edition.");
-                }
-                else
-                {
-                    applicationState = ApplicationState.Starting;
-                    try
-                    {
-                        Logger.Info("Start AMD Software: Adrenaline Edition.");
-                        Process.Start(executablePath);
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Error(ex, "Failed to start AMD Software: Adrenaline Edition.");
-                        applicationState = ApplicationState.NotRunning;
-                    }
-                }
-#endif
-
                 return;
             }
 

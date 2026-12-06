@@ -54,11 +54,7 @@ namespace CouchGamingBarHelper.Hardware
 
         internal HardwareManager(AppServiceConnection connection) : base(connection)
         {
-#if STORE
             hardwareProvider = new WindowsHardwareProvider();
-#else
-            hardwareProvider = new LibreHardwareProvider();
-#endif
             HardwareProvider = new HardwareProviderProperty(hardwareProvider.ProviderName, this);
             HardwareTelemetry = new HardwareTelemetryProperty(string.Empty, this);
 
@@ -93,28 +89,6 @@ namespace CouchGamingBarHelper.Hardware
             Logger.Info($"Initialized CPU: {cpu.Name} (\"{cpuId}\")");
             device = DeviceFactory.Create(mainboardId, cpu);
             Logger.Info($"Initialized Device: {device.Name} (\"{mainboardId}\")");
-
-#if !STORE
-            if (hardwareProvider is LibreHardwareProvider lhp)
-            {
-                lhp.Initialized += (s, e) =>
-                {
-                    try
-                    {
-                        var newCpuId = hardwareProvider.GetCpuName();
-                        var newMainboardId = hardwareProvider.GetMotherboardName();
-                        cpu = CPUFactory.Create(newCpuId);
-                        Logger.Info($"Background initialized CPU: {cpu.Name} (\"{newCpuId}\")");
-                        device = DeviceFactory.Create(newMainboardId, cpu);
-                        Logger.Info($"Background initialized Device: {device.Name} (\"{newMainboardId}\")");
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Warn(ex, "Failed to update CPU and Device on background hardware initialization.");
-                    }
-                };
-            }
-#endif
 
             // Initialize hardware sensors
             CPUClock = new CPUClockSensor();
