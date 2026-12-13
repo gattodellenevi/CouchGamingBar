@@ -26,6 +26,7 @@ using Windows.UI.Xaml.Navigation;
 using Windows.UI.Xaml.Input;
 using Windows.System;
 using Windows.UI.ViewManagement;
+using Windows.UI.ViewManagement.Core;
 using CouchGamingBar.Data;
 using CouchGamingBar.Event;
 using CouchGamingBar.Utilities;
@@ -922,22 +923,61 @@ namespace CouchGamingBar
             }
         }
 
+        // Windows 11 24H2+ (SDK 10.0.26100.3624) CoreInputViewKind.Gamepad = 7.
+        // Cast from int so it compiles against any Windows SDK version while invoking the native gamepad keyboard at runtime.
+        private const CoreInputViewKind CoreInputViewKindGamepad = (CoreInputViewKind)7;
+
+        private bool TryShowGamepadKeyboard()
+        {
+            try
+            {
+                var inputView = CoreInputView.GetForCurrentView();
+                if (inputView == null)
+                {
+                    Logger.Warn("CoreInputView.GetForCurrentView() returned null.");
+                    return false;
+                }
+
+                if (inputView.IsKindSupported(CoreInputViewKindGamepad))
+                {
+                    bool shown = inputView.TryShow(CoreInputViewKindGamepad);
+                    Logger.Info($"CoreInputView.TryShow(Gamepad) returned: {shown}");
+                    return shown;
+                }
+
+                Logger.Info("CoreInputViewKind.Gamepad (7) is not supported on this OS build.");
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "CoreInputView Gamepad keyboard invocation failed.");
+            }
+
+            return false;
+        }
+
         private async void OpenVirtualKeyboardButton_Click(object sender, RoutedEventArgs e)
         {
             Logger.Info("OpenVirtualKeyboardButton clicked.");
-            if (App.Connection != null)
+            try
             {
-                try
+                if (OpenVirtualKeyboardButtonText != null)
                 {
-                    if (OpenVirtualKeyboardButtonText != null)
-                    {
-                        OpenVirtualKeyboardButtonText.Text = "Opening...";
-                    }
-                    if (OpenVirtualKeyboardButton != null)
-                    {
-                        OpenVirtualKeyboardButton.IsEnabled = false;
-                    }
+                    OpenVirtualKeyboardButtonText.Text = "Opening...";
+                }
+                if (OpenVirtualKeyboardButton != null)
+                {
+                    OpenVirtualKeyboardButton.IsEnabled = false;
+                }
 
+                // Prefer native Windows 11 Gamepad keyboard directly from the foreground widget view
+                if (TryShowGamepadKeyboard())
+                {
+                    return;
+                }
+
+                // Fallback to helper process (Touch Keyboard / TabTip / OSK) on older OS builds or if TryShow was rejected
+                if (App.Connection != null)
+                {
                     var valueSet = new ValueSet();
                     valueSet.Add(nameof(Command), (int)Command.Set);
                     valueSet.Add(nameof(Function), (int)Function.VirtualKeyboard);
@@ -947,27 +987,27 @@ namespace CouchGamingBar
                     var response = await App.Connection.SendMessageAsync(valueSet);
                     Logger.Info($"SendMessageAsync VirtualKeyboard status: {response?.Status}");
                 }
-                catch (Exception ex)
+                else
                 {
-                    Logger.Error(ex, "Failed to send VirtualKeyboard message to helper.");
-                }
-                finally
-                {
-                    await Task.Delay(1000);
-                    if (OpenVirtualKeyboardButtonText != null)
-                    {
-                        OpenVirtualKeyboardButtonText.Text = "Open";
-                    }
-                    if (OpenVirtualKeyboardButton != null)
-                    {
-                        OpenVirtualKeyboardButton.IsEnabled = true;
-                    }
+                    Logger.Warn("App.Connection is null when attempting to open virtual keyboard.");
+                    await EnsureHelperConnectionOrLaunchAsync();
                 }
             }
-            else
+            catch (Exception ex)
             {
-                Logger.Warn("App.Connection is null when attempting to open virtual keyboard.");
-                await EnsureHelperConnectionOrLaunchAsync();
+                Logger.Error(ex, "Failed to open virtual keyboard.");
+            }
+            finally
+            {
+                await Task.Delay(1000);
+                if (OpenVirtualKeyboardButtonText != null)
+                {
+                    OpenVirtualKeyboardButtonText.Text = "Open";
+                }
+                if (OpenVirtualKeyboardButton != null)
+                {
+                    OpenVirtualKeyboardButton.IsEnabled = true;
+                }
             }
         }
 

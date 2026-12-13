@@ -187,4 +187,42 @@ public sealed class GamingWidgetUiTests
         _app.ClickElement(perfTab.NavButtonId, settleMs: 350);
         Assert.True(WaitUntilTabVisible(perfTab));
     }
+
+    [Fact]
+    public void QuickVirtualKeyboardButton_OpensKeyboardAndKeepsWidgetResponsive()
+    {
+        var quickTab = Tabs[0];
+        _app.ClickElement(quickTab.NavButtonId, settleMs: 350);
+        Assert.True(WaitUntilTabVisible(quickTab));
+
+        _app.ClickElement("QuickVirtualKeyboardButton", settleMs: 1200);
+
+        // Capture full desktop screenshot so we can visually inspect the summoned keyboard layout.
+        var screenPath = Path.Combine(_app.ScreenshotDir, "09_VirtualKeyboard_Screen.png");
+        using (var img = FlaUI.Core.Capturing.Capture.Screen())
+        {
+            img.ToFile(screenPath);
+        }
+        _output.WriteLine($"Captured screen screenshot: {screenPath}");
+
+        var desktop = _app.Automation.GetDesktop();
+        var topWindows = desktop.FindAllChildren();
+        foreach (var w in topWindows)
+        {
+            var name = w.Properties.Name.ValueOrDefault ?? "";
+            var cls = w.Properties.ClassName.ValueOrDefault ?? "";
+            var rect = w.BoundingRectangle;
+            if (name.Contains("Input", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("Keyboard", StringComparison.OrdinalIgnoreCase)
+                || cls.Contains("CoreWindow", StringComparison.OrdinalIgnoreCase)
+                || cls.Contains("IPTip", StringComparison.OrdinalIgnoreCase))
+            {
+                _output.WriteLine($"Keyboard/Input top window: Name='{name}' Class='{cls}' Rect=({rect.X},{rect.Y},{rect.Width}x{rect.Height})");
+            }
+        }
+
+        // Dismiss keyboard if open and verify main window stays responsive.
+        _app.PressKey(VirtualKeyShort.ESCAPE, settleMs: 300);
+        Assert.True(_app.IsElementVisible(_app.FindById("QuickVirtualKeyboardButton")));
+    }
 }

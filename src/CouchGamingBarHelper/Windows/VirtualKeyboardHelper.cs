@@ -3,12 +3,16 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
+using Windows.UI.ViewManagement.Core;
 
 namespace CouchGamingBarHelper.Windows
 {
     internal static class VirtualKeyboardHelper
     {
         private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+
+        // Windows 11 24H2+ (SDK 10.0.26100.3624) CoreInputViewKind.Gamepad = 7.
+        private const CoreInputViewKind CoreInputViewKindGamepad = (CoreInputViewKind)7;
 
         [ComImport, Guid("4ce576fa-83dc-4F88-951c-9d0782b4e376")]
         private class UIHostNoLaunch { }
@@ -26,6 +30,25 @@ namespace CouchGamingBarHelper.Windows
         public static bool Toggle()
         {
             Logger.Info("Attempting to toggle Windows Virtual Keyboard...");
+
+            // Method 0: Try native Windows 11 Gamepad keyboard via WinRT CoreInputView (24H2+)
+            try
+            {
+                var inputView = CoreInputView.GetForCurrentView();
+                if (inputView != null && inputView.IsKindSupported(CoreInputViewKindGamepad))
+                {
+                    if (inputView.TryShow(CoreInputViewKindGamepad))
+                    {
+                        Logger.Info("Successfully invoked CoreInputView.TryShow(Gamepad).");
+                        return true;
+                    }
+                    Logger.Info("CoreInputView.TryShow(Gamepad) returned false (helper not in foreground); falling back to ITipInvocation.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Debug(ex, "CoreInputView Gamepad keyboard attempt failed; falling back to ITipInvocation.");
+            }
 
             // Method 1: Try modern Windows Touch Keyboard via COM ITipInvocation (Windows 10 / 11)
             try
