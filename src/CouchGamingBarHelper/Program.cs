@@ -222,6 +222,7 @@ namespace CouchGamingBarHelper
                 nvidiaManager = new NvidiaManager(connection);
                 Logger.Info("Initialize Framepacer Manager.");
                 framepacerManager = new FramepacerManager(connection);
+                framepacerManager.IsWidgetForeground = () => settingsManager != null && settingsManager.IsForeground.Value;
 
                 Logger.Info("Initialize Gamepad Cursor Manager.");
                 gamepadCursorManager = new GamepadCursorManager(connection, profileManager.Store);

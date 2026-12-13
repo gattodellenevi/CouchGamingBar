@@ -1415,23 +1415,115 @@ namespace CouchGamingBarHelper.Windows
             return hiddenTitledWindow;
         }
 
+        public static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
+        public static readonly IntPtr HWND_NOTOPMOST = new IntPtr(-2);
+        public const uint SWP_NOSIZE = 0x0001;
+        public const uint SWP_NOMOVE = 0x0002;
+        public const uint SWP_SHOWWINDOW = 0x0040;
+        public const int ASFW_ANY = -1;
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool IsIconic(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool BringWindowToTop(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool fAttach);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool AllowSetForegroundWindow(int dwProcessId);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+
+        public static bool IsWindowForegroundForProcess(IntPtr hWnd)
+        {
+            if (hWnd == IntPtr.Zero || !IsWindow(hWnd)) return false;
+
+            IntPtr fgWnd = GetForegroundWindow();
+            if (fgWnd == IntPtr.Zero) return false;
+            if (fgWnd == hWnd) return true;
+
+            int targetPid = GetWindowProcessId(hWnd);
+            return targetPid > 0 && GetWindowProcessId(fgWnd) == targetPid;
+        }
+
         public static bool ForceSetForegroundWindow(IntPtr hWnd)
         {
             if (hWnd == IntPtr.Zero || !IsWindow(hWnd)) return false;
 
+            uint currentThreadId = GetCurrentThreadId();
+            IntPtr fgWnd = GetForegroundWindow();
+            uint fgThreadId = fgWnd != IntPtr.Zero ? (uint)GetWindowThreadProcessId(fgWnd, out _) : 0;
+            uint targetThreadId = (uint)GetWindowThreadProcessId(hWnd, out _);
+
+            bool attachedToFg = false;
+            bool attachedToTarget = false;
+
             try
             {
-                // Simulate an Alt key press/release to unlock SetForegroundWindow permission
-                keybd_event(0x12, 0, 0, UIntPtr.Zero);
-                keybd_event(0x12, 0, 0x0002, UIntPtr.Zero);
+                AllowSetForegroundWindow(ASFW_ANY);
 
-                ShowWindow(hWnd, SW_RESTORE);
-                return SetForegroundWindow(hWnd);
+                if (fgThreadId != 0 && fgThreadId != currentThreadId)
+                {
+                    attachedToFg = AttachThreadInput(currentThreadId, fgThreadId, true);
+                }
+
+                if (targetThreadId != 0 && targetThreadId != currentThreadId && targetThreadId != fgThreadId)
+                {
+                    attachedToTarget = AttachThreadInput(currentThreadId, targetThreadId, true);
+                }
+
+                // Restore only if minimized or hidden so maximized windows stay maximized
+                if (IsIconic(hWnd) || !IsWindowVisible(hWnd))
+                {
+                    ShowWindow(hWnd, SW_RESTORE);
+                }
+                else
+                {
+                    ShowWindow(hWnd, SW_SHOW);
+                }
+
+                BringWindowToTop(hWnd);
+                SetForegroundWindow(hWnd);
+
+                if (!IsWindowForegroundForProcess(hWnd))
+                {
+                    // Fallback: unlock foreground permission via Alt key tap and nudge Z-order above non-topmost windows
+                    keybd_event(0x12, 0, 0, UIntPtr.Zero);
+                    keybd_event(0x12, 0, 0x0002, UIntPtr.Zero);
+
+                    SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+                    SetWindowPos(hWnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+
+                    BringWindowToTop(hWnd);
+                    SetForegroundWindow(hWnd);
+                }
+
+                return IsWindowForegroundForProcess(hWnd);
             }
             catch (Exception ex)
             {
                 Logger.Warn(ex, $"ForceSetForegroundWindow failed for handle {hWnd}");
                 return false;
+            }
+            finally
+            {
+                if (attachedToTarget)
+                {
+                    AttachThreadInput(currentThreadId, targetThreadId, false);
+                }
+
+                if (attachedToFg)
+                {
+                    AttachThreadInput(currentThreadId, fgThreadId, false);
+                }
             }
         }
 

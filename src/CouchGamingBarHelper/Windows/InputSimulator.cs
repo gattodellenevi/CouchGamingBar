@@ -154,6 +154,42 @@ namespace CouchGamingBarHelper.Windows
             };
         }
 
+        public static async Task DismissGameBarAsync(Func<bool> isWidgetForeground = null, int maxWaitMs = 600, int settleDelayMs = 180)
+        {
+            // Only send Win+G if Game Bar is currently foreground (or unknown), so we never accidentally open it.
+            if (isWidgetForeground != null && !isWidgetForeground())
+            {
+                return;
+            }
+
+            User32.keybd_event(0x5B, 0x5B, 0, UIntPtr.Zero); // Win down
+            User32.keybd_event(0x47, 0x22, 0, UIntPtr.Zero); // G down
+            await Task.Delay(35).ConfigureAwait(false);
+            User32.keybd_event(0x47, 0x22, 0x0002, UIntPtr.Zero); // G up
+            User32.keybd_event(0x5B, 0x5B, 0x0002, UIntPtr.Zero); // Win up
+
+            if (isWidgetForeground != null)
+            {
+                int waited = 0;
+                const int pollMs = 25;
+                while (waited < maxWaitMs && isWidgetForeground())
+                {
+                    await Task.Delay(pollMs).ConfigureAwait(false);
+                    waited += pollMs;
+                }
+
+                // Wait briefly after widget leaves foreground so Game Bar finishes restoring focus to the prior window
+                if (settleDelayMs > 0)
+                {
+                    await Task.Delay(settleDelayMs).ConfigureAwait(false);
+                }
+            }
+            else
+            {
+                await Task.Delay(350).ConfigureAwait(false);
+            }
+        }
+
         public static void SendSteamOverlayShortcut(IntPtr targetHwnd = default)
         {
             Task.Run(async () =>

@@ -2,6 +2,7 @@ using Microsoft.Win32;
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Threading;
 
 namespace Shared.Utilities
 {
@@ -9,6 +10,7 @@ namespace Shared.Utilities
     {
         public const string FRAMEPACER_FILE_NAME = "framepacer";
         public const string FRAMEPACER_STEAM_APP_ID = "4874400";
+        public const string FRAMEPACER_RESTORE_EVENT_NAME = @"Local\Framepacer_Restore_Event";
 
         private static Process _cachedProcess;
         private static DateTime _lastProcessCheckTime = DateTime.MinValue;
@@ -180,9 +182,31 @@ namespace Shared.Utilities
             return -1;
         }
 
+        public static bool TrySignalRestoreEvent()
+        {
+            try
+            {
+                if (EventWaitHandle.TryOpenExisting(FRAMEPACER_RESTORE_EVENT_NAME, out var restoreEvent))
+                {
+                    using (restoreEvent)
+                    {
+                        return restoreEvent.Set();
+                    }
+                }
+            }
+            catch { }
+
+            return false;
+        }
+
         public static bool Start()
         {
-            if (IsRunning()) return true;
+            return Start(false);
+        }
+
+        public static bool Start(bool allowReactivate)
+        {
+            if (!allowReactivate && IsRunning()) return true;
 
             try
             {
